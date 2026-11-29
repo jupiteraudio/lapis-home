@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Console · Lapis wiki</title>
+<meta name="description" content="Read the desk, push names, colours and 48V, input patch, gain and autogain, desk reports.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:rgba(15,18,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:16px;height:60px}
+header img{height:30px;display:block}header .tag{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:14px}header nav a{color:var(--mute);text-decoration:none}header nav a:hover{color:var(--ink)}
+.layout{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px}
+aside{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:22px 0 40px;font-size:14.5px}
+aside input{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;margin-bottom:14px}
+aside .g{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin:16px 0 4px}
+aside a{display:block;color:var(--mute);text-decoration:none;padding:3px 8px;border-radius:6px}
+aside a:hover{color:var(--ink)}aside a.on{color:var(--ink);background:var(--panel2)}
+main{padding:34px 0 70px;min-width:0}
+.crumb{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:1.1rem;margin:0 0 26px;max-width:46em}
+main h2{font-size:1.45rem;margin:2.1em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+main h3{font-size:1.1rem;margin:1.6em 0 .4em}
+main p,main li{max-width:48em}main li{margin:.3em 0}
+table{border-collapse:collapse;margin:1em 0;font-size:.94em;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel2);padding:1px 5px;border-radius:5px;word-break:break-word}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 10px;font-size:14.5px}
+.toc b{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.toc a{display:inline-block;margin:3px 16px 3px 0;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 6px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--mute)}.card b{display:block;margin-bottom:4px}.card span{color:var(--mute);font-size:14px;line-height:1.5}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
+.hit{display:none}
+@media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../../"><img src="../../assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="../../wiki/" style="text-decoration:none">Wiki</a>
+<nav><a href="../../app/">Open Lapis</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
+<div class="layout">
+<aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="../../wiki/search.json">
+<a href="../../wiki/">Overview</a>
+<div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a class="on" data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
+</aside>
+<main>
+<div class="crumb">Desk</div><h1>Console</h1><p class="lead">Read the desk, push names, colours and 48V, input patch, gain and autogain, desk reports.</p><div class="toc"><b>On this page</b><br><a href="#connecting-a-desk">Connecting a desk</a><a href="#desks-and-devices">Desks and devices</a><a href="#digico-sd-and-quantum">DiGiCo SD and Quantum</a><a href="#input-patch-on-the-desk">Input patch on the desk</a><a href="#autogain">Autogain</a><a href="#desk-reports-and-import">Desk reports and import</a><a href="#where-lapiss-desk-protocols-come-from">Where Lapis's desk protocols come from</a></div><p><strong>Console</strong>: read the desk, compare with your lists, push names, colours and 48V (X32 / M32, X Air, DiGiCo, dLive,
+CL / QL through the Rio / Tio), undo. On a DiGiCo also the desk's snapshots: list, recall, next and previous.
+Desk drivers are in beta: see <a href="../../hardware/">what is confirmed on real hardware</a>, and try them on the desk
+before a show.</p>
+<h2 id="connecting-a-desk">Connecting a desk</h2>
+<ol>
+<li>Put this computer on the desk's network.</li>
+<li>Network › <strong>Scan network</strong>, then <strong>Use as FOH desk</strong> on the desk that appears: the desk model and address are
+   filled in and the Console tab connects.</li>
+<li>Console › <strong>Read desk</strong>. Untick what you do not want to change, then <strong>Push selected</strong>. <strong>Undo last push</strong>
+   restores the desk.</li>
+</ol>
+<p>48V is never ticked for you: tick "change" per channel, then confirm a second time. Check ribbon mics and
+unbalanced sources first. Faders, mutes and gain are never touched.</p>
+<h2 id="desks-and-devices">Desks and devices</h2>
+<ul>
+<li><strong>Yamaha CL, QL, TF, DM7, DM3 and RIVAGE PM</strong> (Yamaha's RCP over TCP 49280 for all of them). Console ›
+  <strong>Read desk</strong> reads names and colours back, and Push sends the ones that differ (8 characters). Yamaha has no white:
+  Lapis's White becomes Orange. The Gain card reads and sets preamp gain (−6 … +66 dB) on CL, QL, DM7, DM3 and RIVAGE,
+  not on TF; autogain from the meters follows once the meter format is confirmed on a desk. Scenes: the Snapshots
+  tab lists the current scene and recalls by number (with <strong>Allow desk snapshots</strong> on). On DM7 and RIVAGE, the
+  Live tab's <strong>Arm A / B</strong> puts A and B buttons on every channel with a B source (Inputs › Patch &amp; names): switch to
+  the hot spare on the desk. 48V lives on the Rio / Tio stage box, not in the console's RCP list, so Lapis does not
+  switch it on DM7, DM3, TF or RIVAGE. On CL / QL Lapis switches 48V on the Rio / Tio itself: type each
+  rack's address under Console › <strong>Stage box addresses</strong>. Before 2.1, DM7 / DM3 / RIVAGE used OSC (UDP 49900), which cannot read names back.</li>
+<li><strong>Allen &amp; Heath dLive and Avantis</strong>: Lapis talks on the desk's MIDI channel, set under Utility › Control ›
+  MIDI on the desk (A&amp;H ship it on 12). Type the same number in Console › <strong>MIDI channel</strong> (it is the same setting as
+  on the Snapshots tab). A desk on another channel stays silent. Preamp gain is read back; the desk report covers names,
+  colours, gain, pad, 48V, HPF, the 4-band PEQ, main assign, faders and mutes of inputs, and the auxes, matrices and DCAs.</li>
+<li><strong>Allen &amp; Heath dLive 48V</strong>: Console › Read desk now reads 48V for every channel on a MixRack socket (sockets
+  1 … 64, from the patch: a channel moved to another socket is read on that socket) and Push switches it, after
+  the second confirmation, as on X32 and DiGiCo.</li>
+<li><strong>Live mismatch checks</strong>: every line-check row shows what is off: a condenser without 48V, 48V on a dynamic or a
+  passive ribbon, a desk name that is too long, and after Console › Read desk a desk name or 48V that differs from
+  the list. <strong>Checks</strong> filters to those channels.</li>
+<li><strong>Follow the desk</strong> (X32, M32, X Air, WING): the channel selected on the desk is marked on the line check and scrolled
+  to, for a tablet on stage. DiGiCo, Yamaha and dLive / Avantis have no "selected channel" in their remote
+  protocols, so Lapis follows the channel you <strong>last touch</strong> on the desk instead (gain, fader, EQ, mute …); the Live tab
+  says "last touched on the desk: ch N". Changes Lapis makes itself are not counted.</li>
+<li><strong>Sennheiser EW-DX</strong> receivers (SSC, UDP 45): in Live › Wireless status choose <em>Sennheiser</em> for the receiver;
+  battery, run time, RF and frequency show next to the Shure ones, and RF › Receivers pushes frequencies and names.</li>
+</ul>
+<h2 id="digico-sd-and-quantum">DiGiCo SD and Quantum</h2>
+<p>A DiGiCo only answers a computer it has been told about, so set the desk up once:</p>
+<ol>
+<li>Open <strong>External Control</strong>: <strong>System › External Control</strong> (on older SD software: <strong>Master screen › Setup ›
+   External Control</strong>). Switch it on with the button at the top. Note the
+   <strong>Local IP Address</strong> at the bottom of the panel and type it in Console › Desk IP address.</li>
+<li><strong>Add Device › DiGiCo Pad</strong>, name it Lapis, IP address = this computer's address on the desk network (the Console
+   tab shows it once the bridge is connected). Ports <strong>Send 52401</strong>, <strong>Receive 52402</strong>, then tick <strong>Enable</strong>. Name,
+   address and ports can only be changed while the entry is not enabled. Other numbers work too: type the same ones
+   in Console › Desk Rcv and Desk Send.</li>
+<li>Under <strong>Commands Allowed</strong>, <strong>Load</strong> (bottom right) the command set for the desk: <strong>ipad_q3</strong> on a Quantum (225, 338, 5, 7, 852); the
+   <strong>SD8 / SD9 / SD11</strong> set on those desks (named iPadv2sd8-9-11-12 on recent software); the <strong>SD5 / SD7 / SD10</strong>
+   set on those. Load one set only; if unsure, Clear All and load again. Without it the desk ignores every command.</li>
+<li>Console › <strong>Identify desk</strong> shows the console name, the session and the number of input channels.</li>
+</ol>
+<p>If the desk doesn't answer (Console › <em>It doesn't answer</em> lists the same):
+- An SD needs console software <strong>V685 or later</strong> with the <strong>External Control</strong> option installed; on older desks
+  it comes from a DiGiCo distributor. Without it the panel is missing or stays off.
+- With older SD software only <strong>one DiGiCo Pad entry can be enabled at a time</strong>: untick the iPad's entry while Lapis
+  works.
+- Connect the computer to the desk's own Ethernet port (or its switch) with a fixed address in the desk's subnet. SD
+  desks ship with subnet mask <strong>255.255.0.0</strong>, the SD7 and Quantum with 255.255.255.0. A Local IP Address of 127.0.0.1
+  means the desk sees no network.
+- The desk's Send is the port Lapis listens on; its Receive is the port Lapis sends to.
+- The desk answers by sending to the computer: allow incoming connections for the Lapis bridge in the macOS firewall.</p>
+<p>Lapis reads and pushes channel names and 48V (on the channel's main input). DiGiCo has no channel colours over OSC,
+so the Colour column is hidden for these desks.</p>
+<p><strong>Desk report</strong> (Console tab): <strong>Read everything from the desk</strong> reads, read-only, what External Control tells:
+the console name, session file and counts; per input the preamp gain, pad and 48V (main and alternate input),
+polarity, trim, delay, high- and low-pass filters, EQ, gate, compressor, inserts, fader, mute and pan; per aux, group
+and matrix output the name, trim, polarity, delay, filters, EQ, compressor, inserts, fader and mute; control groups,
+graphic EQs, multis, snapshots, macros and presets. Names and 48V that differ from the Inputs tab are marked. The
+report is saved with the show (per desk) and downloads as JSON or CSV. Each parameter is first tried on one channel;
+what the desk's command set doesn't answer is listed under <em>Not available</em>. External Control does not tell the
+software version, firmware, I/O racks, Optocore loop, sample rate or Waves: Network › Scan lists the devices on the
+desk network instead.</p>
+<p><strong>Import into Lapis</strong> (Desk report): a dialog asks what to take over from the report and shows, per option, how many
+values change and a few examples before anything is written. Nothing is sent to the desk.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Goes to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Channel names (<em>Only empty names</em> or <em>The desk wins</em>)</td>
+<td>Inputs: the Desk name column</td>
+</tr>
+<tr>
+<td>Sources for empty channels</td>
+<td>Inputs: Instrument, for channels with nothing in Lapis</td>
+</tr>
+<tr>
+<td>48V</td>
+<td>Inputs: 48V (only from the desk that owns the preamps)</td>
+</tr>
+<tr>
+<td>Preamp gain</td>
+<td>Inputs: Gain (the alternate input's when the channel uses it)</td>
+</tr>
+<tr>
+<td>Processing summary in Remarks (off by default)</td>
+<td>Inputs: Remarks, one "Desk: …" line after your own text, replaced on the next import</td>
+</tr>
+<tr>
+<td>Aux, group and matrix names</td>
+<td>Outputs › Buses and FX, which also names the output sources</td>
+</tr>
+<tr>
+<td>Output rows for named auxes and matrices (off by default)</td>
+<td>Outputs: one row each, rack output and speaker still to fill</td>
+</tr>
+<tr>
+<td>Snapshot list</td>
+<td>Snapshots: added, or renamed when they came from this desk before; DCA assignments and notes stay</td>
+</tr>
+<tr>
+<td>Control groups as DCAs</td>
+<td>Snapshots: the number of DCA columns and their names</td>
+</tr>
+<tr>
+<td>Production name from the session</td>
+<td>Show details, only when the production has no name yet</td>
+</tr>
+</tbody>
+</table>
+<p>Desk default names such as "Aux 3" or "VCA 2" are skipped. Channels above what Lapis plans for the console are left
+out, with a warning. Faders, mutes, pans, graphic EQs, multis, macros and presets stay in the report. The import is
+written in the show log, and <strong>Undo import</strong> puts back everything it changed. On the monitor desk, channels follow the
+monitor patch.</p>
+<p><strong>Snapshots on the desk</strong> (Console tab): <strong>Load list</strong> shows every snapshot with its number and marks the current one.
+Recall, <strong>Next</strong> and <strong>Previous</strong> work only when <strong>Allow desk snapshots</strong> is on in the Bridge panel, and you confirm
+each one: a recall changes everything in the snapshot's scope, as when you press Go on the desk.</p>
+<p>The DiGiCo driver is in beta: it follows DiGiCo's iPad command set and is tested against Lapis's pretend Quantum 225.
+Try it on the desk before a show.</p>
+<h2 id="input-patch-on-the-desk">Input patch on the desk</h2>
+<p>Console › <strong>Input patch</strong> sets which desk input each channel listens to, from Source A in Inputs › Patch &amp; names.</p>
+<ol>
+<li>Open <strong>How Lapis's racks show up on this desk</strong> and check each stage box: which group of desk inputs it arrives
+   on (AES50 A or B, Dante from input N, card, local) and from which input. Lapis fills in the usual cabling; change
+   a row if yours differs. The card then shows, per channel, the desk input Lapis wants. On AES50 (X32, M32, WING)
+   the usual cabling follows the port chosen next to each rack in Desks &amp; racks › Stage racks: a rack chained behind
+   another on the same port starts after it, e.g. an S16 behind a DL32 on A arrives on A 33.</li>
+<li><strong>Read desk patch</strong> shows the desk's current patch next to it and ticks the channels that differ.</li>
+<li><strong>Push patch</strong> changes the ticked channels after a confirmation. The bridge only does it with <strong>Allow patch
+   changes</strong> on in the Bridge panel. <strong>Undo push</strong> puts the desk back as it was.</li>
+<li>The other way round: someone repatched on the desk? <strong>Take desk patch into Inputs</strong> writes the desk's patch into
+   Source A (with <strong>Undo</strong>). Console › Desk report › Import into Lapis offers the same as "Input patch".</li>
+</ol>
+<p>Per desk:
+- <strong>X32 / M32</strong>: the desk patches in blocks of 8. Lapis uses the User In slots: a block with a changed channel is
+  switched to User In, with the block's current sources copied first, so the other seven keep their source. 48V and
+  gain then follow the new socket.
+- <strong>X Air / MR</strong>: each channel's source (local or aux). <strong>WING</strong>: main and alternate source. <strong>RIVAGE PM</strong>: A and B.
+- <strong>CL / QL</strong>: read and compare only; the desk does not take a patch change over its remote protocol. Patch in Dante
+  Controller and on the desk, then read again to check.
+- <strong>DM7, DM3, TF, dLive, Avantis, SQ, DiGiCo</strong>: the desk does not share its input patch remotely. The card says so;
+  48V, gain and names still work.</p>
+<h2 id="autogain">Autogain</h2>
+<p><strong>Autogain (Console tab, Gain card; X32, M32, X Air and DiGiCo).</strong> On Yamaha CL, QL, DM7, DM3 and RIVAGE, WING (−3 …
++45.5 dB), dLive and Avantis (+5 … +60 dB) the card reads and sets gain and pushes the list gains, without Listen.</p>
+<p><em>DiGiCo:</em> Listen subscribes to the input meters through External Control, the way the SD App does. If the desk
+gives fewer meter slots than channels, Lapis cycles through them in groups (each channel is heard part of the time).
+DiGiCo does not document the meter scale, so check it once per desk: while listening, play a steady source (pink
+noise, a held note) on one channel and press <strong>Check the meter</strong>. Lapis lowers that channel's gain 6 dB for about two
+seconds, puts it back, and learns how the numbers map to dBFS (Allow gain changes must be on). The result is saved
+with the show and shown on the card. The meter reads after the preamp and the digital trim.
+1. <strong>Read desk gain</strong> reads the preamp gain of every used channel.
+2. <strong>Listen</strong> captures the input meters (X32: the channel input meters before the fader; X Air: the 16 preamps);
+   play the band, or do the line check one source at a time. <strong>Stop and suggest</strong> averages each channel's level over
+   the moments with signal (RMS) and keeps the peak.
+3. The target is a window: the average (RMS) should sit between −18 and −12 dBFS at the preamp, with the peaks under
+   the ceiling (−3 dBFS). Channels already in the window are left alone ("in the window"); the others get the gain
+   that puts them in the middle (−15 dBFS), less if the peaks would pass the ceiling ("(peak)"). Those channels are
+   ticked; channels without signal get no suggestion. The window and the ceiling can be changed on the card.
+4. <strong>Push</strong> sets the ticked gains after a confirmation (it warns when a channel goes up 10 dB or more). The bridge only
+   does it when <strong>Allow gain changes</strong> is on in the Bridge panel. Lapis reads the desk back afterwards.
+5. <strong>Use list gains</strong> suggests the starting gains of the input list instead (set the desk up before soundcheck), and
+   <strong>Keep in the list</strong> writes the suggested gains into the input list.</p>
+<h2 id="desk-reports-and-import">Desk reports and import</h2>
+<p>Console › <strong>Desk report</strong> reads everything the desk tells, read-only and in the background: DiGiCo, Yamaha (RCP),
+WING and dLive / Avantis. Names, gain, 48V, patch, filters, EQ, dynamics, mutes, faders, mix / bus, matrix and DCA names; parameters
+your model does not answer are listed under <em>Not available</em>. <strong>Import into Lapis</strong> asks what to take over (names,
+sources, 48V, gain, input patch, buses, snapshots, DCAs, session name) and shows how many values change first.
+Avid S6L has no report: VENUE 8.2 speaks OSC only through Events programmed on the desk and answers no questions.</p>
+<h2 id="where-lapiss-desk-protocols-come-from">Where Lapis's desk protocols come from</h2>
+<p>Lapis talks to each desk in the desk maker's own remote protocol: from the maker's published specification where there
+is one, from open-source projects (MIT) and community documentation, or from watching a desk we have access to. Every
+detail and its source is listed in PROTOCOL-SOURCES (in the Lapis source package). No other company's app is
+decompiled or copied. Drivers marked <em>beta</em> are tested against Lapis's pretend desks; <em>verified</em> means checked on a
+real desk, with the firmware.</p><div class="pn"><span>← <a href="../diagram/">Diagram</a></span><span><a href="../live/">Live</a> →</span></div>
+</main>
+</div>
+<footer><div class="in">Lapis 2.37.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<script>
+(()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
+const links=[...document.querySelectorAll('aside a[data-s]')];
+q.addEventListener('input',async()=>{const v=q.value.trim().toLowerCase();
+ if(!idx){try{idx=await (await fetch(q.dataset.idx)).json()}catch(e){idx=[]}}
+ links.forEach(a=>{const p=idx.find(x=>x.slug===a.dataset.s);const t=((p&&p.text)||a.textContent).toLowerCase();
+  a.style.display=!v||t.includes(v)?'':'none'});
+ document.querySelectorAll('aside .g').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}g.style.display=any?'':'none'});
+});})();
+</script>
+</body>
+</html>

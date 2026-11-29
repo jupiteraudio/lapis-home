@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desks &amp; racks · Lapis wiki</title>
+<meta name="description" content="FOH and monitor consoles, stage racks, SoundGrid, LiveProfessor, festival mode and capacity checks.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:rgba(15,18,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:16px;height:60px}
+header img{height:30px;display:block}header .tag{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:14px}header nav a{color:var(--mute);text-decoration:none}header nav a:hover{color:var(--ink)}
+.layout{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px}
+aside{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:22px 0 40px;font-size:14.5px}
+aside input{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;margin-bottom:14px}
+aside .g{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin:16px 0 4px}
+aside a{display:block;color:var(--mute);text-decoration:none;padding:3px 8px;border-radius:6px}
+aside a:hover{color:var(--ink)}aside a.on{color:var(--ink);background:var(--panel2)}
+main{padding:34px 0 70px;min-width:0}
+.crumb{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:1.1rem;margin:0 0 26px;max-width:46em}
+main h2{font-size:1.45rem;margin:2.1em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+main h3{font-size:1.1rem;margin:1.6em 0 .4em}
+main p,main li{max-width:48em}main li{margin:.3em 0}
+table{border-collapse:collapse;margin:1em 0;font-size:.94em;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel2);padding:1px 5px;border-radius:5px;word-break:break-word}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 10px;font-size:14.5px}
+.toc b{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.toc a{display:inline-block;margin:3px 16px 3px 0;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 6px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--mute)}.card b{display:block;margin-bottom:4px}.card span{color:var(--mute);font-size:14px;line-height:1.5}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
+.hit{display:none}
+@media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../../"><img src="../../assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="../../wiki/" style="text-decoration:none">Wiki</a>
+<nav><a href="../../app/">Open Lapis</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
+<div class="layout">
+<aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="../../wiki/search.json">
+<a href="../../wiki/">Overview</a>
+<div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a class="on" data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
+</aside>
+<main>
+<div class="crumb">Infrastructure</div><h1>Desks &amp; racks</h1><p class="lead">FOH and monitor consoles, stage racks, SoundGrid, LiveProfessor, festival mode and capacity checks.</p><div class="toc"><b>On this page</b><br><a href="#capacity-checks">Capacity checks</a><a href="#liveprofessor">LiveProfessor</a></div><p><strong>Desks &amp; racks</strong>: FOH console, stage racks (any number), monitor desk, Waves SoundGrid, LiveProfessor, and what
+the console can run (every rack rated, with the maximum per console). Festival mode. <strong>Card / network inputs</strong> and
+<strong>outputs</strong> add channels from option cards or the network (Dante, MADI, Waves), after the rack and local channels.
+On the festival system show, the <a href="../live/#festival-changeover">Live</a> tab runs the changeover.</p>
+<h2 id="capacity-checks">Capacity checks</h2>
+<p>Infrastructure › Desks &amp; racks also checks: <strong>AES50 per port</strong> (48 channels each way at 48 kHz; racks go on ports A, B … in
+order, then daisy-chain from the first ones, so a third S32 on an X32 shares port A with the first; choose the
+port next to each rack in Desks &amp; racks › Stage racks when you cable it differently); <strong>option cards</strong>
+(card inputs and outputs within the desk's slots: X32 / M32 one 32 × 32 card, WING 64 × 64, CL three 16-channel MY
+cards, QL two, Quantum 338 and S31 two 64-channel DMI cards); <strong>Yamaha CL / QL stereo channels</strong> (8 stereo input
+channels on top of the mono ones: inputs past the mono count need to be L/R pairs). The library (version 6) has the
+DiGiCo counts and d&amp;b amp ratios from the makers' data sheets; anything you edited yourself is kept.</p>
+<h2 id="liveprofessor">LiveProfessor</h2>
+<ol>
+<li>In LiveProfessor: Options › Project Options › Osc Control › <strong>Enable OSC Control</strong>, Input Port <strong>50055</strong>,
+   Output Port <strong>50056</strong> (or the numbers shown in Lapis). Set the controller (feedback) address to <strong>127.0.0.1</strong> when
+   LiveProfessor runs on this computer, or to this computer's IP address when it runs on another one.</li>
+<li><strong>Save the project and open it again</strong>: LiveProfessor reads its OSC ports when the project loads.</li>
+<li>In Lapis: Network › Scan network lists LiveProfessor when it runs on this computer (<strong>Add LiveProfessor</strong>), or
+   Desks &amp; racks › LiveProfessor › Add instance. <strong>Find it here</strong> shows the ports LiveProfessor really listens on.</li>
+<li><strong>Connect</strong>: Lapis lists the snapshots and the tempo. Without feedback the buttons still send; the message tells
+   you what to set in LiveProfessor to get feedback.</li>
+</ol>
+<h3 id="build-a-session-from-the-input-list">Build a session from the input list</h3>
+<p>Desks &amp; racks › LiveProfessor › <strong>Build session…</strong> makes a LiveProfessor project with one chain per input channel,
+each on its own insert (in and out on the same channel), so every source gets the processing you use for it.</p>
+<ol>
+<li><strong>Template</strong>: one of your own LiveProfessor projects (.rack2). Save one from LiveProfessor with your interface
+   selected (e.g. the DAD Core 256), your buffer and OSC ports, and one empty chain. Its chains are replaced.</li>
+<li><strong>Chains from</strong>: an earlier show's project (.rack2), or chain files made with <code>lapis-cli lp-chains</code>. Lapis picks
+   a chain per channel by source (kick, snare top, overheads, bass, lead vocal, panel mic, playback …) and by the
+   words in the name, so "Snare bottom" gets your snare-bottom chain and "Tom 2" your tom 2 chain. Plugin settings
+   are copied as they are in that chain.</li>
+<li>Overheads, backing tracks and other L/R pairs become one stereo chain when your chain for them is stereo.
+   Spare channels and sources Lapis does not recognise pass straight through (the table says why).</li>
+<li><strong>Input 1 is insert channel</strong>: for inserts that start later (MADI 33 …). Groups and the master: give each the
+   insert channel it uses, or leave it empty to leave it out.</li>
+<li><strong>Download the project</strong>, open it in LiveProfessor and check the routing before the show. Side-chain inputs
+   (a kick-keyed EQ on the bass, say) stay open: connect them in LiveProfessor.</li>
+</ol>
+<p>The dialog names the plugins your chains need that are not in Library › <strong>Plugins</strong>. There, <strong>Scan this computer</strong>
+reads the VST3, AU, VST and CLAP folders through the bridge (names only, nothing is loaded) and adds what is new;
+your notes stay. Untick <em>Runs natively</em> for plugins that need DSP hardware (UAD-2, SoundGrid).</p>
+<p>From the terminal: <code>lapis-cli lp-chains "Last show.rack2" --out chains</code> keeps the chains of a project as a chain
+library; <code>lapis-cli lp show.lapis.json --template LP-base.rack2 --chains chains --out "Show (Lapis).rack2"</code> builds one.</p><div class="pn"><span>← <a href="../tour/">Tour</a></span><span><a href="../pa-design/">PA design</a> →</span></div>
+</main>
+</div>
+<footer><div class="in">Lapis 2.37.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<script>
+(()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
+const links=[...document.querySelectorAll('aside a[data-s]')];
+q.addEventListener('input',async()=>{const v=q.value.trim().toLowerCase();
+ if(!idx){try{idx=await (await fetch(q.dataset.idx)).json()}catch(e){idx=[]}}
+ links.forEach(a=>{const p=idx.find(x=>x.slug===a.dataset.s);const t=((p&&p.text)||a.textContent).toLowerCase();
+  a.style.display=!v||t.includes(v)?'':'none'});
+ document.querySelectorAll('aside .g').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}g.style.display=any?'':'none'});
+});})();
+</script>
+</body>
+</html>

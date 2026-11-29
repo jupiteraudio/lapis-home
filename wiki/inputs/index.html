@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inputs · Lapis wiki</title>
+<meta name="description" content="Input list, stage plot, patch and desk names, channel presets, starting gains and looms.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:rgba(15,18,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:16px;height:60px}
+header img{height:30px;display:block}header .tag{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:14px}header nav a{color:var(--mute);text-decoration:none}header nav a:hover{color:var(--ink)}
+.layout{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px}
+aside{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:22px 0 40px;font-size:14.5px}
+aside input{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;margin-bottom:14px}
+aside .g{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin:16px 0 4px}
+aside a{display:block;color:var(--mute);text-decoration:none;padding:3px 8px;border-radius:6px}
+aside a:hover{color:var(--ink)}aside a.on{color:var(--ink);background:var(--panel2)}
+main{padding:34px 0 70px;min-width:0}
+.crumb{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:1.1rem;margin:0 0 26px;max-width:46em}
+main h2{font-size:1.45rem;margin:2.1em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+main h3{font-size:1.1rem;margin:1.6em 0 .4em}
+main p,main li{max-width:48em}main li{margin:.3em 0}
+table{border-collapse:collapse;margin:1em 0;font-size:.94em;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel2);padding:1px 5px;border-radius:5px;word-break:break-word}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 10px;font-size:14.5px}
+.toc b{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.toc a{display:inline-block;margin:3px 16px 3px 0;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 6px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--mute)}.card b{display:block;margin-bottom:4px}.card span{color:var(--mute);font-size:14px;line-height:1.5}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
+.hit{display:none}
+@media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../../"><img src="../../assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="../../wiki/" style="text-decoration:none">Wiki</a>
+<nav><a href="../../app/">Open Lapis</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
+<div class="layout">
+<aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="../../wiki/search.json">
+<a href="../../wiki/">Overview</a>
+<div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a class="on" data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
+</aside>
+<main>
+<div class="crumb">Documentation</div><h1>Inputs</h1><p class="lead">Input list, stage plot, patch and desk names, channel presets, starting gains and looms.</p><div class="toc"><b>On this page</b><br><a href="#patch-desk-names-and-hot-spares">Patch, desk names and hot spares</a><a href="#patch-from-a-sentence">Patch from a sentence</a><a href="#channel-presets">Channel presets</a><a href="#starting-gains-and-live-meters">Starting gains and live meters</a><a href="#loom-planner">Loom planner</a><a href="#long-lists">Long lists</a></div><p><strong>Inputs</strong>: the input list with presets, monitor mixes, stage positions and looms. <strong>Stage plot</strong>: a plan of the
+stage drawn from the stage positions, one block per position with its channels, wedges and in-ear mixes at the
+position named in their use; drag a position to where it stands (or select it and use the arrow keys), <strong>Print stage
+plot</strong> for the page.</p>
+<h2 id="patch-desk-names-and-hot-spares">Patch, desk names and hot spares</h2>
+<p>Inputs › <strong>Patch &amp; names</strong> shows each channel's sockets and its name on the desk.</p>
+<ul>
+<li><strong>Source A</strong> is the socket the channel listens to. Empty means its own socket (in grey: rack inputs first, then
+  local, then cards / network). Type another socket (<code>R2: In 05</code>, <code>Local In 03</code>, <code>Card In 12</code>) or the label your desk
+  uses (<code>IO3 - 22</code>, <code>DME - 17</code>): a channel can come from anywhere. Channels on other labels get the filter <em>Other
+  sources</em>. A socket that does not exist is marked red; one socket as source A of two channels is flagged.</li>
+<li><strong>B, C, D</strong> are the alternative sources the desk can switch to: a hot-spare receiver, a second rack. Lapis puts
+  them on the looms, the patch list and the cast plot (as the spare); the switching itself happens on the desk.</li>
+<li><strong>Desk name</strong>: the name on the channel strip, as long as the console allows (8 characters on dLive, DiGiCo,
+  Yamaha; 12 on X32 / M32; 16 on WING). Empty uses the suggestion in grey: "RX 1 - Diana" becomes "Diana",
+  "Violin Close" becomes "Vln Cls". <strong>Fill desk names</strong> writes the suggestions in so you can edit them. The Console
+  tab pushes these names.</li>
+<li><strong>Print patch</strong> prints channel, desk name, instrument and sources. <strong>Reset patch</strong> puts every channel back on its
+  own socket.</li>
+</ul>
+<p>Reading riders and lists into the input list: see <a href="../rider/#smart-import">Rider › Smart import</a>.</p>
+<h2 id="patch-from-a-sentence">Patch from a sentence</h2>
+<ul>
+<li><strong>Patch from a sentence</strong> (Patch &amp; names): type where each group goes, for example <em>drums and bass on rack 1,
+  vocals to rack 2, spares for the vocals on rack 2, wireless local, the rest on rack 2</em>. Lapis understands instrument
+  families, wireless, channel numbers (<em>ch 5</em>, <em>ch 1-12</em>), source names (<em>kick</em>, <em>lead vocal</em>), stage positions (<em>stage left</em>, <em>downstage</em>, <em>the riser</em>, <em>position keys</em>, or with
+  a family: <em>guitars stage left</em>), multis by their name in the Multi column (<em>the DSL multi</em>, <em>multi 2</em>)
+  and <em>the rest</em>; <em>spare</em>
+  or <em>backup</em> fills Source B, <em>third source</em> / <em>source C</em> and <em>fourth</em> / <em>source D</em> fill C and D. Channels in use take the next free socket on their box, in channel order. <strong>Preview</strong>
+  lists every move and what it could not read; nothing changes before <strong>Apply</strong>.</li>
+</ul>
+<h2 id="channel-presets">Channel presets</h2>
+<p>Inputs › <strong>Channel presets</strong> is the third view next to Input list and Patch &amp; names: per channel a high-pass filter,
+four EQ bands (frequency, gain, Q), a gate threshold and a compressor threshold and ratio. Empty HPF, gate or
+compressor means off; an empty EQ band is left as the desk has it.
+- <strong>Suggest for empty channels</strong>: starting points by instrument (kick, snare, toms, cymbals, bass, guitars, keys,
+  vocals, speech, brass, strings). They follow common practice and are meant to be set by ear on the system.
+- <strong>Preset</strong> per channel: the built-in ones and your own; <strong>Save as preset…</strong> keeps a channel's settings under a name
+  on this computer, for every show.
+- <strong>Take from desk report</strong>: the values of the last Console › Desk report (DiGiCo, Yamaha, WING, dLive).
+- <strong>Push to the desk</strong>: DiGiCo and dLive / Avantis (HPF and EQ; their MIDI protocol has no gate or compressor). Tick the
+  channels, push, confirm. The bridge only does it with <strong>Allow channel strip changes</strong> on in the Bridge panel; it
+  reads the desk's values first, so <strong>Undo push</strong> puts them back.</p>
+<h2 id="starting-gains-and-live-meters">Starting gains and live meters</h2>
+<p><strong>Starting gains (Inputs tab, Gain column).</strong> Type a gain, or leave it empty and Lapis suggests one in grey (hover to
+see how): the gain that brings a typical source to about +7 dBu at the preamp: −15 dBFS, the middle of the −18 to −12 dBFS
+window (0 dBFS = +22 dBu, as on most desks).
+mic level (dBu) = sensitivity (dBV/Pa) + 2.2 + (source SPL − 94). The sensitivity comes from the library (maker's
+spec, column <em>Sensitivity</em>) or, where the library has none yet, a typical value for the mic type (shown as typical).
+The source level comes from the instrument name: kick ≈ 125 dB SPL, snare 120, toms 115, vocal 110 (100 on a
+headset or lavalier), brass and guitar cab 110, overheads 110, hi-hat 105, piano 100, speech 100, acoustic and strings
+95. DI boxes: line level (keys, playback) 12 dB, instrument 25–28 dB, acoustic pickup 30 dB. A <strong>Starting gain</strong>
+in Library › Mics wins over the calculation: put your house values there (SM58 +27, say). The printed input list shows
+typed gains, and suggestions in brackets.</p>
+<p><strong>Live channel tiles.</strong> On the Inputs tab, <strong>Live meters</strong> (next to the counts) turns the channel tiles into
+input meters from the desk, in their rack colour, red above −6 dBFS, with a peak line: X32, M32, X Air and DiGiCo,
+through the bridge. Read-only; it stops when you leave the tab.</p>
+<p>Autogain from the desk meters is on the <a href="../console/#autogain">Console</a> tab.</p>
+<h2 id="loom-planner">Loom planner</h2>
+<p>In Inputs › Stage positions and looms, select inputs in the list: click one, <strong>Shift-click</strong> another for the range,
+<strong>⌘-click</strong> (Ctrl on Windows) to add or remove one, or drag over several. Then <strong>Assign position…</strong> sets them all.</p>
+<h2 id="long-lists">Long lists</h2>
+<ul>
+<li>Long tabs show a side index of their cards by the scroll bar (Outputs also per use: Main PA, Monitors, IEM …); click to
+  jump, › to fold it. The page keeps room for it, so it covers nothing.</li>
+<li>2.12 Outputs at high channel counts: from 12 rows the rows come in groups per use with a header (rows, boxes,
+  models, rows still without a rack output); ▾ folds a group away (remembered per show), <strong>Fold all / Unfold all</strong>.
+  <strong>Columns</strong> hides Type, Amp, Qty, Placement, ID or Remarks. Inputs: from 48 channels the Mic and Clip lists fill in when
+  opened and in the background, so 144 channels draw quickly. From 24 rows the long drop-downs fill in when you open
+  them (and in the background), so a 96-row list draws in a few hundredths of a second instead of a third.</li>
+<li>2.14 Inputs at 48 channels and more: a header before each run of one instrument family (drums and percussion, bass,
+  guitars, keys, vocals, strings and brass, playback and talkback, spare), with how many channels in it are in use;
+  ▾ folds it away (remembered per show), <strong>Fold all / Unfold all</strong>, and the side index lists the runs. Up to three
+  spare channels stay in the run before them. <strong>Columns</strong> (Input list view) hides Stand, Clip / mount, 48V, Gain,
+  Multi, Rack input, ID or Remarks. A rack filter (R1, R2 …) shows the channels without the headers.
+  <strong>Groups</strong> chooses by instrument, by rack (R1, R2 …, Local) or off; 2.19 also <strong>by stage position</strong> (the
+  row's Stage position, or the one Lapis guesses from the source). The printed input list and patch list have the same group headers, and the CSV a Group column.</li>
+</ul><div class="pn"><span>← <a href="../rf/">RF</a></span><span><a href="../outputs/">Outputs</a> →</span></div>
+</main>
+</div>
+<footer><div class="in">Lapis 2.37.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<script>
+(()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
+const links=[...document.querySelectorAll('aside a[data-s]')];
+q.addEventListener('input',async()=>{const v=q.value.trim().toLowerCase();
+ if(!idx){try{idx=await (await fetch(q.dataset.idx)).json()}catch(e){idx=[]}}
+ links.forEach(a=>{const p=idx.find(x=>x.slug===a.dataset.s);const t=((p&&p.text)||a.textContent).toLowerCase();
+  a.style.display=!v||t.includes(v)?'':'none'});
+ document.querySelectorAll('aside .g').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}g.style.display=any?'':'none'});
+});})();
+</script>
+</body>
+</html>

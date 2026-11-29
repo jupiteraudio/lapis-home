@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The terminal and the assistant · Lapis wiki</title>
+<meta name="description" content="The built-in terminal, AI assistants inside and outside Lapis, and reviewing what they set.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:rgba(15,18,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:16px;height:60px}
+header img{height:30px;display:block}header .tag{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:14px}header nav a{color:var(--mute);text-decoration:none}header nav a:hover{color:var(--ink)}
+.layout{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px}
+aside{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:22px 0 40px;font-size:14.5px}
+aside input{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;margin-bottom:14px}
+aside .g{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin:16px 0 4px}
+aside a{display:block;color:var(--mute);text-decoration:none;padding:3px 8px;border-radius:6px}
+aside a:hover{color:var(--ink)}aside a.on{color:var(--ink);background:var(--panel2)}
+main{padding:34px 0 70px;min-width:0}
+.crumb{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:1.1rem;margin:0 0 26px;max-width:46em}
+main h2{font-size:1.45rem;margin:2.1em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+main h3{font-size:1.1rem;margin:1.6em 0 .4em}
+main p,main li{max-width:48em}main li{margin:.3em 0}
+table{border-collapse:collapse;margin:1em 0;font-size:.94em;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel2);padding:1px 5px;border-radius:5px;word-break:break-word}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 10px;font-size:14.5px}
+.toc b{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.toc a{display:inline-block;margin:3px 16px 3px 0;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 6px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--mute)}.card b{display:block;margin-bottom:4px}.card span{color:var(--mute);font-size:14px;line-height:1.5}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
+.hit{display:none}
+@media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../../"><img src="../../assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="../../wiki/" style="text-decoration:none">Wiki</a>
+<nav><a href="../../app/">Open Lapis</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
+<div class="layout">
+<aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="../../wiki/search.json">
+<a href="../../wiki/">Overview</a>
+<div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a class="on" data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
+</aside>
+<main>
+<div class="crumb">Reference</div><h1>The terminal and the assistant</h1><p class="lead">The built-in terminal, AI assistants inside and outside Lapis, and reviewing what they set.</p><p>The <strong>›_</strong> button at the bottom right (or <strong>Ctrl+`</strong>) opens the terminal. It shows what is happening, all the time:
+<strong>Lapis</strong> (what the app reports: desk reads and pushes, scans, questions you answered, errors), <strong>Bridge</strong> (every
+message to and from desks and devices, and every request to the AI service) and <strong>Assistant</strong> (the conversation).
+The buttons at the top filter the view.</p>
+<p>Type in the prompt bar to ask a question or give an instruction, for example:
+- <em>rename channel 5 to Snare bottom</em> · <em>put a Beta 91A on the kick</em> · <em>add two sidefills to the outputs</em>
+- <em>what is wrong with my rack setup?</em> · <em>how many condenser mics do I have?</em>
+- <em>read the rider</em>, or paste an input list and ask to fill the inputs.</p>
+<p>The assistant reads and changes the show (inputs, outputs, desks and racks, RF, network, show details) and says what
+it changed. It can also run the PA design (<em>how even is the coverage?</em>, <em>what delay for the front fills?</em>) and check or fill
+the wireless plan (<em>plan the radio mics</em>). Every request that changed something gets an <strong>Undo</strong> button. Tick <strong>ask first</strong> to see each change and
+press Apply or Skip. It never touches hardware: pushing to desks, 48V, snapshots, scans and LiveProfessor stay with
+you. Esc stops it. Commands: <strong>/help</strong>, <strong>/ai</strong>, <strong>/undo</strong>, <strong>/clear</strong>, <strong>/tab inputs</strong>, <strong>/status</strong>, <strong>/show bridge</strong>.</p>
+<h3 id="shows-made-by-an-outside-assistant">Shows made by an outside assistant</h3>
+<p>An AI client of your own (Claude, ChatGPT, a local model) can also build a show file from a rider with the Lapis tools.
+The Lapis Bridge download carries them: in the client's settings for local tools (MCP), give the Lapis Bridge program as
+the command with the arguments <code>--mcp</code> and <code>--root</code> followed by your shows folder. See <a href="../assistant/">the AI clients notes</a>. It writes a <code>.lapis.json</code> file; you open it with <strong>Open show file</strong>. It never touches the desk.</p>
+<p>An assistant that cannot start local tools but can make web requests on this computer can use the running bridge
+instead (<code>http://127.0.0.1:52400/v2/openapi.json</code>, with the pairing code).</p>
+<p><strong>Live, in your browser</strong>. Lapis tabs in the same browser share the open show: what one saves appears in the others within
+a second, and a change you have not saved yet is kept. An assistant that works in your browser (Claude in Chrome) opens Lapis in its
+own tab on the same address and changes the show there; your tab says "Changed by the assistant", and the values wait in the review
+bar. While you type in a field, an update waits until you leave it.</p>
+<p><strong>ChatGPT</strong> lives on the web and cannot reach your computer by itself. In the Bridge panel, switch on <strong>ChatGPT and
+other web assistants</strong>: the bridge opens a tunnel (install <code>cloudflared</code> once: Mac <code>brew install cloudflared</code>) and shows
+an MCP server URL to paste into ChatGPT (Settings › Apps &amp; Connectors › Advanced › Developer mode, then Create, no
+authentication) and an OpenAPI URL for a custom GPT. The address holds a long secret; anyone with it can use the
+show-file tools while the switch is on, nothing else of the bridge, never the desk. <strong>New secret address</strong> retires the
+old one; switch it off when you are done. <a href="../assistant/">the AI clients notes</a> has the steps. <a href="../methods/">Methods and sources</a> says where each number
+Lapis gives comes from and how far it is checked; assistants are told to answer from it.</p>
+<p><strong>Working on the same show.</strong> With Lapis Bridge running, open <strong>Shows</strong> and choose a folder under <strong>Shows folder</strong> (the folder
+the assistant's Lapis tools use). <strong>Put it in the folder</strong> links the open show to a file there; <strong>Open</strong> opens one. A linked
+show follows its file: what the assistant changes appears within a few seconds, what you change goes to the file. If both
+changed, Lapis asks which to keep. Your gear library is kept in the same folder (<code>lapis-library.json</code>), so the assistant
+picks from your own microphones, desks and speakers. <strong>Unlink</strong> stops it; the file stays.</p>
+<p>Every value such an assistant set waits for you. A bar under the header says how many; <strong>Review</strong> lists them (input 5:
+Snare top · SM57 · short stand). <strong>Confirm</strong> means you looked and it is right: one value, one part (inputs, outputs,
+console and racks) or all. Change anything on its tab first. While values wait, Lapis asks before it sends names, 48V,
+gain, patch or channel presets for channels
+that an unreviewed value touches, and names those values.</p>
+<h3 id="choosing-the-assistant">Choosing the assistant</h3>
+<p>Open <strong>/ai</strong> (or Metadata › AI assistant) and pick one. The assistant runs through Lapis Bridge, which keeps the key
+in your user folder on this computer (<code>.lapis/ai.json</code>). The key is never stored in shows or in the browser.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What you need</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude</strong></td>
+<td>an API key from console.anthropic.com</td>
+<td>billed per use; reads PDF riders directly</td>
+</tr>
+<tr>
+<td><strong>ChatGPT</strong></td>
+<td>an API key from platform.openai.com</td>
+<td>billed per use; reads PDF riders directly</td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td>an API key from aistudio.google.com</td>
+<td>free tier to try; use a paid key for clients' riders</td>
+</tr>
+<tr>
+<td><strong>Local model</strong></td>
+<td>Ollama on this computer or on the venue network</td>
+<td>free, private, works offline; reads rider text</td>
+</tr>
+<tr>
+<td><strong>Lapis engine</strong></td>
+<td>nothing</td>
+<td>built-in rules, offline; no terminal assistant</td>
+</tr>
+</tbody>
+</table>
+<p>A Claude Pro/Max, ChatGPT Plus or Gemini subscription cannot be used by other apps: Lapis needs an API key (or a
+local model). <strong>Save and test</strong> checks the key and lists the models it can use; <em>Automatic</em> picks a balanced one.
+What you send (the rider, show details, your questions) goes to the provider you chose.</p>
+<p>For a local model: install Ollama, run <code>ollama pull qwen3</code> (or another model with tool support), and start it with
+<code>OLLAMA_CONTEXT_LENGTH=16384</code> so the assistant's instructions fit.</p><div class="pn"><span>← <a href="../library/">Library</a></span><span><a href="../methods/">Methods and sources</a> →</span></div>
+</main>
+</div>
+<footer><div class="in">Lapis 2.37.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<script>
+(()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
+const links=[...document.querySelectorAll('aside a[data-s]')];
+q.addEventListener('input',async()=>{const v=q.value.trim().toLowerCase();
+ if(!idx){try{idx=await (await fetch(q.dataset.idx)).json()}catch(e){idx=[]}}
+ links.forEach(a=>{const p=idx.find(x=>x.slug===a.dataset.s);const t=((p&&p.text)||a.textContent).toLowerCase();
+  a.style.display=!v||t.includes(v)?'':'none'});
+ document.querySelectorAll('aside .g').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}g.style.display=any?'':'none'});
+});})();
+</script>
+</body>
+</html>

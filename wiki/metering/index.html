@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metering · Lapis wiki</title>
+<meta name="description" content="Smaart link, measured traces, mic positions, prediction check, resonance analyser and room modes.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:rgba(15,18,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:16px;height:60px}
+header img{height:30px;display:block}header .tag{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:14px}header nav a{color:var(--mute);text-decoration:none}header nav a:hover{color:var(--ink)}
+.layout{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px}
+aside{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:22px 0 40px;font-size:14.5px}
+aside input{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;margin-bottom:14px}
+aside .g{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin:16px 0 4px}
+aside a{display:block;color:var(--mute);text-decoration:none;padding:3px 8px;border-radius:6px}
+aside a:hover{color:var(--ink)}aside a.on{color:var(--ink);background:var(--panel2)}
+main{padding:34px 0 70px;min-width:0}
+.crumb{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:1.1rem;margin:0 0 26px;max-width:46em}
+main h2{font-size:1.45rem;margin:2.1em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+main h3{font-size:1.1rem;margin:1.6em 0 .4em}
+main p,main li{max-width:48em}main li{margin:.3em 0}
+table{border-collapse:collapse;margin:1em 0;font-size:.94em;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel2);padding:1px 5px;border-radius:5px;word-break:break-word}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 10px;font-size:14.5px}
+.toc b{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.toc a{display:inline-block;margin:3px 16px 3px 0;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 6px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--mute)}.card b{display:block;margin-bottom:4px}.card span{color:var(--mute);font-size:14px;line-height:1.5}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
+.hit{display:none}
+@media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../../"><img src="../../assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="../../wiki/" style="text-decoration:none">Wiki</a>
+<nav><a href="../../app/">Open Lapis</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
+<div class="layout">
+<aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="../../wiki/search.json">
+<a href="../../wiki/">Overview</a>
+<div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a class="on" data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
+</aside>
+<main>
+<div class="crumb">Infrastructure</div><h1>Metering</h1><p class="lead">Smaart link, measured traces, mic positions, prediction check, resonance analyser and room modes.</p><p>Infrastructure › <strong>Metering</strong>: measure the system with Smaart, find the room's resonances and check the measurement
+against the PA design.</p>
+<ol>
+<li><strong>Smaart.</strong> In Smaart, Options › Preferences › API: switch it on and note the port (26000 by default). In Lapis,
+   type Smaart's computer (127.0.0.1 when it runs here) and the port, then <strong>Connect</strong>: Lapis shows Smaart's version and
+   the open measurements, and can <strong>Reset averages</strong>, switch <strong>Delay tracking</strong> on or off and set the generator (<strong>On…</strong>
+   asks first: it plays noise through the system). Read-only in the Bridge panel blocks all of these.</li>
+<li><strong>Traces.</strong> Smaart's API does not hand out trace data, so export each trace: right-click › <strong>Export ASCII</strong>,
+   unsmoothed. <strong>Add traces…</strong> (or drop the files) reads Smaart, REW and Open Sound Meter text and CSV. A transfer
+   function for the prediction check; unsmoothed (1/48 octave or finer) for the resonance analyser.</li>
+<li><strong>Microphone positions.</strong> <strong>Add position</strong>, then click the plan (it is the PA design's plan). Or type x and y in
+   metres. The height is above the floor of the area under the microphone (empty: that area's ear height). Choose the
+   trace measured there and type the delay Smaart's delay finder found.</li>
+<li><strong>Prediction check</strong> (the position chosen with the round button): the measurement against the PA design's
+   predicted response there, in third-octave bands after one level offset, with the share within ±3 dB, a tilt above
+   1 kHz and hints. Bands below the room's Schroeder frequency are shown but not scored. <strong>Arrival time:</strong> the
+   predicted arrival against Smaart's delay; with two or more positions Lapis takes out the system's latency and shows
+   what is left per position in milliseconds and metres.</li>
+<li><strong>Resonance analyser:</strong> narrow peaks above the trace's trend, with Q, ring time, the room mode they match, at how
+   many positions they appear, and a cut to try for those common to several positions. Peaks between two
+   cancellations are a comb filter (timing or a reflection), not a resonance: no EQ. Dips are listed, never boosted.</li>
+</ol>
+<p><strong>Room modes</strong> (from the room box on the PA design tab, Venue): the modes up to just above the Schroeder frequency, a
+bar per third-octave (Bonello: the count should not fall as frequency rises) and the list from 20 Hz with order and
+type (axial, tangential, oblique). Warnings: coincident axial modes, Bonello dips, wide gaps, a dimension that is a
+whole multiple of another. The resonance analyser matches its peaks to these modes.</p>
+<p>Everything about measuring and resonances is on this tab. The room box, its materials and the reverberation stay on
+the PA design tab, because the predictions use them; so do the Tracebook speaker measurements, which are planning data
+for the prediction, not measurements of your venue. The measurements, the
+positions and the delays are saved with the show; the Smaart password is not.</p><div class="pn"><span>← <a href="../pa-design/">PA design</a></span><span><a href="../network/">Network</a> →</span></div>
+</main>
+</div>
+<footer><div class="in">Lapis 2.37.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<script>
+(()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
+const links=[...document.querySelectorAll('aside a[data-s]')];
+q.addEventListener('input',async()=>{const v=q.value.trim().toLowerCase();
+ if(!idx){try{idx=await (await fetch(q.dataset.idx)).json()}catch(e){idx=[]}}
+ links.forEach(a=>{const p=idx.find(x=>x.slug===a.dataset.s);const t=((p&&p.text)||a.textContent).toLowerCase();
+  a.style.display=!v||t.includes(v)?'':'none'});
+ document.querySelectorAll('aside .g').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}g.style.display=any?'':'none'});
+});})();
+</script>
+</body>
+</html>

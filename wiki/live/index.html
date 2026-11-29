@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live · Lapis wiki</title>
+<meta name="description" content="QLab show control, the show log, wireless status, the line check and the festival changeover.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:rgba(15,18,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:16px;height:60px}
+header img{height:30px;display:block}header .tag{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:14px}header nav a{color:var(--mute);text-decoration:none}header nav a:hover{color:var(--ink)}
+.layout{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px}
+aside{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:22px 0 40px;font-size:14.5px}
+aside input{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;margin-bottom:14px}
+aside .g{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin:16px 0 4px}
+aside a{display:block;color:var(--mute);text-decoration:none;padding:3px 8px;border-radius:6px}
+aside a:hover{color:var(--ink)}aside a.on{color:var(--ink);background:var(--panel2)}
+main{padding:34px 0 70px;min-width:0}
+.crumb{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:1.1rem;margin:0 0 26px;max-width:46em}
+main h2{font-size:1.45rem;margin:2.1em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+main h3{font-size:1.1rem;margin:1.6em 0 .4em}
+main p,main li{max-width:48em}main li{margin:.3em 0}
+table{border-collapse:collapse;margin:1em 0;font-size:.94em;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel2);padding:1px 5px;border-radius:5px;word-break:break-word}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 10px;font-size:14.5px}
+.toc b{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.toc a{display:inline-block;margin:3px 16px 3px 0;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 6px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--mute)}.card b{display:block;margin-bottom:4px}.card span{color:var(--mute);font-size:14px;line-height:1.5}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
+.hit{display:none}
+@media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../../"><img src="../../assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="../../wiki/" style="text-decoration:none">Wiki</a>
+<nav><a href="../../app/">Open Lapis</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
+<div class="layout">
+<aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="../../wiki/search.json">
+<a href="../../wiki/">Overview</a>
+<div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a class="on" data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
+</aside>
+<main>
+<div class="crumb">Show</div><h1>Live</h1><p class="lead">QLab show control, the show log, wireless status, the line check and the festival changeover.</p><div class="toc"><b>On this page</b><br><a href="#qlab">QLab</a><a href="#show-log-and-wireless-status">Show log and wireless status</a><a href="#festival-changeover">Festival changeover</a></div><p><strong>Live</strong>: QLab show control (with main and backup), the show log, wireless status and the line check; on a festival
+system show also the <strong>changeover</strong> clock.</p>
+<h2 id="qlab">QLab</h2>
+<p>Live › <strong>Show control · QLab</strong> runs the show's sound cues from Lapis: QLab 4 or 5 on this computer or on another computer
+on the network (Network › Scan finds QLab computers too: <strong>Add QLab</strong>).</p>
+<ol>
+<li><strong>Add QLab</strong>, choose <em>This computer</em> or <em>Another computer</em> (its address), then <strong>Connect</strong>. Pick the workspace.</li>
+<li>QLab 5 workspaces can have a passcode (QLab: Workspace Settings › Network › OSC Access). Type it in the passcode
+   field: a passcode with <em>view</em> shows the cues, one with <em>control</em> also lets Lapis GO. The passcode stays in this
+   browser, never in the show file.</li>
+<li>Lapis shows the cue standing by on the <strong>GO</strong> button, what is playing, and the cue list with the playhead, live.</li>
+<li>Tick <strong>Arm</strong> to control: GO, Previous / Next (the playhead), <strong>Standby</strong> on any cue, Pause, Resume, Stop, Panic,
+   Reset. With the card focused, <strong>Space</strong> is GO and <strong>Esc</strong> is Panic, as in QLab. Unticked, nothing is sent.</li>
+<li>
+<p><strong>Import cue sheet</strong> copies every cue with its notes, timing, file and continue mode into the show; <strong>Print cue
+   sheet</strong> prints it with your show header. The assistant can read it and answer questions about it.</p>
+</li>
+<li>
+<p><strong>Main and backup</strong>: on the backup machine choose <em>Backup of …</em>. Both cards then show whether they stand by on
+   the same cue, and say so in red when they are out of step. Tick <strong>follows the main</strong> and every GO, standby, stop
+   or panic on the armed main is sent to the backup too (standby by cue number).</p>
+</li>
+</ol>
+<p>Lapis only writes into the QLab workspace when you ask it to make trigger cues on the Snapshots tab (that needs a
+passcode with edit access). Read-only mode in the Bridge panel blocks every QLab command. The terminal's Bridge view
+logs every GO and every playhead move with the time. Each QLab is also a device on the
+Network tab and in the diagram (a playback computer): add its audio route there, e.g. QLab → Dante → FOH.</p>
+<h2 id="show-log-and-wireless-status">Show log and wireless status</h2>
+<p>Live › <strong>Show log</strong>: <strong>Start show</strong> and Lapis writes down, with the time, every QLab cue that starts (however it was
+fired), every scene change on the desk (with Follow the desk on), wireless warnings and the notes you type (Enter).
+<strong>End show</strong> keeps the performance in the show file; <strong>Report</strong> prints the post-show report with running time,
+counts and every entry.</p>
+<p>Live › <strong>Wireless status</strong>: add your Shure receivers (Axient Digital, ULX-D, SLX-D, QLX-D: address, port 2202) and
+tick <strong>Watch</strong>. Lapis reads battery bars, run time, charge, RF level, frequency, quality and interference every 3
+seconds through the bridge, matches each receiver channel to the input with that name, shows the battery next to
+the channel in the line check, and logs a low battery (1 bar or under 30 minutes) or interference once. Read-only:
+Lapis never changes a receiver. The receiver must allow third-party control on the network.</p>
+<p>Also on Wireless status: <strong>Shure PSM 1000</strong> transmitters (choose <em>Shure PSM</em>, port 2202): name, frequency, RF
+power (10 / 50 / 100 mW), "on air" or "RF muted", input level; an RF mute goes into the show log. <strong>Sennheiser
+Digital 6000 and 9000</strong> receivers (choose <em>Sennheiser</em>; Lapis tells the models apart): battery, run time,
+frequency and the receiver's own warnings (RF low, AF peak …) as chips. <strong>Sennheiser ew IEM G3 / G4 and 2000 series</strong>
+transmitters (choose <em>Sennheiser IEM</em>, port 53212; each transmitter has its own address): name, frequency and RF
+mute. Wisycom and Lectrosonics publish no network protocol for third-party software.</p>
+<h2 id="festival-changeover">Festival changeover</h2>
+<p>On the festival system show (Desks &amp; racks › Festival, with the acts and their stage times), the Live tab starts with
+the <strong>Changeover</strong> card:
+- a clock that counts down the set that is on, or the changeover to the next act, with the act after it;
+- checks for overlapping acts and changeovers shorter than you plan (Plan … min; 15 by default); times after
+  midnight belong to the same night;
+- the running order with inputs and wireless per act, and <strong>Prepare desk</strong>: the act's channel names and colours go to
+  the FOH desk in one step (channels the act does not use are cleared). Lapis reads the desk first, so Console ›
+  <strong>Undo</strong> puts the previous names back. Faders, mutes, gain and 48V are not touched. It needs the FOH desk address on
+  the Console tab and a desk Lapis can name (X32 / M32, X Air, WING, Yamaha, Allen &amp; Heath, DiGiCo).</p><div class="pn"><span>← <a href="../console/">Console</a></span><span><a href="../snapshots/">Snapshots</a> →</span></div>
+</main>
+</div>
+<footer><div class="in">Lapis 2.37.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<script>
+(()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
+const links=[...document.querySelectorAll('aside a[data-s]')];
+q.addEventListener('input',async()=>{const v=q.value.trim().toLowerCase();
+ if(!idx){try{idx=await (await fetch(q.dataset.idx)).json()}catch(e){idx=[]}}
+ links.forEach(a=>{const p=idx.find(x=>x.slug===a.dataset.s);const t=((p&&p.text)||a.textContent).toLowerCase();
+  a.style.display=!v||t.includes(v)?'':'none'});
+ document.querySelectorAll('aside .g').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}g.style.display=any?'':'none'});
+});})();
+</script>
+</body>
+</html>
