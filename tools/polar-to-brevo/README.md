@@ -10,11 +10,11 @@ and only after they confirm by email (double opt-in).
 ## Deploy (about 10 minutes)
 
 1. **Brevo**: SMTP & API › API keys › Generate a new API key (name: "Polar webhook"). Copy it.
-   Note the id of the double opt-in template (Templates; the form uses "Default Template Double opt-in confirmation").
+   The double opt-in template is **#3** ("Default Template Double opt-in confirmation", the one the website form uses).
 2. **Cloudflare**: Workers & Pages › Create › Worker › name `lapis-news-webhook` › Deploy, then Edit code,
    paste `worker.js`, Deploy. Settings › Variables and secrets:
    - secret `BREVO_API_KEY` = the Brevo key
-   - text `BREVO_LIST_ID` = `3`, `BREVO_DOI_TEMPLATE_ID` = the template id,
+   - text `BREVO_LIST_ID` = `3`, `BREVO_DOI_TEMPLATE_ID` = `3`,
      `REDIRECT_URL` = `https://lapis.jupiteraudio.org/news/confirmed/`
 3. **Polar**: Settings › Webhooks › Add endpoint: URL = the Worker's address
    (`https://lapis-news-webhook.<your-account>.workers.dev`), format **Raw**, events **order.created** and
