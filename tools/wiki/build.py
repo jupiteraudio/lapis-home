@@ -312,7 +312,7 @@ def slugify(s):
 
 def render_md(md):
     md = fix_links(clean_versions(md))
-    md = re.sub(r'(?m)^### ', '### ', md)
+    md = re.sub(r'(?m)^\*\*([^*\n]{2,60})\*\*\s*$', r'### \1', md)   # bold-only lines are sub-headings
     out = markdown.markdown(md, extensions=['tables', 'sane_lists', 'toc'],
                             extension_configs={'toc': {'slugify': lambda v, sep: slugify(v)}})
     return out
@@ -435,6 +435,8 @@ def main():
     for i, p in enumerate(order):
         body = page_body(p)
         h2s = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+        if len(h2s) < 2:
+            h2s = re.findall(r'<h3 id="([^"]+)">(.*?)</h3>', body)
         toc = ''
         if len(h2s) >= 2:
             toc = '<div class="toc"><b>On this page</b><br>' + ''.join(

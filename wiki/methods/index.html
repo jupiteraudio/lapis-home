@@ -294,7 +294,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 <p><strong>Where prediction stops</strong> (7.2.6). Best to worst accuracy: direct sound of one speaker; speaker-to-speaker summation; speaker-to-room (ray tracing); diffraction, diffusion, refraction, resonance and reverberation. Speaker choice, aim, array type and processing are decided on the direct field; fix EQ, fine aim and level on site. Phase-free or octave-resolution predictions hide combing and must not be used for summation. Lapis predicts direct field and summation with phase at 1/9 octave and treats the room statistically, in line with that order.</p>
 <h3 id="field-practice-a-system-designers-rules-for-sport-events-soundtonix-review-25-nov-2026">Field practice: a system designer's rules for sport events (Soundtonix review, 25 Nov 2026)</h3>
 <p>Working rules from an experienced system designer, told while he reviewed the Sport Event Show and walked through his own d&amp;b ArrayCalc designs for arena and stadium sport events (feedback session at Soundtonix, 25 Nov 2026; recording machine-transcribed, English parts only). Status <strong>practice</strong>: a rule of thumb from someone who builds these systems, not a published source. Where it meets a published rule, the published rule is named.</p>
-<p><strong>Order of work</strong></p>
+<h3 id="order-of-work">Order of work</h3>
 <ol>
 <li>Throw first: where the audience a box must cover starts and ends.</li>
 <li>Then the kind of show. A sport event is announcements with a background DJ, not a concert: no need for 103 dB SPL. That sets the box size.</li>
@@ -302,7 +302,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 <li>Pick the cabinet by coverage, build one array, then repeat it around the ring.</li>
 <li>Iterate with the client: the first drawing is rough, from the client's drawings; the details take the time. Show what <em>can</em> be built next to what <em>should</em> be (for example one more box per hang) and let the client decide on money and rigging.</li>
 </ol>
-<p><strong>Size for the show, not the maximum</strong></p>
+<h3 id="size-for-the-show-not-the-maximum">Size for the show, not the maximum</h3>
 <ul>
 <li>Throw under about 25 m: a point source does it. His example: 3 × d&amp;b AL90 (about 75 kg per hang) for a 22 m throw, "more than enough" for announcements and a DJ. A point source has no line-source elements, so it needs no array length for low-frequency coupling.</li>
 <li>A KSL hang (about 300 kg) gives far more level than announcements need and costs the client in weight, motors and money. Fewer, lighter cabinets is the goal.</li>
@@ -310,7 +310,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 <li>One large central cluster instead of small hangs all round can work, but watch the summation zones with the rest of the ring (McCarthy 4.2.1). A cardioid KSL keeps 100 Hz far more contained, at about four times the weight.</li>
 <li>Box choice follows stock and rigging as much as physics: his main was GSL 12 deep (KSL wanted for a 45 m throw, GSL in stock). GSL is narrower horizontally than KSL, so the corners needed a small 6-deep outfill (about 80 kg). Ground fills (5 × Y8) shot only at the seats, never at the stage.</li>
 </ul>
-<p><strong>Point-source ring layout</strong></p>
+<h3 id="point-source-ring-layout">Point-source ring layout</h3>
 <ul>
 <li>Match horizontal coverage to the block: a 40 × 110° box was too narrow, 60° too small horizontally, the 90° version fitted.</li>
 <li>d&amp;b A-Series (AL60 / AL90, "augmented arrays"): passive 2-way, 2 × 10", up to 4 boxes grabbed together.</li>
@@ -320,11 +320,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 <li>Energy on non-audience areas is waste.</li>
 <li>One box more per hang (3 → 4) gave a much better result: offer it to the client as an option.</li>
 </ul>
-<p><strong>Delays</strong></p>
+<h3 id="delays">Delays</h3>
 <ul>
 <li>Fills and delays within 0–30 ms of the main are manageable; he aims for 25 ms or less. Over 30 ms people hear a slap-back. Compatible with McCarthy 14.4.6.1 (no extra Haas delay; level sets the image).</li>
 </ul>
-<p><strong>ArrayCalc / ArrayProcessing</strong></p>
+<h3 id="arraycalc-arrayprocessing">ArrayCalc / ArrayProcessing</h3>
 <ul>
 <li>ArrayProcessing needs listening planes: it puts a calculation point about every 10 cm on each plane, per cabinet. No planes, nothing to optimise: the result "looks nice but is empty".</li>
 <li>It is not beam steering and does not fix wrong splay angles: get the angles right first.</li>
@@ -333,12 +333,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 <li>Mark corridors and other non-audience areas so the processing does not optimise for them (d&amp;b TI 385 avoidance zones).</li>
 <li>Amplifiers: 2 channels per hang (9 hangs → 18 channels on 4-channel amplifiers). Fly the amplifiers near the hangs to keep cable runs short.</li>
 </ul>
-<p><strong>Drawing the venue</strong></p>
+<h3 id="drawing-the-venue">Drawing the venue</h3>
 <ul>
 <li>A symmetric venue is modelled symmetric: draw a quarter, copy it. Layers per ring, colours per layer.</li>
 <li>He draws venues by hand with lines in ArrayCalc (a large stadium with skyboxes and glass took about three days). DWG, Vectorworks and MVR imports bring millions of lines (every seat): slow and mostly useless. What matters are listening planes at ear height.</li>
 </ul>
-<p><strong>Practice</strong></p>
+<h3 id="practice">Practice</h3>
 <ul>
 <li>Weight and rigging drive the design (KSL → GSL → smaller boxes as limits came in); in-house stock decides some choices.</li>
 <li>When the client refuses front fills for a VIP area (a royal box in his case), fight for a dedicated speaker there.</li>

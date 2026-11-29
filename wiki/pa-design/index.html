@@ -51,7 +51,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 <div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a class="on" data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
 </aside>
 <main>
-<div class="crumb">Infrastructure</div><h1>PA design</h1><p class="lead">The loudspeaker system on the venue plan: arrays, subs, fills, coverage, STI, levels, rigging, ArrayCalc.</p><p><strong>PA design</strong>: the loudspeaker system on the venue plan: arrays, flown subs and fills, auto-splay from the rake,
+<div class="crumb">Infrastructure</div><h1>PA design</h1><p class="lead">The loudspeaker system on the venue plan: arrays, subs, fills, coverage, STI, levels, rigging, ArrayCalc.</p><div class="toc"><b>On this page</b><br><a href="#the-venue">The venue</a><a href="#venue-indoors-or-outdoors">Venue: indoors or outdoors</a><a href="#hangs">Hangs</a><a href="#phases-and-presets">Phases and presets</a><a href="#results">Results</a><a href="#a-makers-models-db-arraycalc-and-r1">A maker's models: d&amp;b, ArrayCalc and R1</a><a href="#measured-responses-tracebook">Measured responses (Tracebook)</a><a href="#out-of-the-tab">Out of the tab</a><a href="#how-the-prediction-works-and-where-it-comes-from">How the prediction works, and where it comes from</a><a href="#level-and-hearing">Level and hearing</a><a href="#sections">Sections</a></div><p><strong>PA design</strong>: the loudspeaker system on the venue plan: arrays, flown subs and fills, auto-splay from the rake,
 coverage per phase (one fixed rig, a preset per phase), spill on areas that must stay quiet, an STI estimate and the
 rigging loads. <strong>Send to Outputs</strong> puts the hangs on the <a href="../outputs/">Outputs</a> tab.</p>
 <p>The level limits cover the Netherlands, Germany (DIN 15905-5), Switzerland (V-NISSG), France (décret 2017-1244, with
@@ -71,76 +71,85 @@ same event (an opening show, a match, a closing show) with one rig that does not
 <li>The equipment list carries a <strong>flying frame</strong> per flown hang (every array, a sub column off the floor, a point source
   marked flown), until <em>Send to Outputs</em> puts the rigging into Other equipment. Subs on the floor get no motor.</li>
 </ul>
-<p><strong>The venue</strong>
-- <strong>Import DXF</strong>: pick the layers to draw and the seat blocks. Every insert of a seat block becomes a seat; Lapis
+<h3 id="the-venue">The venue</h3>
+<ul>
+<li><strong>Import DXF</strong>: pick the layers to draw and the seat blocks. Every insert of a seat block becomes a seat; Lapis
   reads the units from the file (or guesses them) and leaves out details shorter than 1 m to keep the show file small.
-  DWG is a closed format: save the drawing as DXF in your CAD program first.
-- <strong>Add audience area</strong>: a main area in front of the stage (the origin is the stage front, the stage to the
+  DWG is a closed format: save the drawing as DXF in your CAD program first.</li>
+<li><strong>Add audience area</strong>: a main area in front of the stage (the origin is the stage front, the stage to the
   north, the audience to the south, the way new hangs aim). In the panel: width, depth, the bearing it faces, the
   centre of its front edge, <strong>tilt from the ground</strong> (a tribune, in degrees), front height, <strong>standing or seated</strong>
   (ear height 1.7 / 1.2 m; type your own to override) and the <strong>floor</strong> material. Select an area and click <strong>+</strong> on a
-  side to add a connected one; behind a tribune it continues at the height the first one ends at.
-- <strong>Area types</strong>: <em>audience</em>; <em>FOH</em> (the mix position, seated ear height); <em>corridor</em> (nobody there: nothing is aimed
+  side to add a connected one; behind a tribune it continues at the height the first one ends at.</li>
+<li><strong>Area types</strong>: <em>audience</em>; <em>FOH</em> (the mix position, seated ear height); <em>corridor</em> (nobody there: nothing is aimed
   at it, its floor reflects); <em>stage</em> (<strong>Add stage</strong>: kept quiet in every phase, so the results show the system's
-  level on stage, the bleed into open mics); <em>wall</em> (no listeners; indoors it counts in the room's absorption).
-- <strong>Draw outline</strong>: click the corners of any shape; click the first point (or press Enter) to close it, Esc to stop.
+  level on stage, the bleed into open mics); <em>wall</em> (no listeners; indoors it counts in the room's absorption).</li>
+<li><strong>Draw outline</strong>: click the corners of any shape; click the first point (or press Enter) to close it, Esc to stop.
   Outlines have a rake in metres per metre from their front edge instead of a tilt. Every area takes the imported seats
-  inside it, or a 1 m grid when there are none.
-- <strong>Floors</strong>: each area's material sets the floor reflection per octave, √(1 − α), where the floor is bare (and below
-  500 Hz under people): grass and seats absorb the highs, concrete and asphalt reflect almost everything.</p>
-<p><strong>Venue: indoors or outdoors</strong>
-- <strong>Indoors</strong>: the room's length, width and height (<strong>Fit around the areas</strong> for a first guess, or <strong>Fit to the drawing</strong>:
+  inside it, or a 1 m grid when there are none.</li>
+<li><strong>Floors</strong>: each area's material sets the floor reflection per octave, √(1 − α), where the floor is bare (and below
+  500 Hz under people): grass and seats absorb the highs, concrete and asphalt reflect almost everything.</li>
+</ul>
+<h3 id="venue-indoors-or-outdoors">Venue: indoors or outdoors</h3>
+<ul>
+<li><strong>Indoors</strong>: the room's length, width and height (<strong>Fit around the areas</strong> for a first guess, or <strong>Fit to the drawing</strong>:
   the largest closed outline of the imported DXF; a room that is not a rectangle gets a box with the same floor area,
   and Lapis says its modes are an estimate) and a material for the
   floor outside the audience, the walls, the ceiling or roof and the stage end. Lapis shows the volume, surfaces and
   audience area, the <strong>reverberation per octave</strong> (Sabine and Eyring, occupied), the <strong>Schroeder frequency</strong> (below it
   single room modes rule the bass) and the critical distance. The room's modes are on the <strong>Metering</strong> tab.
-  <strong>Use for the predictions</strong> sets the volume and T30 per octave that STI and the reverberant field use.
-- <strong>Outdoors</strong>: no room box, no modes and no reverberant field; the ground is each area's floor material.
-- Materials are typical published absorption coefficients; a measurement of the venue beats them.</p>
-<p><strong>Hangs</strong>
-- <strong>Add array</strong>, <strong>Add sub</strong>, <strong>Add fill</strong>, then drag it on the plan; drag the dot on its arrow to aim it. The panel on
+  <strong>Use for the predictions</strong> sets the volume and T30 per octave that STI and the reverberant field use.</li>
+<li><strong>Outdoors</strong>: no room box, no modes and no reverberant field; the ground is each area's floor material.</li>
+<li>Materials are typical published absorption coefficients; a measurement of the venue beats them.</li>
+</ul>
+<h3 id="hangs">Hangs</h3>
+<ul>
+<li><strong>Add array</strong>, <strong>Add sub</strong>, <strong>Add fill</strong>, then drag it on the plan; drag the dot on its arrow to aim it. The panel on
   the right has the name, the system it belongs to, the speaker, the number of elements, the trim (bottom of the
-  flying frame), the horizontal dispersion, the position and the aim as a bearing (0° = up on the plan).
-- <strong>Auto-splay from the rake</strong>: the highest ear per metre in front of the array (within ±55°) is its profile. The top
+  flying frame), the horizontal dispersion, the position and the aim as a bearing (0° = up on the plan).</li>
+<li><strong>Auto-splay from the rake</strong>: the highest ear per metre in front of the array (within ±55°) is its profile. The top
   element aims at the last row and the bottom element at the first. The splays follow the range ratio (last row ÷
   first row): the splay ratio between the top and bottom splays matches it, neighbours differ by no more than 1.5×,
   and no splay goes past the element's maximum (McCarthy). When the elements can't reach that ratio the panel says how
   many elements the array needs. Splays come in steps of 0.5° (Splay step under Room, air and assumptions). The level
   taper works per amp-channel pair, up to −6 dB. Untick it to type the top tilt and the splays yourself. The section
   under the panel draws every element where it hangs on the curve, with its aim landing on the rake, and the panel
-  shows the range ratio, Q and the critical distance.
-- <strong>Delay (ms)</strong> per hang, for fills and delays; see Alignment and fills.
-- <strong>Zones it covers</strong>: by default every zone in front of the hang; tick zones to limit it.
-- <strong>Mirror copy</strong> makes the left / right twin (W1 → E1, L → R).
-- Speakers: any line array, sub or point source in the Library, or the brand-neutral classes <strong>LA10C</strong> (cardioid
+  shows the range ratio, Q and the critical distance.</li>
+<li><strong>Delay (ms)</strong> per hang, for fills and delays; see Alignment and fills.</li>
+<li><strong>Zones it covers</strong>: by default every zone in front of the hang; tick zones to limit it.</li>
+<li><strong>Mirror copy</strong> makes the left / right twin (W1 → E1, L → R).</li>
+<li>Speakers: any line array, sub or point source in the Library, or the brand-neutral classes <strong>LA10C</strong> (cardioid
   line-array element), <strong>SUB18C</strong> (flown cardioid sub) and <strong>PS8</strong> (compact fill), to design before the brand is
   chosen. <strong>Speakers</strong> holds the planning values per model (element height and weight, frame, horizontal, maximum
   splay, front width, rear rejection, cardioid spacing, maximum SPL, cardioid): take them from the maker's data
-  sheet.</p>
-<p><strong>Phases and presets</strong>
-- A phase is one use of the venue. Per phase each zone holds <strong>Audience</strong>, must <strong>Keep quiet</strong>, or is <strong>Empty</strong>, and
+  sheet.</li>
+</ul>
+<h3 id="phases-and-presets">Phases and presets</h3>
+<ul>
+<li>A phase is one use of the venue. Per phase each zone holds <strong>Audience</strong>, must <strong>Keep quiet</strong>, or is <strong>Empty</strong>, and
   each system (Stand system, Show system, subs …) plays at a level in dB or is <strong>off</strong>. Add phases and systems as
-  needed. The rig is the same in every phase: only the zones and the levels change.
-- <strong>Layout</strong> and <strong>Coverage</strong> switch the plan between the rig and the level at every seat, relative to the median
+  needed. The rig is the same in every phase: only the zones and the levels change.</li>
+<li><strong>Layout</strong> and <strong>Coverage</strong> switch the plan between the rig and the level at every seat, relative to the median
   audience seat of the phase; the chips pick the octave (63 Hz to 8 kHz, 2 kHz to start). Keep-quiet zones show as
-  squares.</p>
-<p><strong>Results</strong>
-- Per phase: the share of the audience within ±3 dB of the median seat (minimum variance) and the range that holds
+  squares.</li>
+</ul>
+<h3 id="results">Results</h3>
+<ul>
+<li>Per phase: the share of the audience within ±3 dB of the median seat (minimum variance) and the range that holds
   90%; the spill on keep-quiet zones at 2 kHz and in the lowest band the subs or mains reach; the share of seats where
   a second system within 10 dB arrives late enough to be heard as space (6–24 ms at 1 kHz) or as an echo (over
   24 ms); an STI estimate with and without crowd noise; and the level of the median seat with every element at full
   output. Warnings point at zones with weak coverage, too much spill, a low STI, arrays with too few elements, fills
   too far apart, unaligned fills, arrays that hang low and motors loaded over half their rating. The results are
-  worked out in the background, so the tab stays quick while you edit.
-- <strong>Alignment and fills</strong> (phase on screen): every pair of systems that meets within 3 dB, the time offset where they
+  worked out in the background, so the tab stays quick while you edit.</li>
+<li><strong>Alignment and fills</strong> (phase on screen): every pair of systems that meets within 3 dB, the time offset where they
   meet and what it sounds like without delay; the smaller system that arrives first gets a suggested delay, and
   <strong>Apply the suggested delays</strong> sets them. Fills list their spacing, where their coverage joins (unity line) and
-  where it ends (limit line).
-- <strong>Room, air and assumptions</strong>: temperature, humidity and altitude (speed of sound and air absorption), the sub
+  where it ends (limit line).</li>
+<li><strong>Room, air and assumptions</strong>: temperature, humidity and altitude (speed of sound and air absorption), the sub
   crossover, whether the bare floor reflects, the volume, T30 per octave (empty bands follow the mid value), speech
-  over crowd noise and the splay step.
-- <strong>Rigging</strong>: weight per hang (elements, frame, 30 kg cable), motors per hang and the load per motor.
+  over crowd noise and the splay step.</li>
+<li><strong>Rigging</strong>: weight per hang (elements, frame, 30 kg cable), motors per hang and the load per motor.
   <strong>Balance</strong>: for every line array, where its centre of gravity sits against the front and rear pick of the flying
   frame (horizontally, as ArrayCalc draws it). The array hangs on two motors only when it sits between the two; with
   too much downtilt it ends up behind the rear pick and the hang gets a note ("will not hang on two points"). The
@@ -149,15 +158,17 @@ same event (an opening show, a match, a closing show) with one rig that does not
   hang moved back from its seats, with the splays worked out again, both picks carrying 15 % or more, every first row
   still reached and the bottom kept above the seats' eyeline when it was. Hangs with manual splays get the advice
   instead. d&amp;b KSL8 / KSL12 use the data-sheet depth and a 1 m pick span, calibrated on ArrayCalc 12; the
-  brand-neutral LA10C is an estimate. Confirm the pick holes in the maker's software.</p>
-<p><strong>A maker's models: d&amp;b, ArrayCalc and R1</strong>
-- <strong>Change speakers</strong> swaps every hang of a model for another, keeping positions, aims and zones. It preselects the
+  brand-neutral LA10C is an estimate. Confirm the pick holes in the maker's software.</li>
+</ul>
+<h3 id="a-makers-models-db-arraycalc-and-r1">A maker's models: d&amp;b, ArrayCalc and R1</h3>
+<ul>
+<li><strong>Change speakers</strong> swaps every hang of a model for another, keeping positions, aims and zones. It preselects the
   d&amp;b SL-Series equivalents of the brand-neutral classes: LA10C → KSL8 (80°) or KSL12 (120°) by each hang's
   horizontal, SUB18C → KSL-SUB, PS8 → 8S. Maker models carry their data-sheet values (size, weight, pattern, maximum
   SPL, splay range) and their own horizontal; KSL splays come in 1° steps, so the splays are worked out again and
   typed-in splays are rounded. The panel warns below 6 cabinets per KSL array (d&amp;b's minimum). Duplicate the show
-  first to keep both versions.
-- <strong>ArrayCalc / R1</strong> lists everything to enter in d&amp;b ArrayCalc, in ArrayCalc's own terms: per source the position
+  first to keep both versions.</li>
+<li><strong>ArrayCalc / R1</strong> lists everything to enter in d&amp;b ArrayCalc, in ArrayCalc's own terms: per source the position
   (x = depth from the stage into the audience, y = across, positive to house left), the height of the top front edge
   of the flying frame, the horizontal aim (positive towards +y), the frame angle and the splays, ArrayProcessing,
   delays and the amplifiers (one KSL per channel pair, as ArrayProcessing needs). Each zone becomes a listening plane
@@ -167,125 +178,138 @@ same event (an opening show, a match, a closing show) with one rig that does not
   then takes the system from the ArrayCalc project.
   The height is the frame's pick height ArrayCalc asks for (Lapis's trim is the top cabinet's front hinge; d&amp;b KSL
   picks are 0.17 m above it), each array shows its front / rear pick load and the hole for a single pick point, and every
-  amplifier gets a Remote ID for R1 (0.01, 0.02 … in source order, 60 per subnet; in the CSV too).
-- <strong>Export ArrayCalc project…</strong> (in the ArrayCalc / R1 window) writes the design as an ArrayCalc 12 project (.dbpr).
+  amplifier gets a Remote ID for R1 (0.01, 0.02 … in source order, 60 per subnet; in the CSV too).</li>
+<li><strong>Export ArrayCalc project…</strong> (in the ArrayCalc / R1 window) writes the design as an ArrayCalc 12 project (.dbpr).
   Choose an ArrayCalc project of your own as the template (its venue and simulation settings stay; its sources, amplifiers
   and planes are replaced) and, when the design uses models the template does not hold, projects of yours that do: Lapis
   copies every cabinet, flying frame and amplifier from a project that already has that model, so ArrayCalc reads the file
   as its own. Projects you choose are kept in the shows folder as <code>ArrayCalc template.dbpr</code> and <code>ArrayCalc donors/</code>; once
   they are there the export is one click (no files to choose) and the project is saved in the shows folder's <code>ArrayCalc</code>
-  folder, never over an existing file (<em>Download a copy</em> if you want it elsewhere). Needs the bridge. It writes:
-  - line arrays and flown sub columns: the frame at the pick height, every box's angle and splay, the aim, the pick loads and
-    single pick hole from Lapis's balance;
-  - point sources (one ArrayCalc source per Lapis group and model) and ground SUB arrays (one position per hang);
-  - amplifiers cloned from your project with their settings, Remote IDs one after the other, unused channels as ArrayCalc
-    keeps them; delays as ArrayCalc shows them (0.3 ms amplifier, 5.9 ms ArrayProcessing, plus the alignment);
-  - every audience zone as one listening plane with a height per corner.
+  folder, never over an existing file (<em>Download a copy</em> if you want it elsewhere). Needs the bridge. It writes:</li>
+<li>line arrays and flown sub columns: the frame at the pick height, every box's angle and splay, the aim, the pick loads and
+    single pick hole from Lapis's balance;</li>
+<li>point sources (one ArrayCalc source per Lapis group and model) and ground SUB arrays (one position per hang);</li>
+<li>amplifiers cloned from your project with their settings, Remote IDs one after the other, unused channels as ArrayCalc
+    keeps them; delays as ArrayCalc shows them (0.3 ms amplifier, 5.9 ms ArrayProcessing, plus the alignment);</li>
+<li>every audience zone as one listening plane with a height per corner.
   The window then lists what to finish in ArrayCalc: quiet zones (add level-avoidance planes), polarity, zones one plane
   holds poorly, models no project held. Open the file in ArrayCalc, check it, calculate ArrayProcessing and save it
-  there: that makes it a native ArrayCalc file. Lapis never writes an ArrayCalc file from scratch.
-- <strong>Import ArrayCalc project…</strong> (in the ArrayCalc / R1 window) reads a d&amp;b ArrayCalc project file (.dbpr,
+  there: that makes it a native ArrayCalc file. Lapis never writes an ArrayCalc file from scratch.</li>
+<li><strong>Import ArrayCalc project…</strong> (in the ArrayCalc / R1 window) reads a d&amp;b ArrayCalc project file (.dbpr,
   ArrayCalc 11 / 12) into the PA design. First Lapis says what is in it (sources, planes, amplifiers, ArrayProcessing,
-  models it does not know); then <strong>Replace the design</strong> or <strong>Add to the design</strong>.
-  - Listening planes become zones with their exact surface (the height of every corner; curved planes as ring
-    segments), with ArrayCalc's listener height; other plane types come in as keep-quiet zones.
-  - Line arrays and flown sub columns become hangs with ArrayCalc's frame angle and splays (auto-splay off) and the
-    trim from the frame height; point-source groups one fill per cabinet; ground SUB arrays one stack per position.
-  - Delays come in without ArrayCalc's 0.3 ms amplifier latency (and the 5.9 ms ArrayProcessing latency when any array
-    uses it), so they read as Lapis alignment. Levels and mutes are listed for the phase presets.
-  - Coordinates go through the origin and audience direction set in the window: a project made from the build sheet
-    comes back where it was.
-  - ArrayCalc's own rigging results stay with the show: the Rigging card gets an <strong>ArrayCalc</strong> column (weight without
-    cable, front / rear pick, single pick hole, lowest edge) beside Lapis's numbers.
-- <strong>Level target over distance</strong> (line arrays with the level taper): <em>Even</em> (the same level everywhere, as
+  models it does not know); then <strong>Replace the design</strong> or <strong>Add to the design</strong>.</li>
+<li>Listening planes become zones with their exact surface (the height of every corner; curved planes as ring
+    segments), with ArrayCalc's listener height; other plane types come in as keep-quiet zones.</li>
+<li>Line arrays and flown sub columns become hangs with ArrayCalc's frame angle and splays (auto-splay off) and the
+    trim from the frame height; point-source groups one fill per cabinet; ground SUB arrays one stack per position.</li>
+<li>Delays come in without ArrayCalc's 0.3 ms amplifier latency (and the 5.9 ms ArrayProcessing latency when any array
+    uses it), so they read as Lapis alignment. Levels and mutes are listed for the phase presets.</li>
+<li>Coordinates go through the origin and audience direction set in the window: a project made from the build sheet
+    comes back where it was.</li>
+<li>ArrayCalc's own rigging results stay with the show: the Rigging card gets an <strong>ArrayCalc</strong> column (weight without
+    cable, front / rear pick, single pick hole, lowest edge) beside Lapis's numbers.</li>
+<li><strong>Level target over distance</strong> (line arrays with the level taper): <em>Even</em> (the same level everywhere, as
   before), <em>Falling</em> (0 / −3 / −3 dB per doubling of distance in the front, central and rear third: ArrayCalc's
   ArrayProcessing default) or your own slopes and borders. The taper only lowers channel pairs, by up to 6 dB;
-  ArrayProcessing works per cabinet and per frequency, so use it in ArrayCalc for the real thing.
-- <strong>d&amp;b KSL rigging from ArrayCalc</strong>: KSL8 / KSL12 57.42 kg, KSL-SUB 83 kg, the KSL flying frame 51.2 kg, the
+  ArrayProcessing works per cabinet and per frequency, so use it in ArrayCalc for the real thing.</li>
+<li><strong>d&amp;b KSL rigging from ArrayCalc</strong>: KSL8 / KSL12 57.42 kg, KSL-SUB 83 kg, the KSL flying frame 51.2 kg, the
   cabinet pitch (0.3322 / 0.4525 m) and the centre of gravity are fitted to the pick loads ArrayCalc 12 gives for 7
   hangs (all within 10 kg); flown KSL-SUB columns get a balance too. The single pick hole is numbered 1 … 26 as in
   ArrayCalc (front pick 1, rear 26), and the load is shown in % of the DGUV 17 load limit, as ArrayCalc's Sources view
-  does ("38 % of load limit" for 10 × KSL8). Lapis's weights add 30 kg of cable per hang.</p>
-<p><strong>Measured responses (Tracebook)</strong>
-- Tracebook (<a href="https://trace-book.org">trace-book.org</a>) is a non-profit community library of loudspeaker transfer
+  does ("38 % of load limit" for 10 × KSL8). Lapis's weights add 30 kg of cable per hang.</li>
+</ul>
+<h3 id="measured-responses-tracebook">Measured responses (Tracebook)</h3>
+<ul>
+<li>Tracebook (<a href="https://trace-book.org">trace-book.org</a>) is a non-profit community library of loudspeaker transfer
   functions measured in the field. Under <strong>Speakers</strong>, <strong>Tracebook…</strong> lists the approved measurements of that model,
   shows magnitude and phase, and <strong>Use this measurement</strong> puts it in the prediction: its magnitude shape and phase,
   smoothed to 1/6 octave and normalised over the passband (the level stays set by the rating). The measurement is
   fetched live from Tracebook when you ask (internet needed the first time), kept in this browser, and saved with
-  the show; the Speakers card credits it and links to it. Nothing of Tracebook ships with Lapis.
-- The Library shows the same measurements: the <strong>~</strong> button on a speaker row.
-- <strong>Subs and mains</strong> (in Alignment and fills): per pair of sub system and main system playing in the phase, the
+  the show; the Speakers card credits it and links to it. Nothing of Tracebook ships with Lapis.</li>
+<li>The Library shows the same measurements: the <strong>~</strong> button on a speaker row.</li>
+<li><strong>Subs and mains</strong> (in Alignment and fills): per pair of sub system and main system playing in the phase, the
   delay and polarity that sum them best from half to twice the crossover frequency, at the seats where both arrive
   within 10 dB, with the real positions, and the measured responses where chosen. Lapis takes the smallest delay
   within 0.5 dB of the best, because delays one period apart line up the phase at the crossover too, and says how
   clear the answer is. <strong>Apply</strong> sets it on the subs (or on the mains when the subs would need less than none).
   Tracebook phase is relative to each analyzer's delay locator, and measurements come from different rigs: treat the
-  answer as a starting point and measure the crossover on site.</p>
-<p><strong>Out of the tab</strong>
-- <strong>Send to Outputs</strong>: one output row per hang (speaker, quantity, system, placement; trim, tilts and splays in
+  answer as a starting point and measure the crossover on site.</li>
+</ul>
+<h3 id="out-of-the-tab">Out of the tab</h3>
+<ul>
+<li><strong>Send to Outputs</strong>: one output row per hang (speaker, quantity, system, placement; trim, tilts and splays in
   Remarks), with a free bus and rack output when the console has one. Sending again updates those rows; your own
   rows stay. The amp patch, Equipment, the quote and the Diagram follow. Motors, flying frames and safety steels go
-  into Other equipment, group Rigging. Brand-neutral speakers are added to your library with a "Generic 4-ch amp".
-- <strong>DXF overlay</strong>: the hangs, aim arrows, coverage arcs and labels on layers 150-AUDIO_PA_<em>, in millimetres, to insert
-  at 0,0 in the venue drawing.
-- </em><em>Print</em>*: the layout, the hangs, the presets, a coverage plan per phase, the results and the rigging.</p>
-<p><strong>How the prediction works, and where it comes from</strong>
-- Summation: every element is summed as a complex pressure (level, distance, delay, polarity) at 9 frequencies per
+  into Other equipment, group Rigging. Brand-neutral speakers are added to your library with a "Generic 4-ch amp".</li>
+<li><strong>DXF overlay</strong>: the hangs, aim arrows, coverage arcs and labels on layers 150-AUDIO_PA_*, in millimetres, to insert
+  at 0,0 in the venue drawing.</li>
+<li><strong>Print</strong>: the layout, the hangs, the presets, a coverage plan per phase, the results and the rigging.</li>
+</ul>
+<h3 id="how-the-prediction-works-and-where-it-comes-from">How the prediction works, and where it comes from</h3>
+<ul>
+<li>Summation: every element is summed as a complex pressure (level, distance, delay, polarity) at 9 frequencies per
   octave; the octave is their energy average. Arrays couple, overlapping fills comb (McCarthy, <em>Sound Systems: Design
-  and Optimization</em>, 3rd ed., ch. 7; the method of Merlijn van Veen's calculators).
-- Elements: a line source of the element's height vertically (Olson, <em>Elements of Acoustical Engineering</em>, eq. 2.24),
+  and Optimization</em>, 3rd ed., ch. 7; the method of Merlijn van Veen's calculators).</li>
+<li>Elements: a line source of the element's height vertically (Olson, <em>Elements of Acoustical Engineering</em>, eq. 2.24),
   hinged at the front edge on the curve of the splays; horizontally the stated coverage down to 25 000 ÷ (coverage ×
-  width in mm) Hz and wider below, with the rear rejection of cardioid elements.
-- Cardioid subs: a gradient pair, the rear source one spacing behind, delayed by spacing ÷ c and polarity inverted
-  (McCarthy 10.2). LR4 crossover between subs and mains.
-- Air: speed of sound from temperature, humidity and altitude (Cramer 1993), absorption per ISO 9613-1. A bare
-  floor is an image source with reflection 0.9; seated audience absorbs above 500 Hz.
-- Timing: under 6 cycles combs, 6–24 cycles is space, over 24 cycles an echo (McCarthy 5.3).
-- Room and STI: Sabine absorption from volume and T30, the late field after Barron, STI per IEC 60268-16 (7 octaves,
+  width in mm) Hz and wider below, with the rear rejection of cardioid elements.</li>
+<li>Cardioid subs: a gradient pair, the rear source one spacing behind, delayed by spacing ÷ c and polarity inverted
+  (McCarthy 10.2). LR4 crossover between subs and mains.</li>
+<li>Air: speed of sound from temperature, humidity and altitude (Cramer 1993), absorption per ISO 9613-1. A bare
+  floor is an image source with reflection 0.9; seated audience absorbs above 500 Hz.</li>
+<li>Timing: under 6 cycles combs, 6–24 cycles is space, over 24 cycles an echo (McCarthy 5.3).</li>
+<li>
+<p>Room and STI: Sabine absorption from volume and T30, the late field after Barron, STI per IEC 60268-16 (7 octaves,
   14 modulation frequencies, male weighting) from direct, early and late energy, without masking. Critical distance
   Dc = 0.057 √(Q·V/T).</p>
-<ul>
-<li>Walls and ceiling (Venue card › <strong>Wall and ceiling reflections</strong>): each element gets a first-order image in
+</li>
+<li>
+<p>Walls and ceiling (Venue card › <strong>Wall and ceiling reflections</strong>): each element gets a first-order image in
   the side walls, the back wall, the stage-end wall and the ceiling of the room box, with the element's own pattern in
   the direction the real element sends that ray and √(1 − α) of the surface per octave (Allen &amp; Berkley, 1979). The
   room box is centred on the areas (or on Room centre x / y); the stage end is the top of the plan. Off: free field
-  plus the floor, as before. Compare the coverage map with and without.</li>
+  plus the floor, as before. Compare the coverage map with and without.</p>
+</li>
 </ul>
-<p><strong>Level and hearing</strong>
-- Set the <strong>show level</strong> (dB(A) LAeq) at the FOH area or the median seat and a <strong>programme</strong> (live music, dance,
+<h3 id="level-and-hearing">Level and hearing</h3>
+<ul>
+<li>Set the <strong>show level</strong> (dB(A) LAeq) at the FOH area or the median seat and a <strong>programme</strong> (live music, dance,
   pink noise, speech). Lapis works out the A- and C-weighted level per seat from the system's response per octave:
-  the median and loudest seat, the share of seats over your limit, LC − LA (bass weight).
-- <strong>Heard as (phon)</strong>: the loudness per band at the median seat after ISO 226:2003; at lower levels the ear loses
-  bass and top faster than mids.
-- <strong>Limits</strong>: NL convenant 103 dB(A) LAeq,15 min at FOH, Gezondheidsraad advice 100 dB(A), GGD GHOR target 92 dB(A)
-  at the loudest public place (88 for children), WHO 2022 100 dB LAeq,15 min, or your own. Check the rule that applies.
-- <strong>Coverage › dB(A)</strong>: the programme A-weighted per seat, relative to the show level (0 = the show level).
-  <strong>dB(C)</strong>: C-weighted, relative to the median seat; it shows where the bass builds up or thins out.
-- <strong>Crew exposure</strong> (EU 2003/10/EC): the time at FOH and at the loudest seat to reach 80 and 85 dB(A) LEX,8h (3 dB
-  exchange rate) and the LEX,8h of a show of the length you set.
-- Crowd noise, the stage and the reverberant field are not added: measure on the day.</p>
-<p><strong>Sections</strong>
-- The venue cut by a vertical plane, like a prediction program's section view: the floor and the ear line of every
+  the median and loudest seat, the share of seats over your limit, LC − LA (bass weight).</li>
+<li><strong>Heard as (phon)</strong>: the loudness per band at the median seat after ISO 226:2003; at lower levels the ear loses
+  bass and top faster than mids.</li>
+<li><strong>Limits</strong>: NL convenant 103 dB(A) LAeq,15 min at FOH, Gezondheidsraad advice 100 dB(A), GGD GHOR target 92 dB(A)
+  at the loudest public place (88 for children), WHO 2022 100 dB LAeq,15 min, or your own. Check the rule that applies.</li>
+<li><strong>Coverage › dB(A)</strong>: the programme A-weighted per seat, relative to the show level (0 = the show level).
+  <strong>dB(C)</strong>: C-weighted, relative to the median seat; it shows where the bass builds up or thins out.</li>
+<li><strong>Crew exposure</strong> (EU 2003/10/EC): the time at FOH and at the loudest seat to reach 80 and 85 dB(A) LEX,8h (3 dB
+  exchange rate) and the LEX,8h of a show of the length you set.</li>
+<li>Crowd noise, the stage and the reverberant field are not added: measure on the day.</li>
+</ul>
+<h3 id="sections">Sections</h3>
+<ul>
+<li>The venue cut by a vertical plane, like a prediction program's section view: the floor and the ear line of every
   area the cut crosses (green: audience, yellow dashes: kept quiet), the room's walls and ceiling (dashed), the hangs
   within 3 m of the cut with each element at its tilt, the rays of the top and bottom element (a fill: its vertical
   coverage), and the level in the whole plane in one octave (125 Hz … 4 kHz), relative to the median ear position on
-  the cut, in the colours of the coverage map.
-- <strong>Long section</strong>: through the chosen hang along its aim (<strong>Through</strong>); <strong>Shift sideways</strong> moves the cut off its axis,
+  the cut, in the colours of the coverage map.</li>
+<li><strong>Long section</strong>: through the chosen hang along its aim (<strong>Through</strong>); <strong>Shift sideways</strong> moves the cut off its axis,
   onto a seat block beside it. <strong>Cross section</strong>: square to that hang's aim, at a <strong>distance from the hang</strong> (half
-  its throw to start with).
-- Under the drawing: a level chart along the ear line on the same distance scale, with the ±3 dB band around the
+  its throw to start with).</li>
+<li>Under the drawing: a level chart along the ear line on the same distance scale, with the ±3 dB band around the
   median shaded. A second chart gives <strong>dB(A)</strong> along the ear line for the whole programme, with the show level,
   programme and limit of Level and hearing (the limit is the red dashed line). A third chart gives the <strong>STI</strong>
   along the ear line (IEC 60268-16, on the bad … excellent bands), with the speech-to-noise ratio of the room settings
-  (solid) and in a quiet room (dashed); the line under the drawing gives its average and worst tenth.
-- Under the drawing: the spread along the ear line (80 % of the points) and the front and back tenth, so you see at a
-  glance whether the far rows get as much as the near ones. Hangs further from the cut are named.
-- Off the ear line there is no audience in the way: the plane shows the free field of the rig (plus the floor
+  (solid) and in a quiet room (dashed); the line under the drawing gives its average and worst tenth.</li>
+<li>Under the drawing: the spread along the ear line (80 % of the points) and the front and back tenth, so you see at a
+  glance whether the far rows get as much as the near ones. Hangs further from the cut are named.</li>
+<li>Off the ear line there is no audience in the way: the plane shows the free field of the rig (plus the floor
   reflection below 500 Hz and the walls when ticked). The settings are kept with the show; <strong>SVG</strong> saves the drawing,
-  and the PA print has a page with the long and the cross section of the current phase.
-- The cut shows on the plan as a dashed line from A to B. <strong>Draw on the plan</strong>, then click A and B on the plan
+  and the PA print has a page with the long and the cross section of the current phase.</li>
+<li>The cut shows on the plan as a dashed line from A to B. <strong>Draw on the plan</strong>, then click A and B on the plan
   (Esc stops): the <strong>A–B</strong> section runs exactly between them, anywhere in the venue. Long and Cross keep working as
-  before; the drawn cut stays for A–B.</p>
+  before; the drawn cut stays for A–B.</li>
+</ul>
 <p>It is a design aid: no diffraction, no wind or temperature gradients and only first-order reflections from walls and
 roof (when ticked). Check the final design in the maker's prediction software and measure on site.</p><div class="pn"><span>← <a href="../desks-racks/">Desks &amp; racks</a></span><span><a href="../metering/">Metering</a> →</span></div>
 </main>
