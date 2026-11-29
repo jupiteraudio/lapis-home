@@ -69,6 +69,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
 @media (max-width:900px){.flow{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}header nav{display:none}}
 @media (max-width:520px){.flow{grid-template-columns:1fr}}
+.news{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 0;max-width:640px}.news input[type=email]{flex:1 1 260px;padding:12px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}.news input[type=email]:focus{outline:2px solid var(--acc);outline-offset:1px}.news button{cursor:pointer;font:inherit;font-weight:600}.hp{position:absolute;left:-5000px}
 </style>
 </head>
 <body>
@@ -215,6 +216,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 <p class="note">A student who also does paid shows: studying is free; paid shows need a licence for the tools beyond the documentation. This is a summary; the binding terms are the licence text and the agreement you receive. <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/">PolyForm Noncommercial 1.0.0</a>. Desk drivers are in beta: try them on the desk before a show.</p>
 </section>
 
+<section id="news">
+<h2>Lapis news</h2>
+<p class="sub">New releases, field notes and the occasional tip, a few times a year. No spam; every email has a one-click unsubscribe.</p>
+<!-- Brevo form "Lapis news signup (website)", list "Lapis news" (#3), double opt-in -->
+<form class="news" method="POST" action="https://06d58893.sibforms.com/serve/MUIFAJE-NRq04Fy4zkJ0Ahour2pyz_fvYYQaktphPLhD3W9zElVOFIVE-uHDnxQC14UJcug3USE4GO6cOkjyuuFDIl9q2WHWZGrvt2JIgke90k80L8ogiYNnPrhtRgYO3u_IPnDiR3z4NWkmXa2_HCNldkaVU8scuWZl4W94Vpn3GzzrAkD6rimXZKsdUlhtEhTG5EWHsVihDtghuQ==" target="_blank">
+<label for="nl-email" class="hp">Email</label>
+<input id="nl-email" type="email" name="EMAIL" placeholder="you@example.com" autocomplete="email" required>
+<input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="locale" value="en">
+<input type="hidden" name="html_type" value="simple">
+<button class="btn primary" type="submit">Subscribe</button>
+</form>
+<p class="note">We send a confirmation email first. Your address is used only for Lapis news and is handled by Brevo on our behalf. <a href="privacy/">Privacy</a></p>
+</section>
+
 <section id="contact">
 <h2>Contact</h2>
 <p class="sub">Trying Lapis on a real show or real gear? See <a href="testers/">Test Lapis</a>, and tell us what you find through the <a href="feedback/">feedback form</a>. Questions, a demo, or a quote for a larger company: write to <a href="mailto:info@jupiteraudio.org?subject=Lapis">info@jupiteraudio.org</a>.</p>
@@ -224,7 +240,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 
 <footer><div class="wrap">
 <span><span class="dot"></span>Lapis is made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · Tommaso Rolff</span>
-<span>© 2026 Jupiter Audio</span>
+<span><a href="privacy/">Privacy</a> · © 2026 Jupiter Audio</span>
 </div></footer>
 </body>
 </html>
