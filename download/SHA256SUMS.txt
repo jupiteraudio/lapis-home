@@ -1,4 +1,4 @@
-79015388df8ad35870d1e811d0f2cba540c343295a34b08bfa1e1cead1d2c0e8  lapis-bridge.cjs
+040a747c07036043f6a61a0d9ff456d615b6897c3a097cc027da5d026eba6fb0  lapis-bridge.cjs
 24197ca48d27eea0633237c712ce9a7bde2d510dd2d53c94119a149cd8de69fa  Start-Lapis-Bridge.command
 a075fa703dd0cffdffc63d76fb531558370ddd83006f0475c629030bb84fd7d9  Start-Lapis-Bridge.bat
-e70e0222eb1f8f4a56b5eb06abcce338f367c2b43568ca66ca61167758dece4e  ../app/index.html
+1c7d976f87b11235c61e9c696f08a3943ea9a4ec75c0c00cedf334a6ac0ae646  ../app/index.html
