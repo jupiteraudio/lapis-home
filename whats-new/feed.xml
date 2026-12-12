@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>What's new in Lapis</title>
+  <subtitle>Every Lapis release that went live on lapis.jupiteraudio.org</subtitle>
+  <id>https://lapis.jupiteraudio.org/whats-new/</id>
+  <link rel="self" href="https://lapis.jupiteraudio.org/whats-new/feed.xml"/>
+  <link href="https://lapis.jupiteraudio.org/whats-new/"/>
+  <updated>2026-12-12T12:00:00Z</updated>
+  <author><name>Jupiter Audio</name><uri>https://jupiteraudio.org</uri></author>
+  <entry>
+    <title>Lapis 2.40.0: Channel presets for 37 instruments (EQ, compressor from autogain, release to tempo) pushed to every desk family with a strip protocol, DiGiCo attack and release, DWG drawings straight into the venue, ADM-OSC renderers</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.40.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-40-0"/>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Channel presets for 37 instruments (EQ, compressor from autogain, release to tempo) pushed to every desk family with a strip protocol, DiGiCo attack and release, DWG drawings straight into the venue, ADM-OSC renderers.&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;DWG import.&lt;/strong&gt; PA design › &lt;em&gt;Import drawing&lt;/em&gt; opens DWG files directly (AutoCAD R13 to 2018 and later), next to DXF; no converting first. It works offline and the drawing stays on your computer.&lt;/li&gt;
+&lt;li&gt;The import window shows a preview, the size in metres and the number of seats, and follows every choice. Layers that are off or frozen in the drawing start unticked; seats drawn more than once are ticked once; drawings far from their origin can be moved to 0, 0.&lt;/li&gt;
+&lt;li&gt;What cannot be drawn (curved 3D surfaces, add-on objects, missing xrefs) is said in the window.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The venue from the drawing, as one surface.&lt;/strong&gt; &lt;em&gt;Build the venue&lt;/em&gt; (import window) measures the drawing&#x27;s 3D floors and makes the whole walkable venue one continuous surface without gaps: stands (a plane through their rows, curved rows as curved planes), aisles, stairs, walkways, the floor and the stage, each at its real height, with shared borders. Parts are typed audience, corridor or stage; all go to ArrayCalc as listening planes. The window gives the area, the share within 10 cm of the drawing, the widest crack and the seats&#x27; accuracy before you import. On the Sport Event arena: 237 planes over 3,846 m², 99.8 % covered, seats median 1 mm; ArrayCalc 13 keeps them unchanged. Built in a worker, about 10 s for an arena.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ArrayCalc planes are exact.&lt;/strong&gt; ArrayCalc bends a plane whose front and back edges are not level and parallel. Lapis now writes every area as planes of that form (an outline of another shape becomes several that meet), curved areas as ArrayCalc&#x27;s own curved planes, in full precision; before, an area was one quadrangle that held the most of it, rounded to a centimetre. The venue can be exported without loudspeakers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;DXF import reads more&lt;/strong&gt;: binary DXF, arcs in polylines, ellipses, splines, faces and meshes, arrayed and tilted blocks, dynamic blocks by their own name. Paper layouts and invisible objects stay out. Lines stacked at several heights come in once.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fix&lt;/strong&gt;: Room › &lt;em&gt;Fit to the drawing&lt;/em&gt; did not work on an imported drawing.&lt;/li&gt;
+&lt;li&gt;For developers: &lt;code&gt;src/js/cad.js&lt;/code&gt; (SDCad) and &lt;code&gt;src/js/cad-venue.js&lt;/code&gt; (SDCadVenue), &lt;code&gt;src/js/cad-surface.js&lt;/code&gt; (SDCadSurface), the reader derived in part from ACadSharp (MIT; its notice stays in every build). &lt;code&gt;acPlanes&lt;/code&gt; and &lt;code&gt;acStore&lt;/code&gt; in pa-engine.js. Tests cad-unit.cjs, cad-venue-unit.cjs and cad-surface-unit.cjs (quick), zcad.cjs.&lt;/li&gt;
+&lt;/ul&gt;&lt;h3&gt;For the engineer&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Channel presets by instrument&lt;/strong&gt;: 37 instruments (from kick to cello, hand drums and percussion included), each value with its source, shown as a tooltip. EQ from four EQ cheat sheets (Sonicbids, Abletunes, Hyperbits, the ReaEQ instrument presets), read the same way every time; a &lt;strong&gt;low-pass&lt;/strong&gt; column. &lt;strong&gt;Compressor&lt;/strong&gt; ratio, attack and release from Sound On Sound, ProSoundWeb, Dummies and the BlueMax presets; the &lt;strong&gt;threshold from autogain&lt;/strong&gt;: where the loudest peaks get 3 to 4 dB of gain reduction, from each channel&#x27;s measured average and peak (&lt;strong&gt;Thresholds from autogain&lt;/strong&gt;), or from the middle of the window and a typical crest factor until Listen has run. Gates follow the average too. &lt;strong&gt;Release to tempo&lt;/strong&gt;: the song&#x27;s BPM sets every compressor&#x27;s release to a note value (60 000 ÷ BPM is a quarter note), the one nearest each preset&#x27;s own release unless you choose one.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Push to more desks&lt;/strong&gt;: X Air / MR, Yamaha over RCP (CL, QL, TF, DM7, DM3, RIVAGE) and over OSC (DM7, DM5, RIVAGE), and the WING now from the app too; LPF on DiGiCo, WING and Yamaha; compressor attack and release on X32 / X Air, WING and DiGiCo (sent in seconds, as the DiGiCo command list gives them; every DiGiCo strip value is clamped to the list&#x27;s range). Not yet checked on those desks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ADM-OSC renderers&lt;/strong&gt; (spec v1.0) on Desks &amp;amp; racks › System processors: L-ISA, SPAT Revolution, d&amp;amp;b En-Bridge, HOLOPHONIX, TiMax and anything else that speaks ADM-OSC. Identify shows which messages the renderer answers; every object&#x27;s position (polar or Cartesian, packed or per axis), width, gain, distances, mute and name, the listener and the scene change, with Send, Undo and Read everything. &lt;strong&gt;Names from the input list&lt;/strong&gt; names object n after input channel n. &lt;strong&gt;Listen 5 s&lt;/strong&gt; shows what a desk, QLab or a tracking system sends, each position in both forms. Tested against a pretend renderer only.&lt;/li&gt;
+&lt;/ul&gt;&lt;details&gt;&lt;summary&gt;For assistants and the Bridge&lt;/summary&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;lapis_venue_from_drawing&lt;/code&gt;&lt;/strong&gt; (MCP, also in the packaged bridge&#x27;s tools): a DWG or DXF into the show&#x27;s venue, the same way as the Import window (shared code: &lt;code&gt;src/js/cad-import.js&lt;/code&gt;, used by pa.js and the tool). Preview with the numbers to check (size, seats on the planes, stage, notes, the layers and seat blocks to choose from), &lt;code&gt;apply: true&lt;/code&gt; writes plan, seats, zones and the fit; then &lt;code&gt;lapis_pa&lt;/code&gt; and &lt;code&gt;lapis_arraycalc&lt;/code&gt; work on the drawing&#x27;s planes. Playbook: PA design, step 0. Test mcp-drawing.cjs (quick). Not yet in the evaluation set.&lt;/li&gt;
+&lt;li&gt;Bridge &lt;code&gt;/v2/strip&lt;/code&gt;: items also take &lt;code&gt;lpfOn&lt;/code&gt;, &lt;code&gt;lpf&lt;/code&gt;, &lt;code&gt;compAtt&lt;/code&gt;, &lt;code&gt;compRel&lt;/code&gt;; drivers &lt;code&gt;xair&lt;/code&gt;, &lt;code&gt;yrcp&lt;/code&gt;, &lt;code&gt;yosc&lt;/code&gt; added (&lt;code&gt;yosc&lt;/code&gt; answers &lt;code&gt;noUndo: true&lt;/code&gt;); settings a desk cannot take come back in &lt;code&gt;skipped&lt;/code&gt;, values it would not take in &lt;code&gt;refused&lt;/code&gt;. &lt;code&gt;src/js/eq-presets.js&lt;/code&gt; (SDEqPresets: the presets, their sources, &lt;code&gt;thresholds(preset, {avg, peak}, window)&lt;/code&gt;); autogain keeps each channel&#x27;s level in &lt;code&gt;show.gainCfg.levels&lt;/code&gt;. Tests eqpresets-unit (quick), stripsbridge, zstrips.&lt;/li&gt;
+&lt;li&gt;Bridge: &lt;code&gt;/v2/admosc&lt;/code&gt; (&lt;code&gt;action: schema | plan | convert | info | get | set | readall | restore | raw | listen&lt;/code&gt;; &lt;code&gt;objects&lt;/code&gt;, &lt;code&gt;port&lt;/code&gt; (4001), &lt;code&gt;replyPort&lt;/code&gt; (4002), &lt;code&gt;listenPort&lt;/code&gt;). Writes need &quot;Allow desk parameter changes&quot;, &lt;code&gt;confirm: true&lt;/code&gt; and a licence; &lt;code&gt;listen&lt;/code&gt; and reads are free. &lt;code&gt;bridge/admosc-model.mjs&lt;/code&gt; (every message with range and default, the spec&#x27;s conversion, the implementation matrix), &lt;code&gt;bridge/admosc.mjs&lt;/code&gt;, pretend renderer &lt;code&gt;bridge/mock-admosc.mjs&lt;/code&gt; (UDP 4001 in the test desks). Tests admosc-unit.cjs (quick), admoscbridge.cjs, zadmosc.cjs.&lt;/li&gt;
+&lt;/ul&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.39.1: Licence check pinned to Polar API version 2026-10, ahead of Polar&#x27;s switch to 2027-01 on 11 Jan 2027</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.39.1</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-39-1"/>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Licence check pinned to Polar API version 2026-10, ahead of Polar&#x27;s switch to 2027-01 on 11 Jan 2027.&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;The Bridge and the web licence check send &lt;code&gt;Polar-Version: 2026-10&lt;/code&gt; (Bridge: override with &lt;code&gt;LAPIS_POLAR_VERSION&lt;/code&gt;). The web check retries once without the header if the browser refuses the request, so nobody gets locked out.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.39.0: Waves eMotion LV1 (beta): names, 48V, preamp gain and the desk&#x27;s scene list over the LV1&#x27;s own remote link; scenes over rtpMIDI as before; DiGiCo bus names and group routing from Lapis; stereo pairs on odd channels (4 Dec 2026). Beta: tested against a pretend LV1, not yet on a real desk.</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.39.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-39-0"/>
+    <updated>2026-12-04T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Waves eMotion LV1 (beta): names, 48V, preamp gain and the desk&#x27;s scene list over the LV1&#x27;s own remote link; scenes over rtpMIDI as before; DiGiCo bus names and group routing from Lapis; stereo pairs on odd channels (4 Dec 2026). Beta: tested against a pretend LV1, not yet on a real desk.&lt;/p&gt;&lt;/div&gt;&lt;h3&gt;For the engineer&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Stereo input pairs start on an odd channel.&lt;/strong&gt; Lapis recognises a pair by its names on two neighbouring channels (&quot;Keys L&quot; / &quot;Keys R&quot;, &quot;OH Left&quot; / &quot;OH Right&quot;, also with a bracket after the side, or from the desk name). The Inputs tab&#x27;s patch checks mark a pair whose L is on an even channel (to fix) and an L and R of one name that are not neighbours.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Put stereo pairs on odd channels&lt;/strong&gt; moves them in one step: back into a free channel before the pair, else the pair and the channels after it move up one. Monitor mixes and monitor-desk levels move with their channels; a channel patched to its own socket follows the new number.&lt;/li&gt;
+&lt;li&gt;The agent tools refuse a change that puts a pair&#x27;s L on an even channel (pairs already there do not block other changes) and say which channels to use. Playbook: Inputs.&lt;/li&gt;
+&lt;li&gt;Shared in show-schema.js (&lt;code&gt;stereoPairs&lt;/code&gt;, &lt;code&gt;stereoOrder&lt;/code&gt;); the Node tools load core-state-library.js and show-ops.js with it. New tests: stereo-unit.cjs (quick), zstereo.cjs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;DiGiCo: buses and groups from Lapis&lt;/strong&gt; (3 Dec). Console › &lt;em&gt;Buses and groups on the desk&lt;/em&gt; reads the desk&#x27;s group, aux, matrix and control group names and pushes the ones in Outputs › Buses and FX (12 characters), and routes inputs to groups. A group&#x27;s new &lt;strong&gt;Inputs&lt;/strong&gt; field takes numbers, ranges (1-10), stage positions (Drums) or input names. The routing message is not confirmed in a DiGiCo document, so every one is read back and anything the desk does not confirm is listed to route by hand. Control groups get their name only. Bus type &lt;strong&gt;VCA&lt;/strong&gt; (VCA / DCA / control group) in the bus list.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LV1 remote link.&lt;/strong&gt; Lapis now talks to the LV1 the way Waves&#x27; MyFOH app does (OSC over TCP on the normal network port), found by the desk&#x27;s own announcement. Console tab: &lt;strong&gt;Read desk&lt;/strong&gt; and &lt;strong&gt;Push&lt;/strong&gt; for names (16 characters), 48V (the LV1 reports it only after a change), preamp gain on the Gain card. Colours cannot be set on an LV1. Console › &lt;strong&gt;Link&lt;/strong&gt; chooses the remote link (default) or rtpMIDI (scenes only, as in the first LV1 beta).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LV1 scenes over the remote link&lt;/strong&gt;: Snapshots › Import › &lt;em&gt;Take the list from the LV1&lt;/em&gt; (names and numbers from the desk), recall, next / previous, Follow the desk. The program-change checks apply only to the rtpMIDI link.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LV1 scene recall and Follow the desk over rtpMIDI&lt;/strong&gt; (from the first LV1 beta, 27 Nov): with MIDI program change on the Snapshots tab (scene 1 = program 0), scenes up to 128.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Library 15&lt;/strong&gt;: the eMotion LV1 Classic corrected after Waves&#x27; data sheet: 16 preamps and 12 line outs on the console (it had none), 24 aux, 8 matrix, remote &quot;rtpMIDI/UDP 5004&quot;, now with a source. New SoundGrid stage boxes (IONIC 16 / 24, DSPro StageGrid 4000, DiGiGrid IOX / IOS). Your own edits survive the update.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Show control&lt;/strong&gt;: &quot;Waves eMotion LV1 (rtpMIDI)&quot; in the device list.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Import fix&lt;/strong&gt;: a port label like &quot;IO3 - 1&quot; no longer proposes a stage box that cannot work with the chosen desk (the new IONIC 24 was offered for a dLive).&lt;/li&gt;
+&lt;/ul&gt;&lt;details&gt;&lt;summary&gt;For assistants and the Bridge&lt;/summary&gt;&lt;ul&gt;
+&lt;li&gt;Bridge: &lt;code&gt;/v2/buses&lt;/code&gt; (&lt;code&gt;action: read | write&lt;/code&gt;, write needs &lt;code&gt;confirm: true&lt;/code&gt; and a licence): &lt;code&gt;digico.readBuses&lt;/code&gt;, &lt;code&gt;digico.writeBuses&lt;/code&gt; (names, &lt;code&gt;inputs&lt;/code&gt; / &lt;code&gt;clear&lt;/code&gt; per group, read-back of each routing message). &lt;code&gt;buses&lt;/code&gt; in the /status driver list. Tests dgbus-unit.cjs, zdgbus.cjs.&lt;/li&gt;
+&lt;li&gt;Bridge: the &lt;code&gt;waves&lt;/code&gt; driver gains &lt;code&gt;info&lt;/code&gt;, &lt;code&gt;read&lt;/code&gt;, &lt;code&gt;write&lt;/code&gt; (names), &lt;code&gt;readPhantom&lt;/code&gt; / &lt;code&gt;writePhantom&lt;/code&gt;, &lt;code&gt;readGain&lt;/code&gt; / &lt;code&gt;writeGain&lt;/code&gt; and scenes (&lt;code&gt;list&lt;/code&gt;, &lt;code&gt;recall&lt;/code&gt;, &lt;code&gt;next&lt;/code&gt;, &lt;code&gt;prev&lt;/code&gt;, &lt;code&gt;current&lt;/code&gt;) over the remote link (&lt;code&gt;bridge/lv1osc.mjs&lt;/code&gt;: /zDNS discovery, framing, handshake, ping / pong). Request fields &lt;code&gt;via: &quot;midi&quot;&lt;/code&gt; (rtpMIDI scenes, &lt;code&gt;midiCh&lt;/code&gt;, &lt;code&gt;pcBase&lt;/code&gt;) and &lt;code&gt;oscPort&lt;/code&gt; (skip discovery). Without an announcement a recall falls back to rtpMIDI.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;bridge/rtpmidi.mjs&lt;/code&gt;: RTP-MIDI (AppleMIDI) session in plain Node: invitation on the control and data ports, clock sync every 10 s, program changes out, the desk&#x27;s channel messages in.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;bridge/osc.mjs&lt;/code&gt; encodes float64 (&lt;code&gt;d&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Pretend desks: an LV1 remote link on tcp 47313, announced on udp 13337 (&lt;code&gt;bridge/mock-lv1osc.mjs&lt;/code&gt;), next to the rtpMIDI LV1 on udp 5004 / 5005.&lt;/li&gt;
+&lt;li&gt;Tests: lv1osc-unit.cjs (framing, discovery, the driver against the pretend LV1), waves-unit.cjs, zwaves.cjs (Console, Snapshots, both links through the Bridge).&lt;/li&gt;
+&lt;li&gt;Protocol sources: Bitfocus Companion LV1 module (MIT), see docs/PROTOCOL-SOURCES.md.&lt;/li&gt;
+&lt;/ul&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.38.0: Every parameter of the X32 / M32, WING, Yamaha DM7 / DM5 / DM3 / RIVAGE PM (OSC), d&amp;b DS100 and Meyer GALAXY; day schedule; inputs over the network without a stage rack; WING family and rack mixers in the library (2 Dec 2026, library 14).</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.38.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-38-0"/>
+    <updated>2026-12-04T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Every parameter of the X32 / M32, WING, Yamaha DM7 / DM5 / DM3 / RIVAGE PM (OSC), d&amp;amp;b DS100 and Meyer GALAXY; day schedule; inputs over the network without a stage rack; WING family and rack mixers in the library (2 Dec 2026, library 14).&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Day schedule&lt;/strong&gt; on the Metadata tab: the run of the show day, one row per item (time, end, what, who, where, type, notes), for a production with more than one soundcheck and show time. Paste it from a production sheet or spreadsheet (English or Dutch headers, or none: &quot;09:30 - 10:30 &lt;tab&gt; Load-in&quot;), the type is guessed from the words. Kept in time order (after midnight stays at the end), with checks: no time, end before start, two sets or soundchecks at once in one place, show details that disagree with the schedule.&lt;/li&gt;
+&lt;li&gt;The show details get a &lt;strong&gt;Date&lt;/strong&gt;. The first soundcheck and show on the schedule fill the show details when they are empty (or with &lt;em&gt;Use for the show details&lt;/em&gt;); printed headers take them from the schedule when the fields are empty and print the date next to the show time.&lt;/li&gt;
+&lt;li&gt;Printed as &lt;strong&gt;Day schedule&lt;/strong&gt; (Print, &lt;code&gt;lapis_render&lt;/code&gt; doc &lt;code&gt;day&lt;/code&gt;, the crew link), and as a box on the advance sheet.&lt;/li&gt;
+&lt;li&gt;Show file: &lt;code&gt;show.schedule&lt;/code&gt; (a list; JSON schema &lt;code&gt;scheduleRow&lt;/code&gt;), checked by the validator. The agent tools write it with &lt;code&gt;schedule.+&lt;/code&gt;: &lt;code&gt;&quot;9:30&quot;&lt;/code&gt; and &lt;code&gt;&quot;09:30 - 10:30&quot;&lt;/code&gt; are read, the type is guessed when left out; &lt;code&gt;lapis_overview&lt;/code&gt; counts &lt;code&gt;schedule_rows&lt;/code&gt;. Playbook section &lt;em&gt;Day schedule&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A desk with a protocol and no stage rack&lt;/strong&gt; (an M32 with a Dante card fed from the network) now gets that protocol&#x27;s channels as network inputs and outputs: as many as the link carries, capped by the desk&#x27;s option card (M32 + Dante: 32 in, 32 out). They come first in the default patch (&lt;code&gt;Card In 01…&lt;/code&gt;), ahead of the local inputs, the way a rack would. Before, only the local inputs were counted. Same for the FOH desk and for a monitor desk on an analog split.&lt;/li&gt;
+&lt;li&gt;Not for per-port links (AES50): an empty slot there still means a rack is yet to be chosen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Card / network inputs and outputs&lt;/strong&gt; (Desks &amp;amp; racks): empty means automatic (the field shows the count, &quot;32 (auto)&quot;); type a number to set it, 0 for none.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Midas M32 / Behringer X32: the 8 aux return channels take inputs too&lt;/strong&gt; (library field &lt;code&gt;auxCh&lt;/code&gt;, library v12): 32 + 8 = 40 inputs. Inputs 33–40 land on the aux returns, with a note to route them there on the desk (no gate or compressor on an aux return). A stored library gets the field when Lapis opens it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;X32 / M32: every parameter of the desk.&lt;/strong&gt; The full protocol (Unofficial X32/M32 OSC Remote Protocol 4.02, its 0.64 edition and the Behringer table) is now one model in the bridge: 4 135 nodes, 15 036 values, all 61 effects with their parameters, 17 meter pages, scenes, cues, snippets, presets, preferences, status and actions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;New Desk tabs: Mixer&lt;/strong&gt; (channels, aux inputs, FX returns, buses, matrices, main LR / mono, DCAs, mute groups, automix), &lt;strong&gt;Routing&lt;/strong&gt; (input / output blocks, user routing, outputs, head amps, iQ speakers, insert slots, DP48), &lt;strong&gt;Effects&lt;/strong&gt; (the eight slots with named parameters for the loaded effect), &lt;strong&gt;Desk setup&lt;/strong&gt; (links, mono / LCR, preferences, keys, solo / monitor, talkback, oscillator, user assign) and &lt;strong&gt;Recorder&lt;/strong&gt; (USB recorder / player, X-Live! card, with the USB file and session lists).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;X32 / M32 cards&lt;/strong&gt; on Snapshots (show, cues, scenes, snippets with load, save, rename, copy, delete; preset libraries), Metering (any meter page or the RTA, as bars), Network (IP, card, AES50), Show control (remote / MIDI) and Console (identify with a firmware check, back up every parameter, restore a backup or an X32 scene file, save as a scene file, read a node, send a node line, status, screen and actions).&lt;/li&gt;
+&lt;li&gt;The tabs follow the desk chosen on Desks &amp;amp; racks (FOH, or the monitor desk on the Console tab); without an X32 / M32 they point there. Values are read when a section opens; &lt;em&gt;Follow the desk&lt;/em&gt; shows changes made on the desk as they happen.&lt;/li&gt;
+&lt;li&gt;Changes wait as pending values until &lt;strong&gt;Send&lt;/strong&gt;; the bridge needs the new &lt;strong&gt;Allow desk parameter changes&lt;/strong&gt; switch (off by default) and a confirmation, and answers with the old values (&lt;strong&gt;Undo last send&lt;/strong&gt;). Resets, formats, network and clock changes ask twice. Writes need a licence; reading stays free.&lt;/li&gt;
+&lt;li&gt;Bridge: &lt;code&gt;/v2/x32&lt;/code&gt; (schema, parse, format without a desk; info, get, plan, set, node, nodeset, readall, restore, showdump, scenes, dataset, libs, usb, xlive, meters, subscribe, watch). The pretend X32 answers the whole model. New tests: x32bridge.cjs, zx32.cjs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WING, WING Compact, WING Rack: every parameter of the desk.&lt;/strong&gt; &lt;em&gt;WING Remote Protocols&lt;/em&gt; 3.1 (P.-G. Maillot) is now one model in the bridge (bridge/wing-model.mjs, generated by tools/wing-extract.py): 5 767 nodes, 31 374 values and the 119 effect, plugin, filter, gate, dynamics and EQ models with their parameters.&lt;/li&gt;
+&lt;li&gt;The Mixer, Routing, Effects, Desk setup and Recorder tabs and the Snapshots, Metering, Network, Show control and Console cards now serve the WING too. A block shows the parameters of the model loaded in it and reads the new ones when the model changes.&lt;/li&gt;
+&lt;li&gt;WING cards: the open show&#x27;s scenes (Go, Next, Previous); meters over the native interface (TCP 2222); identify with a firmware check; back up and restore (also WING snapfiles); save as a snapfile; node children, values and descriptions; node text lines with the desk&#x27;s OK or error; the desk&#x27;s own parameter list; W-Live SD sessions and the USB player.&lt;/li&gt;
+&lt;li&gt;Bridge: &lt;code&gt;/v2/wing&lt;/code&gt; (schema, parse, format, midi without a desk; info, discover, get, plan, set, node, nodeset, readall, restore, scenes, wlive, usb, defs, nativeget, meters, watch), with the same switch, confirmation, second confirmation and Undo values as the X32. &lt;code&gt;midi&lt;/code&gt; gives the bytes for scene and tag recall, GO / NEXT / PREV, CCs and SysEx.&lt;/li&gt;
+&lt;li&gt;The colour map between Lapis and the WING follows the document&#x27;s colour chart (it was off before). The desk report adds the WING&#x27;s identity and every value of the strips.&lt;/li&gt;
+&lt;li&gt;The pretend WING answers the whole model over OSC, discovery and the native interface. New tests: wing-unit.cjs (the document&#x27;s own examples), wingbridge.cjs, zwing.cjs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Yamaha DM7, DM5, DM3, RIVAGE PM: every parameter of Yamaha&#x27;s OSC specifications.&lt;/strong&gt; The DM Series V2.0.0, DM3 Series V1.0.0 and RIVAGE PM Series V1.0.2 parameter lists (197, 123 and 231 rows) and their value tables are one model in the bridge (bridge/yamaha-model.mjs, generated by tools/yamaha-extract.py), sized per model: 20 000 values on a DM5 Compact, 57 000 on a DM7, 203 000 on a DSP-RX-EX.&lt;/li&gt;
+&lt;li&gt;The Mixer, Routing and Desk setup tabs serve these desks too (with an OSC or RCP connection on the Console tab). The protocol only sets: the tabs show what Lapis sent, and Undo goes back to what it sent before.&lt;/li&gt;
+&lt;li&gt;Snapshots card: recall by number (DM lists A and B, Next, Previous), ask the current scene. Console card: the specification, save and resend what was sent.&lt;/li&gt;
+&lt;li&gt;Bridge: &lt;code&gt;/v2/yamaha&lt;/code&gt; (schema and plan without a desk; set, restore, get / readall of what was sent, scene, forget); &lt;code&gt;/v2/scenes&lt;/code&gt; recalls on the OSC driver too. Names, colours and A/B select use each document&#x27;s own address form (DM3 and RIVAGE add the fixed second index) and colour names (RIVAGE: White, LtGreen, OFF).&lt;/li&gt;
+&lt;li&gt;The pretend DM7 checks every message against the document (and can be a RIVAGE). New tests: yamaha-unit.cjs (the documents&#x27; own examples), yamahabridge.cjs, zyamosc.cjs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;d&amp;amp;b DS100 / DS100M: every parameter of d&amp;amp;b&#x27;s OSC document (1.3.12).&lt;/strong&gt; A new System processors card on Desks &amp;amp; racks: identify, every parameter by section and channel (edit, Send, Undo), read everything, scenes (previous, next, recall major.minor, name and comment), meters, any address with patterns, device clear behind two confirmations. Sized to the licence the device reports (64 × 24, 64 × 64, 128 × 64).&lt;/li&gt;
+&lt;li&gt;Bridge: &lt;code&gt;/v2/ds100&lt;/code&gt; (schema and plan without a device; info, get, set, readall, restore, scene, meters, raw, clear), bridge/ds100-model.mjs and ds100.mjs; a pretend DS100 with OSC patterns. New tests: ds100-unit.cjs (every example of the document), ds100bridge.cjs, zds100.cjs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Meyer Galileo GALAXY 408, 816, 816-AES, Bluehorn 816: every control point of the GALAXY Programming Guide (Rev B4)&lt;/strong&gt; on the System processors card: 494 control points widened to 7 455 on an 816 (5 587 on a 408), read and sent over OSC; ranges, defaults and units from the device over its ASCII server; follow the device (subscriptions kept alive); snapshots (list, recall with exclusions, update, create, delete); meters; regular expressions; ASCII lines; ping.&lt;/li&gt;
+&lt;li&gt;Bridge: &lt;code&gt;/v2/galaxy&lt;/code&gt; (schema, plan, ports without a device; info, get, set, readall, restore, describe, snapshots, snapshot, ping, meters, raw, ascii, watch), bridge/galaxy-model.mjs (generated by tools/galaxy-extract.py) and galaxy.mjs; the OSC encoder now writes T / F and 64-bit integers; big pattern reads use an 8 MB receive buffer (DS100 too). A pretend GALAXY 816 (OSC and ASCII). New tests: galaxy-unit.cjs (every byte example of the guide), galaxybridge.cjs, zgalaxy.cjs.&lt;/li&gt;
+&lt;li&gt;The capacity cards name the network channels; &lt;code&gt;lapis_overview&lt;/code&gt; gives &lt;code&gt;network_inputs&lt;/code&gt; / &lt;code&gt;network_outputs&lt;/code&gt;, and the monitor desk&#x27;s &lt;code&gt;inputs&lt;/code&gt;, &lt;code&gt;local_inputs&lt;/code&gt;, &lt;code&gt;network_inputs&lt;/code&gt;, &lt;code&gt;outputs&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WING&lt;/strong&gt; now lists its option cards and modules: WING-LIVE (stock), WING-DANTE and WING-MADI in the slot, AOIP-DANTE or AOIP-WSG inside. Dante and MADI are protocols of the desk; local I/O is 16 in / 16 out (8 mic + 8 aux TRS each way).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;New: WING Compact and WING Rack&lt;/strong&gt; as their own models (24 mic in, 8 XLR out; the Rack&#x27;s 4 rear TRS outs copy the XLRs). Values from the WING-series user manual (20 Oct 2025).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;New: X32 Rack&lt;/strong&gt; (16 mic in, 8 XLR out, 6 aux in/out, X-USB card).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;M32C&lt;/strong&gt; has a source and its card options, and is now verified.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;X32 Rack&lt;/strong&gt; takes the 8 aux return channels as inputs too (&lt;code&gt;auxCh&lt;/code&gt;, like the X32 and M32).&lt;/li&gt;
+&lt;li&gt;Your own edits to WING, M32C and the X32 / M32 aux channels survive the update (library-diff.json, versions 13 and 14).&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.37.0: ArrayCalc export in one click</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.37.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-37-0"/>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;ArrayCalc export in one click.&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;PA › ArrayCalc / R1 › Export ArrayCalc project…&lt;/strong&gt; no longer asks for files when the shows folder holds &quot;ArrayCalc template.dbpr&quot; (and &quot;ArrayCalc donors/&quot;): it writes the project straight away and saves it in the shows folder&#x27;s &lt;strong&gt;ArrayCalc&lt;/strong&gt; folder (a new name, never over a project you saved in ArrayCalc), with &lt;em&gt;Download a copy&lt;/em&gt; if you want one. &lt;em&gt;Use other projects…&lt;/em&gt; still lets you choose files.&lt;/li&gt;
+&lt;li&gt;Projects you choose once are kept in the shows folder for next time (&lt;em&gt;Keep them in the shows folder&lt;/em&gt;, on by default).&lt;/li&gt;
+&lt;li&gt;Bridge: &lt;code&gt;/v2/arraycalc&lt;/code&gt; takes &lt;code&gt;{ check: true }&lt;/code&gt; (is a template there?), &lt;code&gt;remember&lt;/code&gt; with an uploaded template, and returns &lt;code&gt;saved&lt;/code&gt; and &lt;code&gt;kept&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.36.0: Free documentation, the rest with a key</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.36.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-36-0"/>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Free documentation, the rest with a key.&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The public build (lapis.jupiteraudio.org/app and the app the release Bridge serves)&lt;/strong&gt; keeps the documentation free for everyone, with every export: Rider, Metadata, Tour, Inputs, Outputs, Equipment, Diagram and Library. Desks &amp;amp; racks, PA design, Metering, Network, Power, RF, Console, Live, Snapshots and Show control show a licence wall (🔒 on their buttons) until a key is entered.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Unlock by pasting the key&lt;/strong&gt; (wall or Metadata › Licence). The browser checks it with Polar, sending only the key and our organisation id, at entry and once a week; offline is fine for 45 days. A Bridge on the same computer with a valid licence unlocks the app too. The free Non-commercial key unlocks everything. Same version rule as the Bridge: one-time keys cover up to the next major; a stopped monthly key locks again.&lt;/li&gt;
+&lt;li&gt;Development builds and licensed (stamped) copies are never locked. New test: zlicweb.cjs.&lt;/li&gt;
+&lt;li&gt;Content-Security-Policy: connect-src adds https://api.polar.sh.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.35.0: Licences: pay once or monthly</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.35.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-35-0"/>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Licences: pay once or monthly.&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;One-time licences, like Reaper:&lt;/strong&gt; a key bought while version N is current covers every version up to N+1.99 and never expires (bought during 2.x: up to 3.99). A newer major shows &quot;This licence covers Lapis up to version 3.99&quot; and blocks sending until upgraded; older versions keep working. Release dates of new majors go in &lt;code&gt;MAJOR_RELEASES&lt;/code&gt; (bridge/licence.mjs).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Monthly subscriptions&lt;/strong&gt; (keys &lt;code&gt;LAPIS-M…&lt;/code&gt;, &lt;code&gt;LAPIS-CO-M…&lt;/code&gt;): every version while the subscription runs; when it stops, Polar revokes the key and the Bridge goes back to free mode (reading only).&lt;/li&gt;
+&lt;li&gt;The yearly-subscription logic (revoked key = licence year ended, old versions keep working) is gone: no yearly subscriptions were sold.&lt;/li&gt;
+&lt;li&gt;Bridge panel shows &quot;free updates up to 3.99&quot; for one-time keys. Prices now include VAT: one-time €69 / €189 / €590 / €1,490, monthly €5 / €14 / €39 / €99. COMMERCIAL.md, the licence draft and the site&#x27;s licence page updated.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.34.0: PA design: coverage down to 40 Hz.</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.34.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-34-0"/>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;PA design: coverage down to 40 Hz.&lt;/p&gt;&lt;/div&gt;&lt;h3&gt;For the engineer&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;31.5 Hz and 63 Hz bands&lt;/strong&gt; on the coverage map and the section view (31.5 Hz covers about 22–45 Hz), so sub arrays, steering and the left/right power alley can be checked where they matter.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Subwoofer low limit:&lt;/strong&gt; subs roll off below the data sheet&#x27;s −5 dB point (KSL-SUB 36 Hz; generic subs 35 Hz), editable per model as &lt;code&gt;lowHz&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Section views: export resolution of their own&lt;/strong&gt; (PA design › Sections › Export): Standard by default, about 75 dpi on the page and quick; High, about 150 dpi and about four times as long. Whatever the screen is set to; before, the print used about 3,500 cells. Stored in the show as &lt;code&gt;pa.section.exportRes&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Decorrelated sources:&lt;/strong&gt; a hang&#x27;s &lt;code&gt;decorr&lt;/code&gt; tag (for example L and R subs with their own all-pass / EQ) makes tagged sides add in energy instead of coherently (Hill, AES 2017 §3.3).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Steered sub columns:&lt;/strong&gt; &lt;code&gt;steer_ms&lt;/code&gt; (per-cabinet delay, top to bottom) goes into the ArrayCalc export per cabinet.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cardioid subs without a measurement&lt;/strong&gt; stay flat below their design frequency, as the maker&#x27;s processing keeps them; before, the modelled pair fell 6 dB per octave there. Results at 125 Hz move by up to about 1 dB.&lt;/li&gt;
+&lt;/ul&gt;&lt;details&gt;&lt;summary&gt;For assistants and the Bridge&lt;/summary&gt;&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;lapis_pa&lt;/code&gt; takes &lt;code&gt;band&lt;/code&gt; 31.5 and 63.&lt;/li&gt;
+&lt;/ul&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.33.0: Metering: Smaart, the resonance analyser and the prediction check.</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.33.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-33-0"/>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Metering: Smaart, the resonance analyser and the prediction check.&lt;/p&gt;&lt;/div&gt;&lt;h3&gt;For the engineer&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Metering tab&lt;/strong&gt; (Infrastructure): connect Smaart (state, open measurements, reset averages, delay tracking, generator), add exported traces (Smaart, REW, Open Sound Meter), place microphone positions on the PA plan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Prediction check:&lt;/strong&gt; a measurement against the PA design&#x27;s prediction at its microphone position, per third-octave band, with tilt and hints; arrival times against Smaart&#x27;s delay finder, with the system latency taken out over several positions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Room modes&lt;/strong&gt; moved from PA design › Venue to the Metering tab, next to the resonance analyser that uses them. Everything about measuring and resonances now lives on Metering.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Resonance analyser:&lt;/strong&gt; narrow peaks with Q, ring time and the room mode they match, common to several positions or local, a cut to try; comb-filter peaks and dips get no EQ.&lt;/li&gt;
+&lt;/ul&gt;&lt;details&gt;&lt;summary&gt;For assistants and the Bridge&lt;/summary&gt;&lt;ul&gt;
+&lt;li&gt;Bridge: Smaart request &lt;code&gt;measurements&lt;/code&gt; (the open measurements, read-only).&lt;/li&gt;
+&lt;/ul&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.32.1: Tell us what you find, and an easier Mac download.</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.32.1</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-32-1"/>
+    <updated>2026-11-24T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Tell us what you find, and an easier Mac download.&lt;/p&gt;&lt;/div&gt;&lt;h3&gt;For the engineer&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Send feedback&lt;/strong&gt; (Show tab, and in &lt;em&gt;Report a problem&lt;/em&gt;): opens a short form for bugs, ideas, questions and field-test results. No account needed; attach the saved report file there.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;On the site
+- &lt;strong&gt;Feedback&lt;/strong&gt; page (/feedback): forwards to the current feedback form.
+- &lt;strong&gt;Mac download&lt;/strong&gt;: the Bridge now comes as &lt;em&gt;Lapis Bridge.app&lt;/em&gt; in a zip. Double-click to start; no Terminal commands. (The bare program file opened as a text document when downloaded with a browser.)&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.32.0: Keep shows safe, and tell us what broke (roadmap: trust to install, a way for testers to talk back).</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.32.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-32-0"/>
+    <updated>2026-11-23T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Keep shows safe, and tell us what broke (roadmap: trust to install, a way for testers to talk back).&lt;/p&gt;&lt;/div&gt;&lt;h3&gt;For the engineer&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Save all shows&lt;/strong&gt; (Show tab, and the Shows list): one backup file with every show in this browser. &lt;em&gt;Open show file&lt;/em&gt; reads it back and adds only the shows that are not here yet.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Backup reminder&lt;/strong&gt;: when a show has changes in no file for more than a week, a banner says so, once a week. The Shows list says how many shows are in no file yet.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Report a problem&lt;/strong&gt; (Show tab): a short text file with the version, the browser, the tab, the bridge and licence state and the last errors. The open show only goes in if you tick it. Nothing is sent: you save the file and send it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;On the site
+- &lt;strong&gt;Test Lapis&lt;/strong&gt; page (/testers): what to try, how to report, field tests on real gear.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.31.0: Licences, and a protected public build.</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.31.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-31-0"/>
+    <updated>2026-11-23T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Licences, and a protected public build.&lt;/p&gt;&lt;/div&gt;&lt;h3&gt;For the engineer&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Licence key&lt;/strong&gt; (Bridge panel › Licence): paste the key from your receipt. Reading from desks and devices is always free; sending changes to them needs a key. Non-commercial users get a free key. The Bridge checks the key once a month and sends only the key, never your shows or anything about your computer; up to 45 days offline is fine. After a licence year ends, the versions you received keep working.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For Jupiter Audio
+- &lt;strong&gt;Selling through Polar&lt;/strong&gt;: Solo, reduced €69 · Solo €189 · Small company €590 · Company €1,490 per year (excl. VAT), and a free Non-commercial key. Keys: Solo 2 computers, company tiers 5, Non-commercial 2. To block a key (refund, abuse), disable it in Polar; a revoked key (subscription ended) counts as an ended licence year.
+- &lt;strong&gt;Protected build&lt;/strong&gt; (&lt;code&gt;tools/build-protected.mjs&lt;/code&gt;): minified scripts and a hidden licence tag; &lt;code&gt;tools/trace-copy.mjs&lt;/code&gt; finds which licence a leaked copy came from. &lt;code&gt;LAPIS_RELEASE=1 node tools/bundle-bridge.mjs&lt;/code&gt; builds the customer Bridge: protected app inside, licence check on, minified.
+- Licence wording updated (COMMERCIAL.md, site, licence draft): the monthly key check replaces &quot;no activation&quot;.&lt;/p&gt;</content>
+  </entry>
+</feed>

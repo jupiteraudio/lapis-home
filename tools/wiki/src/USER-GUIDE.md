@@ -36,7 +36,7 @@ assistant, that one AI service), and only sends what Lapis shows you first.
 
 **Production**
 - *Rider*: paste or open a rider; Lapis reads the input list, mics and the consoles named, and scores the show against it.
-- *Metadata*: show details, your details, files and backup, advance sheet, revisions, share file, and the **crew link**.
+- *Metadata*: show details (with the date of the show), the **day schedule**, your details, files and backup, advance sheet, revisions, share file, and the **crew link**.
 - *Tour*: the days of the tour (shows, travel, days off, rehearsals) with venues, times, hotels and contacts.
 
 **Infrastructure**
@@ -74,6 +74,8 @@ assistant, that one AI service), and only sends what Lapis shows you first.
 
 **Desk** · *Console*: read the desk, compare with your lists, push names, colours and (X32 / M32, X Air, DiGiCo) 48V,
 undo. On a DiGiCo also the desk's snapshots: list, recall, next and previous.
+*Mixer*, *Routing*, *Effects*, *Desk setup*, *Recorder* (X32 / M32, WING, Yamaha DM7 / DM5 / DM3 / RIVAGE PM today): every parameter of the desk, read from it and
+sent to it (Yamaha: sent only); see **X32 / M32: every parameter**, **WING: every parameter** and **Yamaha: every OSC parameter** below.
 **Show** · *Live*: QLab show control (with main and backup), the show log, wireless status and the line check; on a
 festival system show also the **changeover** clock.
 *Snapshots*: the show's scenes with their DCA assignments, MIDI recall, triggers, cast plot and checks; follows and
@@ -96,6 +98,39 @@ M32 never sends colour Off for a named channel: a source no instrument family ma
 48V is never ticked for you: tick "change" per channel, then confirm a second time. Check ribbon mics and
 unbalanced sources first. Faders, mutes and gain are never touched.
 
+## Waves eMotion LV1 (2.39, beta)
+
+Lapis reaches an LV1 in two ways; choose on the Console tab under **Link**.
+
+**Remote link (default).** Lapis talks to the LV1 the way Waves' MyFOH app does (OSC over TCP on the normal network
+port). It reads and sends channel names (16 characters), sets 48V and preamp gain (each only when the Bridge panel allows
+it, after a confirmation), lists the desk's scenes, recalls them, steps next / previous and follows the scene the desk is
+on. Colours cannot be set from outside. Waves does not publish this link: Lapis follows the open-source Bitfocus Companion
+LV1 module, whose authors checked it on LV1 v16.5 and v17.6. Until it has been checked on your desk, treat it as beta.
+
+1. Cable the LV1's **normal network port** (not the SoundGrid port) to this computer's network. Type the LV1's address in
+   Console › Desk IP address.
+2. Start the Bridge. It finds the LV1 by the desk's own announcement (multicast 225.1.1.1, UDP 13337): a firewall on this
+   computer must let that in. The desk's port changes with the mixer mode; Lapis looks it up on every new link.
+3. Console › **Read desk**. On the LV1, Lapis shows up as a remote device named Lapis, next to any MyFOH / MyMon.
+4. Push names as on any other desk. 48V: the LV1 only reports it when it changes, so a channel nobody touched since Lapis
+   connected shows "unknown" until you set it.
+5. Snapshots › Import › **Take the list from the LV1** fills the scene list (scene 1 is the desk's first scene). Bridge
+   panel: **Allow desk snapshots**, then Arm recall.
+
+**rtpMIDI (scenes only).** As in 2.38: Lapis recalls scenes by MIDI program change and follows the scene the desk is on.
+Use it when the remote link is not available (an older LV1, a network that blocks multicast).
+
+1. On the LV1 (Classic: **Setup › Admin**, then the cogwheel for the advanced mode) open **rtpMIDI**: enable a session on
+   port **5004** and let this computer connect.
+2. In the LV1's **MIDI** control panel turn on **Follow Program Change** (recall from Lapis) and **Generate Program Change**
+   (Follow the desk), on one MIDI channel.
+3. Snapshots tab: MIDI **program change**, the same channel. Scene 1 is program 0. If every recall lands one scene off,
+   tell us: the Bridge can count from 1 instead.
+
+For mixing from the floor, Waves' own MyFOH / MixTwin apps use the same normal network port through a Wi-Fi router; keep
+that network apart from SoundGrid.
+
 ## DiGiCo SD and Quantum (e.g. Quantum 225)
 
 A DiGiCo only answers a computer it has been told about, so set the desk up once:
@@ -111,6 +146,11 @@ A DiGiCo only answers a computer it has been told about, so set the desk up once
    **SD8 / SD9 / SD11** set on those desks (named iPadv2sd8-9-11-12 on recent software); the **SD5 / SD7 / SD10**
    set on those. Load one set only; if unsure, Clear All and load again. Without it the desk ignores every command.
 4. Console › **Identify desk** shows the console name, the session and the number of input channels.
+
+**Buses and groups (2.39).** Fill Outputs › Buses and FX with numbered groups, auxes, matrices and VCAs (control groups);
+for each group list its inputs (1-10, Drums, VOX 1). Console › *Buses and groups on the desk*: **Read desk buses**, then
+**Push**. Names go up to 12 characters. The group routing is read back from the desk: anything it doesn't confirm is listed
+so you can route it by hand. Control group membership has no remote message on a DiGiCo: assign those on the desk.
 
 If the desk doesn't answer (Console › *It doesn't answer* lists the same):
 - An SD needs console software **V685 or later** with the **External Control** option installed; on older desks
@@ -227,6 +267,18 @@ what changes from the scene before, and how each scene is recalled.
 
 The assistant can read and change the scene list.
 
+## Stereo pairs on odd channels
+
+A stereo source is two neighbouring channels named alike with L and R ("Keys L" / "Keys R", "OH Left" / "OH Right";
+the desk name counts when the source has none). Lapis keeps the L on the odd channel, so a pair sits on one fader pair
+and on the desk's stereo channels.
+- The patch checks on the Inputs tab mark a pair whose L is on an even channel (to fix), and an L and R of one name that
+  are not neighbours.
+- **Put stereo pairs on odd channels** (in the patch checks) moves them: a pair moves back one when the channel before
+  it is free, otherwise it and the channels after it move up one. Monitor mixes and monitor-desk levels move with their
+  channels; a channel patched to its own socket keeps following its socket number, other patches stay where they are.
+- Assistants using the Lapis tools cannot put a stereo pair on an even channel.
+
 ## Patch, desk names and hot spares
 
 Inputs › **Patch & names** shows each channel's sockets and its name on the desk.
@@ -310,19 +362,34 @@ cue lights, computers and licences, rigging, power. Type rows or **Paste a list*
 Qty, Description, Remarks, or just the quantity and item columns). Items go into the equipment list under 6. Other
 equipment, by group, and into the pick list and the quote.
 
-## Channel presets (2.11)
+## Channel presets (2.11, presets by instrument 2.40)
 
-Inputs › **Channel presets** is the third view next to Input list and Patch & names: per channel a high-pass filter,
-four EQ bands (frequency, gain, Q), a gate threshold and a compressor threshold and ratio. Empty HPF, gate or
-compressor means off; an empty EQ band is left as the desk has it.
-- **Suggest for empty channels**: starting points by instrument (kick, snare, toms, cymbals, bass, guitars, keys,
-  vocals, speech, brass, strings). They follow common practice and are meant to be set by ear on the system.
+Inputs › **Channel presets** is the third view next to Input list and Patch & names: per channel a high-pass and a
+low-pass filter, four EQ bands (frequency, gain, Q), a gate threshold and a compressor (threshold, ratio, attack,
+release). Empty HPF, LPF, gate or compressor threshold means off; an empty EQ band is left as the desk has it.
+- **Suggest for empty channels**: starting points for 37 instruments, matched by the input's name (kick, electronic
+  kick, snare, toms, hi-hat, overheads, hand drums, percussion, bass, double bass, bass synth, electric and acoustic
+  guitar, clavinet, piano, electric piano, organ, synth, pad, lead synth, lead and backing vocal, speech, sax, trumpet,
+  trombone, tuba, brass, flute, piccolo, clarinet, bassoon, violin, viola, cello, strings, playback). The EQ comes from
+  four EQ cheat sheets, the compressor's ratio, attack and release from Sound On Sound, ProSoundWeb, Dummies and the
+  PreSonus BlueMax presets. Point at a value to see where it comes from (docs/SCIENCE.md, "Channel presets").
+- **Thresholds and autogain**: the compressor threshold is set where the loudest peaks get 3 to 4 dB of gain reduction
+  (2 on overheads and strings), from the channel's level after autogain (Console › Gain: Listen, then Stop). Before a
+  measurement Lapis assumes the middle of the autogain window and a typical peak for the instrument; **Thresholds from
+  autogain** sets them again from the measured average and peak (gates too: they open a fixed distance under the
+  average). Push the suggested gains first: the levels assume them.
+- **Release to tempo**: type the song's BPM (and a note value, or leave "nearest note") and every compressor's
+  release follows the song: 60 000 ÷ BPM is a quarter note; Lapis takes the note value nearest each preset's own
+  release (at 120 BPM: kick and vocal an eighth, 250 ms; acoustic guitar a quarter, 500 ms). Push to send it.
 - **Preset** per channel: the built-in ones and your own; **Save as preset…** keeps a channel's settings under a name
   on this computer, for every show.
 - **Take from desk report**: the values of the last Console › Desk report (DiGiCo, Yamaha, WING, dLive).
-- **Push to the desk**: DiGiCo and dLive / Avantis (HPF and EQ; their MIDI protocol has no gate or compressor). Tick the
-  channels, push, confirm. The bridge only does it with **Allow channel strip changes** on in the Bridge panel; it
-  reads the desk's values first, so **Undo push** puts them back.
+- **Push to the desk**: DiGiCo, dLive / Avantis (HPF and EQ: their MIDI protocol has no gate, compressor or LPF),
+  X32 / M32 and X Air (no LPF), WING, Yamaha over RCP (CL, QL, TF, DM7, DM3, RIVAGE) and over OSC (DM7, DM5, RIVAGE:
+  filters and EQ; the protocol only sets, so no Undo; the DM3's list has no filters or EQ). Attack and release go to
+  X32 / X Air and to the WING's own COMP model. Allen & Heath SQ and the Waves LV1 have no channel strip in their
+  remote protocols. Tick the channels, push, confirm. The bridge only does it with **Allow channel strip changes** on
+  in the Bridge panel; where the desk answers it reads the values first, so **Undo push** puts them back.
 
 ## Power (2.11)
 
@@ -410,6 +477,58 @@ Bridge panel; Lapis reads every channel back afterwards.
 - **Sennheiser EW-DX** receivers (SSC, UDP 45): in Live › Wireless status choose *Sennheiser* for the receiver;
   battery, run time, RF and frequency show next to the Shure ones, and RF › Receivers pushes frequencies and names.
 
+## X32 / M32: every parameter
+
+Choose a Behringer X32 or Midas M32 on Desks & racks and fill in its address on the Console tab. Then:
+
+- **Mixer**: channels, aux inputs, FX returns, mix buses, matrices, main LR / mono, DCAs, mute groups and automix. Pick
+  a section, then the strip; **Find** searches the whole tab by name or address (`dca/3`, `threshold`).
+- **Routing**: input and output blocks, user routing, every output, head amps (gain, 48V), Turbosound iQ, insert slots
+  and DP48. **Effects**: the eight slots, with the loaded effect's own parameter names. **Desk setup**: links, mono /
+  LCR, preferences, keys, solo and monitor, talkback, oscillator, user assign. **Recorder**: USB and X-Live!.
+- Cards on **Snapshots** (scenes, cues, snippets: load, save, rename, copy, delete; preset libraries), **Metering**
+  (any meter page or the RTA), **Network**, **Show control** and **Console** (identify, back up every parameter,
+  restore a backup or an X32 scene file, save as a scene file, read or send a node).
+
+Values are read when a section opens. A change waits (outlined) until **Send**; the Bridge panel's **Allow desk
+parameter changes** must be on, Lapis asks to confirm and keeps the old values for **Undo last send**. Resets, formats,
+network and clock changes ask a second time. **Follow the desk** shows changes made on the desk as they happen.
+Lapis follows firmware 4: Identify warns when the desk runs older firmware.
+
+## WING: every parameter
+
+Choose a Behringer WING, WING Compact or WING Rack on Desks & racks and fill in its address on the Console tab. The
+same tabs and cards then serve the WING, from *WING Remote Protocols* 3.1 (31 000+ values, 119 effect and plugin models):
+
+- **Mixer**: channels 1-40, aux 1-8, buses 1-16, mains 1-4, matrices 1-8, DCAs 1-16, mute groups. A block that takes a
+  model (filter, gate, dynamics, EQ) shows the parameters of the model loaded in it: change the model, **Send**, and
+  Lapis reads the new model's parameters.
+- **Routing**: every source (local, aux, AES50 A-C, StageConnect, USB, card, module, AES/EBU, user signals, oscillator)
+  and every output, main / alt inputs. **Effects**: the 16 slots (premium models on 1-8) with the loaded model's own
+  parameters. **Desk setup**: configuration, monitor buses, solo, talkback, RTA, meter bridge, clock, StageConnect.
+  **Recorder**: W-Live SD cards (sessions listed with their dates) and the USB player and recorder.
+- Cards on **Snapshots** (the open show's scenes: Go, Next, Previous), **Metering** (meters over the native interface,
+  TCP 2222: channels, aux, buses, mains, matrices, DCAs, effects, sources, outputs …), **Network**, **Show control**
+  (MIDI, OSC, DAW, GPIO, custom controls, layers, safes) and **Console** (identify, back up every parameter, restore a
+  backup or a WING snapfile, save as a snapfile, read a node's children, values or description, send a node text line,
+  learn the desk's own parameter list).
+
+Sending, Undo, the Bridge switch and the second confirmation for network, clock and SD-card formats work as for the
+X32. Lapis follows WING firmware 3.1: Identify warns when the desk runs older firmware.
+
+## Yamaha: every OSC parameter
+
+Choose a Yamaha DM7, DM7 Compact, DM5, DM5 Compact, DM3, DM3 Standard or RIVAGE PM on Desks & racks and fill in its
+"For Mixer Control" address on the Console tab. The Mixer, Routing and Desk setup tabs then hold every parameter of
+Yamaha's OSC specification for that desk (DM Series V2.0.0, DM3 Series V1.0.0, RIVAGE PM Series V1.0.2), sized to the
+model: inputs, stereo inputs and FX returns (DM3), mixes, matrices, stereo, DCAs, mute groups, channel links, EQ,
+filters, dynamics and delay (RIVAGE), sends, surround, cue and monitor, oscillator, patch.
+
+Yamaha's OSC **only sets**: the desk cannot be read and does not report changes. The tabs show the values Lapis sent in
+this bridge session; Undo goes back to the value Lapis sent before. Console card: what Lapis sent can be saved as a
+file and sent again. Snapshots card: recall a scene by number (DM: list A or B, Next, Previous; all but RIVAGE: ask
+the current scene). Recall needs "Allow desk snapshots", every change "Allow desk parameter changes".
+
 ## Gain: starting gains and autogain
 
 **Starting gains (Inputs tab, Gain column).** Type a gain, or leave it empty and Lapis suggests one in grey (hover to
@@ -467,9 +586,35 @@ same event (an opening show, a match, a closing show) with one rig that does not
   marked flown), until *Send to Outputs* puts the rigging into Other equipment. Subs on the floor get no motor.
 
 **The venue**
-- **Import DXF**: pick the layers to draw and the seat blocks. Every insert of a seat block becomes a seat; Lapis
-  reads the units from the file (or guesses them) and leaves out details shorter than 1 m to keep the show file small.
-  DWG is a closed format: save the drawing as DXF in your CAD program first.
+- **Import drawing**: the venue's **DWG** (AutoCAD R13 to 2018 and later) or **DXF** (text or binary), read on your own
+  computer, also offline. The window shows the plan as it will come in, its size in metres and how many seats it has.
+  - *Drawing units* come from the file, or are guessed from its size; an unlikely size for a venue is pointed out.
+  - *Layers*: pick the ones to draw. Layers that are off or frozen in the drawing start unticked.
+  - *Seat blocks*: every insert of a ticked block becomes a seat. When a drawing holds the same seats more than once (2D,
+    3D, a seating plan), Lapis ticks one set: check the seat count against the venue's.
+  - *Leave out details shorter than*: starts at 1 m, or more for a heavy drawing, to keep the show file small.
+  - *Put the middle of the drawing at 0, 0*: for drawings made far from their origin (map coordinates).
+  - **Build the venue**: Lapis measures the whole walkable venue from the drawing's 3D floors (solids, meshes, faces) and
+    makes it one continuous surface, without gaps: stands, aisles, stairs, landings, walkways, the floor and the stage, each at
+    its real height. A stand gets one plane through its rows (a seat drawn in 3D is measured from its own pan to the step where
+    the feet are); a stepped stand's treads lie between that plane and one riser above it, as in d&b's own venues. Where two
+    stands meet, they meet on the line where their planes cut each other. Borders are shared: a plane's edge is its neighbour's
+    edge. Stair openings up to 14 m² are closed. Roofs, trusses and the way in from outside (ramps away from the seats) are left out.
+    The window says how large the surface is, how much of it is within 10 cm of the drawing's floor, the widest crack between
+    planes, and how far the seats are from it; red seats have no plane. The building runs in the background (about 10 s for an
+    arena). *Standard* leaves out recesses under about half a square metre, *Precise* keeps every one (more planes), *Fewer
+    planes* simplifies more. Parts get a type: stands with seats are audience, walkways and floor without seats corridor, the
+    stage stage; all of them go to ArrayCalc as listening planes, so the level on stage and on the walkways is shown.
+    No stage in the drawing: the window says so; add it with *Add stage*. A flat (2D) drawing has no heights: the blocks and
+    the aisles between them become one surface, at the heights you set per area afterwards. Check one or two heights against
+    the venue's own section: the planes are as right as the drawing.
+  - 3D solids are read too: their upper faces are drawn and serve as floors.
+  - Not drawn: curved 3D surfaces, add-on objects (walls from AutoCAD Architecture), texts, dimensions, hatches and the paper
+    layouts. Files the drawing points to (xrefs) are named: ask for the drawing with its xrefs bound. A DWG from R12 or
+    earlier needs saving in a newer version first.
+  - An assistant (Claude or another MCP client, through the bridge's tools) can do the same import with
+    `lapis_venue_from_drawing`: it shows the same numbers first and writes only when told to; the result is flagged for your
+    review like everything an assistant writes.
 - **Add audience area** (2.11): a main area in front of the stage (the origin is the stage front, the stage to the
   north, the audience to the south, the way new hangs aim). In the panel: width, depth, the bearing it faces, the
   centre of its front edge, **tilt from the ground** (a tribune, in degrees), front height, **standing or seated**
@@ -486,7 +631,7 @@ same event (an opening show, a match, a closing show) with one rig that does not
 
 **Venue: indoors or outdoors (2.11)**
 - **Indoors**: the room's length, width and height (**Fit around the areas** for a first guess, or 2.21 **Fit to the drawing**:
-  the largest closed outline of the imported DXF; a room that is not a rectangle gets a box with the same floor area,
+  the largest closed outline of the imported drawing; a room that is not a rectangle gets a box with the same floor area,
   and Lapis says its modes are an estimate) and a material for the
   floor outside the audience, the walls, the ceiling or roof and the stage end. Lapis shows the volume, surfaces and
   audience area, the **reverberation per octave** (Sabine and Eyring, occupied), the **Schroeder frequency** (below it
@@ -728,6 +873,23 @@ the PA design tab, because the predictions use them; so do the Tracebook speaker
 for the prediction, not measurements of your venue. The measurements, the
 positions and the delays are saved with the show; the Smaart password is not.
 
+## Day schedule
+
+Metadata › **Day schedule** keeps the run of the show day, one row per item: time, end, what, who, where, type
+(load-in / build, soundcheck, doors, show, changeover, break, load-out, end) and notes. The date of the day is in the
+show details above it.
+- **Paste a schedule**: copy the rows from the production sheet or a spreadsheet. Lapis recognises the usual headers in
+  English and Dutch (Time / Tijd, End / Eind, What / Wat / Onderdeel, Who / Wie, Where / Waar / Locatie, Type, Notes).
+  Without headers it takes the first time, a range like "09:30 - 10:30" as start and end, then what and who. The type
+  is guessed from the words ("Generale/soundcheck" is a soundcheck, "Inloop" is doors, "Change-over" a changeover) and
+  can be changed per row.
+- Rows stay in time order; times after midnight (before 06:00) belong to the night, so a late show stays at the end.
+- Checks: rows without a time, an end that is not after the start, two soundchecks or sets at the same time in the
+  same place, and a soundcheck or show time in the show details that is not on the schedule.
+- The first soundcheck and show fill the show details when those are empty; **Use for the show details** sets them
+  from the schedule. Every printed list carries them, with the date next to the show time.
+- **Print** prints the day schedule; the advance sheet has it as a box. Crew link: tick *Day schedule*.
+
 ## Tour schedule
 
 Production › **Tour** keeps the days of a tour: date, kind of day (show, travel, day off, rehearsal, load-in, promo),
@@ -890,6 +1052,39 @@ What you send (the rider, show details, your questions) goes to the provider you
 
 For a local model: install Ollama, run `ollama pull qwen3` (or another model with tool support), and start it with
 `OLLAMA_CONTEXT_LENGTH=16384` so the assistant's instructions fit.
+
+## System processors (d&b DS100, Meyer GALAXY, ADM-OSC)
+
+Desks & racks › System processors › **Add a d&b DS100**: fill in its control address (OSC on UDP 50010, enabled in
+R1) and press **Identify** (name, firmware, matrix size of the licence, sample rate, loaded scene). **Parameters**
+opens every parameter of d&b's OSC document 1.3.12 by section (matrix inputs, crosspoints, outputs, En-Scene
+positioning and mapping areas, En-Space room and zones, sound object routing, Function groups, status) and channel:
+edit, **Send**, **Undo**. **Read everything** reads all of it at once (and saves it as a file if you like). Scene:
+Previous, Next, Recall 7 or 777.95, the loaded scene's name and comment (scenes are made in R1). Meter sections take
+a meter reading; Status and Settings send any address of the document, patterns included. Device clear asks twice.
+Changes need "Allow desk parameter changes", scenes "Allow desk snapshots".
+
+**Add a Meyer GALAXY** (408, 816, 816-AES, Bluehorn 816): its address, port 25004 (the second GALAXY on a computer
+25104 …, a virtual GALAXY 50504 …) and model. **Parameters** holds every control point of Meyer's GALAXY Programming
+Guide: input, output and matrix processing (EQ, U-Shaping, filters, atmospheric, delay, gain, mute, polarity),
+device inputs and outputs, link groups, SIM3, system, project and snapshots, entity, and the status points (AVB,
+clocks, hardware, network, meters). **Ranges from the device** asks it for each shown point's range, default and
+units. **Follow the device** shows changes made in Compass as they happen. Project and snapshots: list, recall (with
+the settings to keep, e.g. mutes), update, create, delete. System and Entity: any address with regular expressions,
+any ASCII line, ping. Network settings, run mode, front-panel lockout and mute relays ask twice.
+
+**Add an ADM-OSC renderer** for object-based (immersive) sound: L-ISA, SPAT Revolution, d&b En-Bridge, HOLOPHONIX,
+TiMax panLab and others that speak ADM-OSC 1.0. Fill in its address, the port it listens on (4001), the return port
+it answers on (4002) and the number of objects, then **Identify**: Lapis asks object 1 for each kind of message and
+shows what the renderer answers (not every renderer takes every message; one that never answers can still receive).
+**Parameters**: per object its position (azimuth, elevation, distance or x y z, also as one packed message), width,
+gain (linear: 1 = 0 dB, 0.5 ≈ −6 dB), reference and maximum distance, mute and name; the listener (position, yaw
+pitch roll); a scene change text. Edit, **Send**, **Undo**, **Read everything**. **Names from the input list** gives
+object n the name of input channel n, ready to send. **Listen 5 s** makes Lapis the receiver: point a desk, QLab or a
+tracking system at this computer and see each object's position in both forms, gain in dB, mute and name, who sent
+and how many messages. Listen cannot share its port with a renderer running on the same computer: use another port.
+Positions: azimuth positive to the left, x positive to the right, y to the front, z up. Changes need "Allow desk
+parameter changes".
 
 ## LiveProfessor
 

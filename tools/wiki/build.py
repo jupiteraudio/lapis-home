@@ -4,8 +4,13 @@
 Source of truth: docs/USER-GUIDE.md and docs/SCIENCE.md in the Lapis repository,
 copied into tools/wiki/src/. After a release:
 
-    cp ../Lapis/docs/USER-GUIDE.md ../Lapis/docs/SCIENCE.md tools/wiki/src/
-    python3 tools/wiki/build.py --version 2.37.0
+    cp ../Lapis/docs/USER-GUIDE.md ../Lapis/docs/SCIENCE.md ../Lapis/CHANGELOG.md tools/wiki/src/
+    python3 tools/wiki/build.py --version 2.40.0
+
+It also writes the release feed: whats-new/ (one entry per version up to --version, newest first,
+from CHANGELOG.md; Unreleased is never shown), whats-new/feed.xml (Atom) and the "Latest" line on the
+home page. whats-new/releases.json keeps the date each version went live; a new --version gets today.
+Lapis's tools/publish-release.sh runs this on every deployment.
 
 Pages are put together from the guide's sections (see PAGES below); the short
 intro of each tab is written here. Needs: pip install markdown
@@ -153,15 +158,17 @@ version, your browser and the last errors (your show only if you tick it) to att
   P('tour', 'Tour', 'Production', 'The days of the tour with venues, times, hotels and contacts.', [
     ('md', """**Tour**: the days of the tour (shows, travel, days off, rehearsals) with venues, times, hotels and contacts."""),
     ('h2', 'Tour schedule'), ('sec', 'Tour schedule'),
+    ('h2', 'Day schedule'), ('sec', 'Day schedule'),
   ]),
 
-  P('desks-racks', 'Desks & racks', 'Infrastructure', 'FOH and monitor consoles, stage racks, SoundGrid, LiveProfessor, festival mode and capacity checks.', [
+  P('desks-racks', 'Desks & racks', 'Infrastructure', 'FOH and monitor consoles, stage racks, SoundGrid, LiveProfessor, system processors (DS100, GALAXY, ADM-OSC), festival mode and capacity checks.', [
     ('md', """**Desks & racks**: FOH console, stage racks (any number), monitor desk, Waves SoundGrid, LiveProfessor, and what
 the console can run (every rack rated, with the maximum per console). Festival mode. **Card / network inputs** and
 **outputs** add channels from option cards or the network (Dante, MADI, Waves), after the rack and local channels.
 On the festival system show, the [Live](../live/#festival-changeover) tab runs the changeover."""),
     ('h2', 'Capacity checks'), ('sec', 'Capacity checks'),
     ('h2', 'LiveProfessor'), ('sec', 'LiveProfessor'),
+    ('h2', 'System processors'), ('sec', 'System processors'),
   ]),
   P('pa-design', 'PA design', 'Infrastructure', 'The loudspeaker system on the venue plan: arrays, subs, fills, coverage, STI, levels, rigging, ArrayCalc.', [
     ('md', """**PA design**: the loudspeaker system on the venue plan: arrays, flown subs and fills, auto-splay from the rake,
@@ -213,6 +220,7 @@ plot** for the page."""),
     ('h2', 'Starting gains and live meters'), ('sec', 'Gain: starting gains and autogain', {'end': '**Autogain'}),
     ('md', 'Autogain from the desk meters is on the [Console](../console/#autogain) tab.'),
     ('h2', 'Loom planner'), ('sec', 'Loom planner: several inputs at once'),
+    ('h2', 'Stereo pairs on odd channels'), ('sec', 'Stereo pairs on odd channels'),
     ('h2', 'Long lists'), ('sec', 'Addresses and long tabs', {'start': '- Long tabs show', 'end': '- **Patch from a sentence**'}),
   ]),
   P('outputs', 'Outputs', 'Documentation', 'Output list, buses and FX, amplifiers, amp patch and personal monitoring.', [
@@ -241,14 +249,18 @@ editable. It follows the USITT Sound Documentation Recommended Practice. Every d
 with the other documents, or export it."""),
   ]),
 
-  P('console', 'Console', 'Desk', 'Read the desk, push names, colours and 48V, input patch, gain and autogain, desk reports.', [
-    ('md', """**Console**: read the desk, compare with your lists, push names, colours and 48V (X32 / M32, X Air, DiGiCo, dLive,
-CL / QL through the Rio / Tio), undo. On a DiGiCo also the desk's snapshots: list, recall, next and previous.
+  P('console', 'Console', 'Desk', 'Read the desk, push names, colours, 48V and channel presets, every parameter on X32, WING, Yamaha and LV1, autogain, desk reports.', [
+    ('md', """**Console**: read the desk, compare with your lists, push names, colours and 48V (X32 / M32, X Air, WING, DiGiCo,
+dLive, Yamaha CL / QL / TF / DM7 / DM3 / RIVAGE, Waves eMotion LV1), channel presets, undo. On a DiGiCo also the desk's snapshots: list, recall, next and previous.
 Desk drivers are in beta: see [what is confirmed on real hardware](../../hardware/), and try them on the desk
 before a show."""),
     ('h2', 'Connecting a desk'), ('sec', 'Connecting a desk'),
     ('h2', 'Desks and devices'), ('sec', 'Desk and device control'),
     ('h2', 'DiGiCo SD and Quantum'), ('sec', 'DiGiCo SD and Quantum'),
+    ('h2', 'X32 / M32: every parameter'), ('sec', 'X32 / M32: every parameter'),
+    ('h2', 'WING: every parameter'), ('sec', 'WING: every parameter'),
+    ('h2', 'Yamaha: every OSC parameter'), ('sec', 'Yamaha: every OSC parameter'),
+    ('h2', 'Waves eMotion LV1'), ('sec', 'Waves eMotion LV1'),
     ('h2', 'Input patch on the desk'), ('sec', 'Input patch on the desk'),
     ('h2', 'Autogain'), ('sec', 'Gain: starting gains and autogain', {'start': '**Autogain'}),
     ('h2', 'Desk reports and import'), ('sec', 'Desk reports and import'),
@@ -370,6 +382,9 @@ code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--pan
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
 .hit{display:none}
+.rel{border-top:1px solid var(--line);margin-top:2.2em;padding-top:.6em}.rel h2{border:0;margin-top:.2em;padding-top:0}
+.rel .when{color:var(--mute);font-size:.9rem;font-weight:400;margin-left:12px}.rel .sum{font-size:1.06rem}
+.rel details{margin:1em 0}.rel summary{cursor:pointer;color:var(--mute)}
 @media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
 """
 
@@ -402,14 +417,16 @@ def shell(title, desc, body, active, depth, version):
 <title>{html.escape(title)} · Lapis wiki</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="What's new in Lapis" href="{up}whats-new/feed.xml">
 <style>{CSS}</style>
 </head>
 <body>
 <header><div class="in"><a href="{up}"><img src="{up}assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="{up}wiki/" style="text-decoration:none">Wiki</a>
-<nav><a href="{up}app/">Open Lapis</a><a href="{up}download/">Bridge</a><a href="{up}#pricing">Pricing</a><a href="{up}feedback/">Feedback</a></nav></div></header>
+<nav><a href="{up}app/">Open Lapis</a><a href="{up}whats-new/">What's new</a><a href="{up}download/">Bridge</a><a href="{up}#pricing">Pricing</a><a href="{up}feedback/">Feedback</a></nav></div></header>
 <div class="layout">
 <aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="{up}wiki/search.json">
 <a{' class="on"' if active == 'index' else ''} href="{up}wiki/">Overview</a>
+<a{' class="on"' if active == 'whats-new' else ''} href="{up}whats-new/">What's new</a>
 {''.join(nav)}
 </aside>
 <main>
@@ -424,6 +441,140 @@ def shell(title, desc, body, active, depth, version):
 
 def strip_tags(h):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+
+# ---------------------------------------------------------------- what's new (release feed)
+
+SITE = 'https://lapis.jupiteraudio.org/'
+FIRST_PUBLIC = (2, 31, 0)          # the first version on the public site
+MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+DATE_TAIL = r'\s*\([^()]*\d{4}\)\.?$'   # "(12 Dec 2026)." at the end of a summary line
+
+def vtuple(v):
+    return tuple(int(x) for x in v.split('.'))
+
+def releases_from_changelog(upto):
+    """[(version, summary_md, body_md)] newest first, from CHANGELOG.md, versions FIRST_PUBLIC..upto."""
+    if not os.path.exists(os.path.join(HERE, 'src', 'CHANGELOG.md')):
+        sys.exit('tools/wiki/src/CHANGELOG.md missing: copy it from the Lapis repository')
+    out = []
+    for head, body in sections(load('CHANGELOG.md')).items():
+        if not re.fullmatch(r'\d+\.\d+\.\d+', head):
+            continue                                   # Unreleased and anything else
+        if not (FIRST_PUBLIC <= vtuple(head) <= vtuple(upto)):
+            continue
+        lines = body.strip().splitlines()
+        summary = ''
+        if lines and not lines[0].lstrip().startswith(('-', '*', '#')):
+            summary, lines = lines[0].strip(), lines[1:]
+        out.append((head, summary, '\n'.join(lines).strip()))
+    out.sort(key=lambda r: vtuple(r[0]), reverse=True)
+    return out
+
+def release_dates(rels, version):
+    """Date each version went live: whats-new/releases.json, today's date for a new --version; a version that
+    never had a deployment of its own takes the date of the next one that did."""
+    import datetime
+    f = os.path.join(ROOT, 'whats-new', 'releases.json')
+    known = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    if version not in known:
+        known[version] = datetime.date.today().isoformat()
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, 'w', encoding='utf-8') as fh:
+        json.dump(dict(sorted(known.items(), key=lambda kv: vtuple(kv[0]), reverse=True)), fh, indent=2)
+        fh.write('\n')
+    dates, nxt = {}, None
+    for v, _, _ in rels:                               # newest first
+        nxt = known.get(v, nxt)
+        dates[v] = known.get(v) or nxt
+    return dates
+
+def nice_date(iso):
+    y, m, d = iso.split('-')
+    return f'{int(d)} {MONTHS[int(m) - 1]} {y}'
+
+def anchor(v):
+    return 'v' + v.replace('.', '-')
+
+def plain_summary(summary):
+    return strip_tags(markdown.markdown(re.sub(DATE_TAIL, '', summary))) if summary else ''
+
+def render_release(summary, body):
+    """Summary as the lead line; 'For the engineer' becomes a sub-heading; the technical parts fold away."""
+    parts = re.split(r'(?m)^(For the engineer|For assistants and the Bridge|For developers)\s*$', body)
+    h = ''
+    if summary:
+        h += '<div class="sum">' + markdown.markdown(fix_links(re.sub(DATE_TAIL, '.', summary))) + '</div>'
+    if parts[0].strip():
+        h += markdown.markdown(fix_links(parts[0]), extensions=['tables', 'sane_lists'])
+    for title, text in zip(parts[1::2], parts[2::2]):
+        inner = markdown.markdown(fix_links(text), extensions=['tables', 'sane_lists'])
+        if title == 'For the engineer':
+            h += f'<h3>{title}</h3>{inner}'
+        else:
+            h += f'<details><summary>{title}</summary>{inner}</details>'
+    return h
+
+FEED_HEAD = """<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>What's new in Lapis</title>
+  <subtitle>Every Lapis release that went live on lapis.jupiteraudio.org</subtitle>
+  <id>{site}whats-new/</id>
+  <link rel="self" href="{site}whats-new/feed.xml"/>
+  <link href="{site}whats-new/"/>
+  <updated>{updated}T12:00:00Z</updated>
+  <author><name>Jupiter Audio</name><uri>https://jupiteraudio.org</uri></author>
+"""
+FEED_ENTRY = """  <entry>
+    <title>{title}</title>
+    <id>tag:lapis.jupiteraudio.org,2026:{v}</id>
+    <link href="{site}whats-new/#{anchor}"/>
+    <updated>{date}T12:00:00Z</updated>
+    <content type="html">{content}</content>
+  </entry>
+"""
+
+def build_whats_new(version):
+    rels = releases_from_changelog(version)
+    if not rels or rels[0][0] != version:
+        sys.exit(f'CHANGELOG.md has no section "## {version}": copy the current CHANGELOG.md into tools/wiki/src/')
+    dates = release_dates(rels, version)
+    out_dir = os.path.join(ROOT, 'whats-new')
+    esc = lambda t: html.escape(t, quote=True)
+    blocks = [f'<section class="rel" id="{anchor(v)}"><h2>Lapis {v}<span class="when">{nice_date(dates[v])}</span></h2>'
+              f'{render_release(summ, body)}</section>' for v, summ, body in rels]
+    intro = ('<div class="crumb">Releases</div><h1>What\'s new in Lapis</h1>'
+             '<p class="lead">Every version of Lapis that went live on this site, newest first: what changed for you, with '
+             'the technical details folded away under each one. The <a href="../app/">app</a> and the '
+             '<a href="../download/">Bridge</a> downloads are always the latest version.</p>'
+             '<p>Follow along: the <a href="feed.xml">release feed</a> (Atom, for any feed reader), or '
+             '<a href="../#news">Lapis news</a> by email a few times a year.</p>')
+    with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(shell("What's new", f'What changed in each version of Lapis, newest first. Latest: {version}.',
+                      intro + ''.join(blocks), 'whats-new', 1, version))
+    feed = FEED_HEAD.format(site=SITE, updated=dates[version])
+    for v, summ, body in rels[:20]:
+        title = f'Lapis {v}' + (': ' + plain_summary(summ) if summ else '')
+        feed += FEED_ENTRY.format(title=esc(title), v=v, site=SITE, anchor=anchor(v), date=dates[v],
+                                  content=esc(render_release(summ, body)))
+    feed += '</feed>\n'
+    with open(os.path.join(out_dir, 'feed.xml'), 'w', encoding='utf-8') as f:
+        f.write(feed)
+    # the "Latest" line on the home page, between <!--latest--> and <!--/latest-->
+    home = os.path.join(ROOT, 'index.html')
+    if os.path.exists(home):
+        h = open(home, encoding='utf-8').read()
+        summ = plain_summary(rels[0][1])
+        line = (f'<!--latest--><p class="latest" style="font-size:14px;opacity:.75;margin:14px 0 0">Latest: <a href="whats-new/#{anchor(version)}">Lapis {version}</a>, '
+                f'{nice_date(dates[version])}' + (f': {esc(summ)}' if summ else '') +
+                ' · <a href="whats-new/">What\'s new</a></p><!--/latest-->')
+        if '<!--latest-->' in h:
+            h = re.sub(r'<!--latest-->.*?<!--/latest-->', lambda m: line, h, flags=re.S)
+            with open(home, 'w', encoding='utf-8') as f:
+                f.write(h)
+        else:
+            print('home page has no <!--latest--> marker: the Latest line was not written')
+    print(f"what's new: {len(rels)} versions, feed with {min(20, len(rels))} entries, latest {version}")
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -471,6 +622,8 @@ def main():
                       intro + ''.join(cards), 'index', 1, a.version))
     with open(os.path.join(OUT, 'search.json'), 'w', encoding='utf-8') as f:
         json.dump(index_data, f, ensure_ascii=False)
+
+    build_whats_new(a.version)
 
     unused = sorted(set(GUIDE) - USED - {'What you get', 'Starting Lapis', 'The tabs'})
     print(f'{len(order)} pages written to {OUT}')

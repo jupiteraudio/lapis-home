@@ -6,6 +6,7 @@
 <title>PA design · Lapis wiki</title>
 <meta name="description" content="The loudspeaker system on the venue plan: arrays, subs, fills, coverage, STI, levels, rigging, ArrayCalc.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="What's new in Lapis" href="../../whats-new/feed.xml">
 <style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -39,15 +40,19 @@ code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--pan
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
 .hit{display:none}
+.rel{border-top:1px solid var(--line);margin-top:2.2em;padding-top:.6em}.rel h2{border:0;margin-top:.2em;padding-top:0}
+.rel .when{color:var(--mute);font-size:.9rem;font-weight:400;margin-left:12px}.rel .sum{font-size:1.06rem}
+.rel details{margin:1em 0}.rel summary{cursor:pointer;color:var(--mute)}
 @media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../../"><img src="../../assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="../../wiki/" style="text-decoration:none">Wiki</a>
-<nav><a href="../../app/">Open Lapis</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
+<nav><a href="../../app/">Open Lapis</a><a href="../../whats-new/">What's new</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
 <div class="layout">
 <aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="../../wiki/search.json">
 <a href="../../wiki/">Overview</a>
+<a href="../../whats-new/">What's new</a>
 <div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a class="on" data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
 </aside>
 <main>
@@ -73,9 +78,35 @@ same event (an opening show, a match, a closing show) with one rig that does not
 </ul>
 <h3 id="the-venue">The venue</h3>
 <ul>
-<li><strong>Import DXF</strong>: pick the layers to draw and the seat blocks. Every insert of a seat block becomes a seat; Lapis
-  reads the units from the file (or guesses them) and leaves out details shorter than 1 m to keep the show file small.
-  DWG is a closed format: save the drawing as DXF in your CAD program first.</li>
+<li><strong>Import drawing</strong>: the venue's <strong>DWG</strong> (AutoCAD R13 to 2018 and later) or <strong>DXF</strong> (text or binary), read on your own
+  computer, also offline. The window shows the plan as it will come in, its size in metres and how many seats it has.</li>
+<li><em>Drawing units</em> come from the file, or are guessed from its size; an unlikely size for a venue is pointed out.</li>
+<li><em>Layers</em>: pick the ones to draw. Layers that are off or frozen in the drawing start unticked.</li>
+<li><em>Seat blocks</em>: every insert of a ticked block becomes a seat. When a drawing holds the same seats more than once (2D,
+    3D, a seating plan), Lapis ticks one set: check the seat count against the venue's.</li>
+<li><em>Leave out details shorter than</em>: starts at 1 m, or more for a heavy drawing, to keep the show file small.</li>
+<li><em>Put the middle of the drawing at 0, 0</em>: for drawings made far from their origin (map coordinates).</li>
+<li><strong>Build the venue</strong>: Lapis measures the whole walkable venue from the drawing's 3D floors (solids, meshes, faces) and
+    makes it one continuous surface, without gaps: stands, aisles, stairs, landings, walkways, the floor and the stage, each at
+    its real height. A stand gets one plane through its rows (a seat drawn in 3D is measured from its own pan to the step where
+    the feet are); a stepped stand's treads lie between that plane and one riser above it, as in d&amp;b's own venues. Where two
+    stands meet, they meet on the line where their planes cut each other. Borders are shared: a plane's edge is its neighbour's
+    edge. Stair openings up to 14 m² are closed. Roofs, trusses and the way in from outside (ramps away from the seats) are left out.
+    The window says how large the surface is, how much of it is within 10 cm of the drawing's floor, the widest crack between
+    planes, and how far the seats are from it; red seats have no plane. The building runs in the background (about 10 s for an
+    arena). <em>Standard</em> leaves out recesses under about half a square metre, <em>Precise</em> keeps every one (more planes), <em>Fewer
+    planes</em> simplifies more. Parts get a type: stands with seats are audience, walkways and floor without seats corridor, the
+    stage stage; all of them go to ArrayCalc as listening planes, so the level on stage and on the walkways is shown.
+    No stage in the drawing: the window says so; add it with <em>Add stage</em>. A flat (2D) drawing has no heights: the blocks and
+    the aisles between them become one surface, at the heights you set per area afterwards. Check one or two heights against
+    the venue's own section: the planes are as right as the drawing.</li>
+<li>3D solids are read too: their upper faces are drawn and serve as floors.</li>
+<li>Not drawn: curved 3D surfaces, add-on objects (walls from AutoCAD Architecture), texts, dimensions, hatches and the paper
+    layouts. Files the drawing points to (xrefs) are named: ask for the drawing with its xrefs bound. A DWG from R12 or
+    earlier needs saving in a newer version first.</li>
+<li>An assistant (Claude or another MCP client, through the bridge's tools) can do the same import with
+    <code>lapis_venue_from_drawing</code>: it shows the same numbers first and writes only when told to; the result is flagged for your
+    review like everything an assistant writes.</li>
 <li><strong>Add audience area</strong>: a main area in front of the stage (the origin is the stage front, the stage to the
   north, the audience to the south, the way new hangs aim). In the panel: width, depth, the bearing it faces, the
   centre of its front edge, <strong>tilt from the ground</strong> (a tribune, in degrees), front height, <strong>standing or seated</strong>
@@ -93,7 +124,7 @@ same event (an opening show, a match, a closing show) with one rig that does not
 <h3 id="venue-indoors-or-outdoors">Venue: indoors or outdoors</h3>
 <ul>
 <li><strong>Indoors</strong>: the room's length, width and height (<strong>Fit around the areas</strong> for a first guess, or <strong>Fit to the drawing</strong>:
-  the largest closed outline of the imported DXF; a room that is not a rectangle gets a box with the same floor area,
+  the largest closed outline of the imported drawing; a room that is not a rectangle gets a box with the same floor area,
   and Lapis says its modes are an estimate) and a material for the
   floor outside the audience, the walls, the ceiling or roof and the stage end. Lapis shows the volume, surfaces and
   audience area, the <strong>reverberation per octave</strong> (Sabine and Eyring, occupied), the <strong>Schroeder frequency</strong> (below it
@@ -314,7 +345,7 @@ same event (an opening show, a match, a closing show) with one rig that does not
 roof (when ticked). Check the final design in the maker's prediction software and measure on site.</p><div class="pn"><span>← <a href="../desks-racks/">Desks &amp; racks</a></span><span><a href="../metering/">Metering</a> →</span></div>
 </main>
 </div>
-<footer><div class="in">Lapis 2.37.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<footer><div class="in">Lapis 2.40.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
 <script>
 (()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
 const links=[...document.querySelectorAll('aside a[data-s]')];

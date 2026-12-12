@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Console · Lapis wiki</title>
-<meta name="description" content="Read the desk, push names, colours and 48V, input patch, gain and autogain, desk reports.">
+<meta name="description" content="Read the desk, push names, colours, 48V and channel presets, every parameter on X32, WING, Yamaha and LV1, autogain, desk reports.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="What's new in Lapis" href="../../whats-new/feed.xml">
 <style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -39,20 +40,24 @@ code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--pan
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
 .hit{display:none}
+.rel{border-top:1px solid var(--line);margin-top:2.2em;padding-top:.6em}.rel h2{border:0;margin-top:.2em;padding-top:0}
+.rel .when{color:var(--mute);font-size:.9rem;font-weight:400;margin-left:12px}.rel .sum{font-size:1.06rem}
+.rel details{margin:1em 0}.rel summary{cursor:pointer;color:var(--mute)}
 @media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../../"><img src="../../assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="../../wiki/" style="text-decoration:none">Wiki</a>
-<nav><a href="../../app/">Open Lapis</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
+<nav><a href="../../app/">Open Lapis</a><a href="../../whats-new/">What's new</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
 <div class="layout">
 <aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="../../wiki/search.json">
 <a href="../../wiki/">Overview</a>
+<a href="../../whats-new/">What's new</a>
 <div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a class="on" data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
 </aside>
 <main>
-<div class="crumb">Desk</div><h1>Console</h1><p class="lead">Read the desk, push names, colours and 48V, input patch, gain and autogain, desk reports.</p><div class="toc"><b>On this page</b><br><a href="#connecting-a-desk">Connecting a desk</a><a href="#desks-and-devices">Desks and devices</a><a href="#digico-sd-and-quantum">DiGiCo SD and Quantum</a><a href="#input-patch-on-the-desk">Input patch on the desk</a><a href="#autogain">Autogain</a><a href="#desk-reports-and-import">Desk reports and import</a><a href="#where-lapiss-desk-protocols-come-from">Where Lapis's desk protocols come from</a></div><p><strong>Console</strong>: read the desk, compare with your lists, push names, colours and 48V (X32 / M32, X Air, DiGiCo, dLive,
-CL / QL through the Rio / Tio), undo. On a DiGiCo also the desk's snapshots: list, recall, next and previous.
+<div class="crumb">Desk</div><h1>Console</h1><p class="lead">Read the desk, push names, colours, 48V and channel presets, every parameter on X32, WING, Yamaha and LV1, autogain, desk reports.</p><div class="toc"><b>On this page</b><br><a href="#connecting-a-desk">Connecting a desk</a><a href="#desks-and-devices">Desks and devices</a><a href="#digico-sd-and-quantum">DiGiCo SD and Quantum</a><a href="#x32-m32-every-parameter">X32 / M32: every parameter</a><a href="#wing-every-parameter">WING: every parameter</a><a href="#yamaha-every-osc-parameter">Yamaha: every OSC parameter</a><a href="#waves-emotion-lv1">Waves eMotion LV1</a><a href="#input-patch-on-the-desk">Input patch on the desk</a><a href="#autogain">Autogain</a><a href="#desk-reports-and-import">Desk reports and import</a><a href="#where-lapiss-desk-protocols-come-from">Where Lapis's desk protocols come from</a></div><p><strong>Console</strong>: read the desk, compare with your lists, push names, colours and 48V (X32 / M32, X Air, WING, DiGiCo,
+dLive, Yamaha CL / QL / TF / DM7 / DM3 / RIVAGE, Waves eMotion LV1), channel presets, undo. On a DiGiCo also the desk's snapshots: list, recall, next and previous.
 Desk drivers are in beta: see <a href="../../hardware/">what is confirmed on real hardware</a>, and try them on the desk
 before a show.</p>
 <h2 id="connecting-a-desk">Connecting a desk</h2>
@@ -108,6 +113,10 @@ unbalanced sources first. Faders, mutes and gain are never touched.</p>
    set on those. Load one set only; if unsure, Clear All and load again. Without it the desk ignores every command.</li>
 <li>Console › <strong>Identify desk</strong> shows the console name, the session and the number of input channels.</li>
 </ol>
+<p><strong>Buses and groups.</strong> Fill Outputs › Buses and FX with numbered groups, auxes, matrices and VCAs (control groups);
+for each group list its inputs (1-10, Drums, VOX 1). Console › <em>Buses and groups on the desk</em>: <strong>Read desk buses</strong>, then
+<strong>Push</strong>. Names go up to 12 characters. The group routing is read back from the desk: anything it doesn't confirm is listed
+so you can route it by hand. Control group membership has no remote message on a DiGiCo: assign those on the desk.</p>
 <p>If the desk doesn't answer (Console › <em>It doesn't answer</em> lists the same):
 - An SD needs console software <strong>V685 or later</strong> with the <strong>External Control</strong> option installed; on older desks
   it comes from a DiGiCo distributor. Without it the panel is missing or stays off.
@@ -190,6 +199,81 @@ Recall, <strong>Next</strong> and <strong>Previous</strong> work only when <stro
 each one: a recall changes everything in the snapshot's scope, as when you press Go on the desk.</p>
 <p>The DiGiCo driver is in beta: it follows DiGiCo's iPad command set and is tested against Lapis's pretend Quantum 225.
 Try it on the desk before a show.</p>
+<h2 id="x32-m32-every-parameter">X32 / M32: every parameter</h2>
+<p>Choose a Behringer X32 or Midas M32 on Desks &amp; racks and fill in its address on the Console tab. Then:</p>
+<ul>
+<li><strong>Mixer</strong>: channels, aux inputs, FX returns, mix buses, matrices, main LR / mono, DCAs, mute groups and automix. Pick
+  a section, then the strip; <strong>Find</strong> searches the whole tab by name or address (<code>dca/3</code>, <code>threshold</code>).</li>
+<li><strong>Routing</strong>: input and output blocks, user routing, every output, head amps (gain, 48V), Turbosound iQ, insert slots
+  and DP48. <strong>Effects</strong>: the eight slots, with the loaded effect's own parameter names. <strong>Desk setup</strong>: links, mono /
+  LCR, preferences, keys, solo and monitor, talkback, oscillator, user assign. <strong>Recorder</strong>: USB and X-Live!.</li>
+<li>Cards on <strong>Snapshots</strong> (scenes, cues, snippets: load, save, rename, copy, delete; preset libraries), <strong>Metering</strong>
+  (any meter page or the RTA), <strong>Network</strong>, <strong>Show control</strong> and <strong>Console</strong> (identify, back up every parameter,
+  restore a backup or an X32 scene file, save as a scene file, read or send a node).</li>
+</ul>
+<p>Values are read when a section opens. A change waits (outlined) until <strong>Send</strong>; the Bridge panel's <strong>Allow desk
+parameter changes</strong> must be on, Lapis asks to confirm and keeps the old values for <strong>Undo last send</strong>. Resets, formats,
+network and clock changes ask a second time. <strong>Follow the desk</strong> shows changes made on the desk as they happen.
+Lapis follows firmware 4: Identify warns when the desk runs older firmware.</p>
+<h2 id="wing-every-parameter">WING: every parameter</h2>
+<p>Choose a Behringer WING, WING Compact or WING Rack on Desks &amp; racks and fill in its address on the Console tab. The
+same tabs and cards then serve the WING, from <em>WING Remote Protocols</em> 3.1 (31 000+ values, 119 effect and plugin models):</p>
+<ul>
+<li><strong>Mixer</strong>: channels 1-40, aux 1-8, buses 1-16, mains 1-4, matrices 1-8, DCAs 1-16, mute groups. A block that takes a
+  model (filter, gate, dynamics, EQ) shows the parameters of the model loaded in it: change the model, <strong>Send</strong>, and
+  Lapis reads the new model's parameters.</li>
+<li><strong>Routing</strong>: every source (local, aux, AES50 A-C, StageConnect, USB, card, module, AES/EBU, user signals, oscillator)
+  and every output, main / alt inputs. <strong>Effects</strong>: the 16 slots (premium models on 1-8) with the loaded model's own
+  parameters. <strong>Desk setup</strong>: configuration, monitor buses, solo, talkback, RTA, meter bridge, clock, StageConnect.
+  <strong>Recorder</strong>: W-Live SD cards (sessions listed with their dates) and the USB player and recorder.</li>
+<li>Cards on <strong>Snapshots</strong> (the open show's scenes: Go, Next, Previous), <strong>Metering</strong> (meters over the native interface,
+  TCP 2222: channels, aux, buses, mains, matrices, DCAs, effects, sources, outputs …), <strong>Network</strong>, <strong>Show control</strong>
+  (MIDI, OSC, DAW, GPIO, custom controls, layers, safes) and <strong>Console</strong> (identify, back up every parameter, restore a
+  backup or a WING snapfile, save as a snapfile, read a node's children, values or description, send a node text line,
+  learn the desk's own parameter list).</li>
+</ul>
+<p>Sending, Undo, the Bridge switch and the second confirmation for network, clock and SD-card formats work as for the
+X32. Lapis follows WING firmware 3.1: Identify warns when the desk runs older firmware.</p>
+<h2 id="yamaha-every-osc-parameter">Yamaha: every OSC parameter</h2>
+<p>Choose a Yamaha DM7, DM7 Compact, DM5, DM5 Compact, DM3, DM3 Standard or RIVAGE PM on Desks &amp; racks and fill in its
+"For Mixer Control" address on the Console tab. The Mixer, Routing and Desk setup tabs then hold every parameter of
+Yamaha's OSC specification for that desk (DM Series V2.0.0, DM3 Series V1.0.0, RIVAGE PM Series V1.0.2), sized to the
+model: inputs, stereo inputs and FX returns (DM3), mixes, matrices, stereo, DCAs, mute groups, channel links, EQ,
+filters, dynamics and delay (RIVAGE), sends, surround, cue and monitor, oscillator, patch.</p>
+<p>Yamaha's OSC <strong>only sets</strong>: the desk cannot be read and does not report changes. The tabs show the values Lapis sent in
+this bridge session; Undo goes back to the value Lapis sent before. Console card: what Lapis sent can be saved as a
+file and sent again. Snapshots card: recall a scene by number (DM: list A or B, Next, Previous; all but RIVAGE: ask
+the current scene). Recall needs "Allow desk snapshots", every change "Allow desk parameter changes".</p>
+<h2 id="waves-emotion-lv1">Waves eMotion LV1</h2>
+<p>Lapis reaches an LV1 in two ways; choose on the Console tab under <strong>Link</strong>.</p>
+<p><strong>Remote link (default).</strong> Lapis talks to the LV1 the way Waves' MyFOH app does (OSC over TCP on the normal network
+port). It reads and sends channel names (16 characters), sets 48V and preamp gain (each only when the Bridge panel allows
+it, after a confirmation), lists the desk's scenes, recalls them, steps next / previous and follows the scene the desk is
+on. Colours cannot be set from outside. Waves does not publish this link: Lapis follows the open-source Bitfocus Companion
+LV1 module, whose authors checked it on LV1 v16.5 and v17.6. Until it has been checked on your desk, treat it as beta.</p>
+<ol>
+<li>Cable the LV1's <strong>normal network port</strong> (not the SoundGrid port) to this computer's network. Type the LV1's address in
+   Console › Desk IP address.</li>
+<li>Start the Bridge. It finds the LV1 by the desk's own announcement (multicast 225.1.1.1, UDP 13337): a firewall on this
+   computer must let that in. The desk's port changes with the mixer mode; Lapis looks it up on every new link.</li>
+<li>Console › <strong>Read desk</strong>. On the LV1, Lapis shows up as a remote device named Lapis, next to any MyFOH / MyMon.</li>
+<li>Push names as on any other desk. 48V: the LV1 only reports it when it changes, so a channel nobody touched since Lapis
+   connected shows "unknown" until you set it.</li>
+<li>Snapshots › Import › <strong>Take the list from the LV1</strong> fills the scene list (scene 1 is the desk's first scene). Bridge
+   panel: <strong>Allow desk snapshots</strong>, then Arm recall.</li>
+</ol>
+<p><strong>rtpMIDI (scenes only).</strong> As in 2.38: Lapis recalls scenes by MIDI program change and follows the scene the desk is on.
+Use it when the remote link is not available (an older LV1, a network that blocks multicast).</p>
+<ol>
+<li>On the LV1 (Classic: <strong>Setup › Admin</strong>, then the cogwheel for the advanced mode) open <strong>rtpMIDI</strong>: enable a session on
+   port <strong>5004</strong> and let this computer connect.</li>
+<li>In the LV1's <strong>MIDI</strong> control panel turn on <strong>Follow Program Change</strong> (recall from Lapis) and <strong>Generate Program Change</strong>
+   (Follow the desk), on one MIDI channel.</li>
+<li>Snapshots tab: MIDI <strong>program change</strong>, the same channel. Scene 1 is program 0. If every recall lands one scene off,
+   tell us: the Bridge can count from 1 instead.</li>
+</ol>
+<p>For mixing from the floor, Waves' own MyFOH / MixTwin apps use the same normal network port through a Wi-Fi router; keep
+that network apart from SoundGrid.</p>
 <h2 id="input-patch-on-the-desk">Input patch on the desk</h2>
 <p>Console › <strong>Input patch</strong> sets which desk input each channel listens to, from Source A in Inputs › Patch &amp; names.</p>
 <ol>
@@ -248,7 +332,7 @@ decompiled or copied. Drivers marked <em>beta</em> are tested against Lapis's pr
 real desk, with the firmware.</p><div class="pn"><span>← <a href="../diagram/">Diagram</a></span><span><a href="../live/">Live</a> →</span></div>
 </main>
 </div>
-<footer><div class="in">Lapis 2.37.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<footer><div class="in">Lapis 2.40.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
 <script>
 (()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
 const links=[...document.querySelectorAll('aside a[data-s]')];

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desks &amp; racks · Lapis wiki</title>
-<meta name="description" content="FOH and monitor consoles, stage racks, SoundGrid, LiveProfessor, festival mode and capacity checks.">
+<meta name="description" content="FOH and monitor consoles, stage racks, SoundGrid, LiveProfessor, system processors (DS100, GALAXY, ADM-OSC), festival mode and capacity checks.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="What's new in Lapis" href="../../whats-new/feed.xml">
 <style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -39,19 +40,23 @@ code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--pan
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
 .hit{display:none}
+.rel{border-top:1px solid var(--line);margin-top:2.2em;padding-top:.6em}.rel h2{border:0;margin-top:.2em;padding-top:0}
+.rel .when{color:var(--mute);font-size:.9rem;font-weight:400;margin-left:12px}.rel .sum{font-size:1.06rem}
+.rel details{margin:1em 0}.rel summary{cursor:pointer;color:var(--mute)}
 @media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../../"><img src="../../assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="../../wiki/" style="text-decoration:none">Wiki</a>
-<nav><a href="../../app/">Open Lapis</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
+<nav><a href="../../app/">Open Lapis</a><a href="../../whats-new/">What's new</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
 <div class="layout">
 <aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="../../wiki/search.json">
 <a href="../../wiki/">Overview</a>
+<a href="../../whats-new/">What's new</a>
 <div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a class="on" data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
 </aside>
 <main>
-<div class="crumb">Infrastructure</div><h1>Desks &amp; racks</h1><p class="lead">FOH and monitor consoles, stage racks, SoundGrid, LiveProfessor, festival mode and capacity checks.</p><div class="toc"><b>On this page</b><br><a href="#capacity-checks">Capacity checks</a><a href="#liveprofessor">LiveProfessor</a></div><p><strong>Desks &amp; racks</strong>: FOH console, stage racks (any number), monitor desk, Waves SoundGrid, LiveProfessor, and what
+<div class="crumb">Infrastructure</div><h1>Desks &amp; racks</h1><p class="lead">FOH and monitor consoles, stage racks, SoundGrid, LiveProfessor, system processors (DS100, GALAXY, ADM-OSC), festival mode and capacity checks.</p><div class="toc"><b>On this page</b><br><a href="#capacity-checks">Capacity checks</a><a href="#liveprofessor">LiveProfessor</a><a href="#system-processors">System processors</a></div><p><strong>Desks &amp; racks</strong>: FOH console, stage racks (any number), monitor desk, Waves SoundGrid, LiveProfessor, and what
 the console can run (every rack rated, with the maximum per console). Festival mode. <strong>Card / network inputs</strong> and
 <strong>outputs</strong> add channels from option cards or the network (Dante, MADI, Waves), after the rack and local channels.
 On the festival system show, the <a href="../live/#festival-changeover">Live</a> tab runs the changeover.</p>
@@ -95,10 +100,39 @@ each on its own insert (in and out on the same channel), so every source gets th
 reads the VST3, AU, VST and CLAP folders through the bridge (names only, nothing is loaded) and adds what is new;
 your notes stay. Untick <em>Runs natively</em> for plugins that need DSP hardware (UAD-2, SoundGrid).</p>
 <p>From the terminal: <code>lapis-cli lp-chains "Last show.rack2" --out chains</code> keeps the chains of a project as a chain
-library; <code>lapis-cli lp show.lapis.json --template LP-base.rack2 --chains chains --out "Show (Lapis).rack2"</code> builds one.</p><div class="pn"><span>← <a href="../tour/">Tour</a></span><span><a href="../pa-design/">PA design</a> →</span></div>
+library; <code>lapis-cli lp show.lapis.json --template LP-base.rack2 --chains chains --out "Show (Lapis).rack2"</code> builds one.</p>
+<h2 id="system-processors">System processors</h2>
+<p>Desks &amp; racks › System processors › <strong>Add a d&amp;b DS100</strong>: fill in its control address (OSC on UDP 50010, enabled in
+R1) and press <strong>Identify</strong> (name, firmware, matrix size of the licence, sample rate, loaded scene). <strong>Parameters</strong>
+opens every parameter of d&amp;b's OSC document 1.3.12 by section (matrix inputs, crosspoints, outputs, En-Scene
+positioning and mapping areas, En-Space room and zones, sound object routing, Function groups, status) and channel:
+edit, <strong>Send</strong>, <strong>Undo</strong>. <strong>Read everything</strong> reads all of it at once (and saves it as a file if you like). Scene:
+Previous, Next, Recall 7 or 777.95, the loaded scene's name and comment (scenes are made in R1). Meter sections take
+a meter reading; Status and Settings send any address of the document, patterns included. Device clear asks twice.
+Changes need "Allow desk parameter changes", scenes "Allow desk snapshots".</p>
+<p><strong>Add a Meyer GALAXY</strong> (408, 816, 816-AES, Bluehorn 816): its address, port 25004 (the second GALAXY on a computer
+25104 …, a virtual GALAXY 50504 …) and model. <strong>Parameters</strong> holds every control point of Meyer's GALAXY Programming
+Guide: input, output and matrix processing (EQ, U-Shaping, filters, atmospheric, delay, gain, mute, polarity),
+device inputs and outputs, link groups, SIM3, system, project and snapshots, entity, and the status points (AVB,
+clocks, hardware, network, meters). <strong>Ranges from the device</strong> asks it for each shown point's range, default and
+units. <strong>Follow the device</strong> shows changes made in Compass as they happen. Project and snapshots: list, recall (with
+the settings to keep, e.g. mutes), update, create, delete. System and Entity: any address with regular expressions,
+any ASCII line, ping. Network settings, run mode, front-panel lockout and mute relays ask twice.</p>
+<p><strong>Add an ADM-OSC renderer</strong> for object-based (immersive) sound: L-ISA, SPAT Revolution, d&amp;b En-Bridge, HOLOPHONIX,
+TiMax panLab and others that speak ADM-OSC 1.0. Fill in its address, the port it listens on (4001), the return port
+it answers on (4002) and the number of objects, then <strong>Identify</strong>: Lapis asks object 1 for each kind of message and
+shows what the renderer answers (not every renderer takes every message; one that never answers can still receive).
+<strong>Parameters</strong>: per object its position (azimuth, elevation, distance or x y z, also as one packed message), width,
+gain (linear: 1 = 0 dB, 0.5 ≈ −6 dB), reference and maximum distance, mute and name; the listener (position, yaw
+pitch roll); a scene change text. Edit, <strong>Send</strong>, <strong>Undo</strong>, <strong>Read everything</strong>. <strong>Names from the input list</strong> gives
+object n the name of input channel n, ready to send. <strong>Listen 5 s</strong> makes Lapis the receiver: point a desk, QLab or a
+tracking system at this computer and see each object's position in both forms, gain in dB, mute and name, who sent
+and how many messages. Listen cannot share its port with a renderer running on the same computer: use another port.
+Positions: azimuth positive to the left, x positive to the right, y to the front, z up. Changes need "Allow desk
+parameter changes".</p><div class="pn"><span>← <a href="../tour/">Tour</a></span><span><a href="../pa-design/">PA design</a> →</span></div>
 </main>
 </div>
-<footer><div class="in">Lapis 2.37.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<footer><div class="in">Lapis 2.40.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
 <script>
 (()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
 const links=[...document.querySelectorAll('aside a[data-s]')];

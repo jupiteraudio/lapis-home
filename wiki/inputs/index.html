@@ -6,6 +6,7 @@
 <title>Inputs · Lapis wiki</title>
 <meta name="description" content="Input list, stage plot, patch and desk names, channel presets, starting gains and looms.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="What's new in Lapis" href="../../whats-new/feed.xml">
 <style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -39,19 +40,23 @@ code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--pan
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}footer .in{max-width:1240px;margin:0 auto;padding:22px}
 .hit{display:none}
+.rel{border-top:1px solid var(--line);margin-top:2.2em;padding-top:.6em}.rel h2{border:0;margin-top:.2em;padding-top:0}
+.rel .when{color:var(--mute);font-size:.9rem;font-weight:400;margin-left:12px}.rel .sum{font-size:1.06rem}
+.rel details{margin:1em 0}.rel summary{cursor:pointer;color:var(--mute)}
 @media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;padding-bottom:0}header nav{display:none}}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../../"><img src="../../assets/lapis-logo.svg" alt="Lapis"></a><a class="tag" href="../../wiki/" style="text-decoration:none">Wiki</a>
-<nav><a href="../../app/">Open Lapis</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
+<nav><a href="../../app/">Open Lapis</a><a href="../../whats-new/">What's new</a><a href="../../download/">Bridge</a><a href="../../#pricing">Pricing</a><a href="../../feedback/">Feedback</a></nav></div></header>
 <div class="layout">
 <aside><input id="wq" type="search" placeholder="Search the wiki" aria-label="Search the wiki" data-idx="../../wiki/search.json">
 <a href="../../wiki/">Overview</a>
+<a href="../../whats-new/">What's new</a>
 <div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a class="on" data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
 </aside>
 <main>
-<div class="crumb">Documentation</div><h1>Inputs</h1><p class="lead">Input list, stage plot, patch and desk names, channel presets, starting gains and looms.</p><div class="toc"><b>On this page</b><br><a href="#patch-desk-names-and-hot-spares">Patch, desk names and hot spares</a><a href="#patch-from-a-sentence">Patch from a sentence</a><a href="#channel-presets">Channel presets</a><a href="#starting-gains-and-live-meters">Starting gains and live meters</a><a href="#loom-planner">Loom planner</a><a href="#long-lists">Long lists</a></div><p><strong>Inputs</strong>: the input list with presets, monitor mixes, stage positions and looms. <strong>Stage plot</strong>: a plan of the
+<div class="crumb">Documentation</div><h1>Inputs</h1><p class="lead">Input list, stage plot, patch and desk names, channel presets, starting gains and looms.</p><div class="toc"><b>On this page</b><br><a href="#patch-desk-names-and-hot-spares">Patch, desk names and hot spares</a><a href="#patch-from-a-sentence">Patch from a sentence</a><a href="#channel-presets">Channel presets</a><a href="#starting-gains-and-live-meters">Starting gains and live meters</a><a href="#loom-planner">Loom planner</a><a href="#stereo-pairs-on-odd-channels">Stereo pairs on odd channels</a><a href="#long-lists">Long lists</a></div><p><strong>Inputs</strong>: the input list with presets, monitor mixes, stage positions and looms. <strong>Stage plot</strong>: a plan of the
 stage drawn from the stage positions, one block per position with its channels, wedges and in-ear mixes at the
 position named in their use; drag a position to where it stands (or select it and use the arrow keys), <strong>Print stage
 plot</strong> for the page.</p>
@@ -83,17 +88,32 @@ plot</strong> for the page.</p>
   lists every move and what it could not read; nothing changes before <strong>Apply</strong>.</li>
 </ul>
 <h2 id="channel-presets">Channel presets</h2>
-<p>Inputs › <strong>Channel presets</strong> is the third view next to Input list and Patch &amp; names: per channel a high-pass filter,
-four EQ bands (frequency, gain, Q), a gate threshold and a compressor threshold and ratio. Empty HPF, gate or
-compressor means off; an empty EQ band is left as the desk has it.
-- <strong>Suggest for empty channels</strong>: starting points by instrument (kick, snare, toms, cymbals, bass, guitars, keys,
-  vocals, speech, brass, strings). They follow common practice and are meant to be set by ear on the system.
+<p>Inputs › <strong>Channel presets</strong> is the third view next to Input list and Patch &amp; names: per channel a high-pass and a
+low-pass filter, four EQ bands (frequency, gain, Q), a gate threshold and a compressor (threshold, ratio, attack,
+release). Empty HPF, LPF, gate or compressor threshold means off; an empty EQ band is left as the desk has it.
+- <strong>Suggest for empty channels</strong>: starting points for 37 instruments, matched by the input's name (kick, electronic
+  kick, snare, toms, hi-hat, overheads, hand drums, percussion, bass, double bass, bass synth, electric and acoustic
+  guitar, clavinet, piano, electric piano, organ, synth, pad, lead synth, lead and backing vocal, speech, sax, trumpet,
+  trombone, tuba, brass, flute, piccolo, clarinet, bassoon, violin, viola, cello, strings, playback). The EQ comes from
+  four EQ cheat sheets, the compressor's ratio, attack and release from Sound On Sound, ProSoundWeb, Dummies and the
+  PreSonus BlueMax presets. Point at a value to see where it comes from (<a href="../methods/">Methods and sources</a>, "Channel presets").
+- <strong>Thresholds and autogain</strong>: the compressor threshold is set where the loudest peaks get 3 to 4 dB of gain reduction
+  (2 on overheads and strings), from the channel's level after autogain (Console › Gain: Listen, then Stop). Before a
+  measurement Lapis assumes the middle of the autogain window and a typical peak for the instrument; <strong>Thresholds from
+  autogain</strong> sets them again from the measured average and peak (gates too: they open a fixed distance under the
+  average). Push the suggested gains first: the levels assume them.
+- <strong>Release to tempo</strong>: type the song's BPM (and a note value, or leave "nearest note") and every compressor's
+  release follows the song: 60 000 ÷ BPM is a quarter note; Lapis takes the note value nearest each preset's own
+  release (at 120 BPM: kick and vocal an eighth, 250 ms; acoustic guitar a quarter, 500 ms). Push to send it.
 - <strong>Preset</strong> per channel: the built-in ones and your own; <strong>Save as preset…</strong> keeps a channel's settings under a name
   on this computer, for every show.
 - <strong>Take from desk report</strong>: the values of the last Console › Desk report (DiGiCo, Yamaha, WING, dLive).
-- <strong>Push to the desk</strong>: DiGiCo and dLive / Avantis (HPF and EQ; their MIDI protocol has no gate or compressor). Tick the
-  channels, push, confirm. The bridge only does it with <strong>Allow channel strip changes</strong> on in the Bridge panel; it
-  reads the desk's values first, so <strong>Undo push</strong> puts them back.</p>
+- <strong>Push to the desk</strong>: DiGiCo, dLive / Avantis (HPF and EQ: their MIDI protocol has no gate, compressor or LPF),
+  X32 / M32 and X Air (no LPF), WING, Yamaha over RCP (CL, QL, TF, DM7, DM3, RIVAGE) and over OSC (DM7, DM5, RIVAGE:
+  filters and EQ; the protocol only sets, so no Undo; the DM3's list has no filters or EQ). Attack and release go to
+  X32 / X Air and to the WING's own COMP model. Allen &amp; Heath SQ and the Waves LV1 have no channel strip in their
+  remote protocols. Tick the channels, push, confirm. The bridge only does it with <strong>Allow channel strip changes</strong> on
+  in the Bridge panel; where the desk answers it reads the values first, so <strong>Undo push</strong> puts them back.</p>
 <h2 id="starting-gains-and-live-meters">Starting gains and live meters</h2>
 <p><strong>Starting gains (Inputs tab, Gain column).</strong> Type a gain, or leave it empty and Lapis suggests one in grey (hover to
 see how): the gain that brings a typical source to about +7 dBu at the preamp: −15 dBFS, the middle of the −18 to −12 dBFS
@@ -112,6 +132,16 @@ through the bridge. Read-only; it stops when you leave the tab.</p>
 <h2 id="loom-planner">Loom planner</h2>
 <p>In Inputs › Stage positions and looms, select inputs in the list: click one, <strong>Shift-click</strong> another for the range,
 <strong>⌘-click</strong> (Ctrl on Windows) to add or remove one, or drag over several. Then <strong>Assign position…</strong> sets them all.</p>
+<h2 id="stereo-pairs-on-odd-channels">Stereo pairs on odd channels</h2>
+<p>A stereo source is two neighbouring channels named alike with L and R ("Keys L" / "Keys R", "OH Left" / "OH Right";
+the desk name counts when the source has none). Lapis keeps the L on the odd channel, so a pair sits on one fader pair
+and on the desk's stereo channels.
+- The patch checks on the Inputs tab mark a pair whose L is on an even channel (to fix), and an L and R of one name that
+  are not neighbours.
+- <strong>Put stereo pairs on odd channels</strong> (in the patch checks) moves them: a pair moves back one when the channel before
+  it is free, otherwise it and the channels after it move up one. Monitor mixes and monitor-desk levels move with their
+  channels; a channel patched to its own socket keeps following its socket number, other patches stay where they are.
+- Assistants using the Lapis tools cannot put a stereo pair on an even channel.</p>
 <h2 id="long-lists">Long lists</h2>
 <ul>
 <li>Long tabs show a side index of their cards by the scroll bar (Outputs also per use: Main PA, Monitors, IEM …); click to
@@ -131,7 +161,7 @@ through the bridge. Read-only; it stops when you leave the tab.</p>
 </ul><div class="pn"><span>← <a href="../rf/">RF</a></span><span><a href="../outputs/">Outputs</a> →</span></div>
 </main>
 </div>
-<footer><div class="in">Lapis 2.37.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<footer><div class="in">Lapis 2.40.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
 <script>
 (()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
 const links=[...document.querySelectorAll('aside a[data-s]')];
