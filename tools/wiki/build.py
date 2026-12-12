@@ -166,6 +166,7 @@ version, your browser and the last errors (your show only if you tick it) to att
 the console can run (every rack rated, with the maximum per console). Festival mode. **Card / network inputs** and
 **outputs** add channels from option cards or the network (Dante, MADI, Waves), after the rack and local channels.
 On the festival system show, the [Live](../live/#festival-changeover) tab runs the changeover."""),
+    ('h2', 'Modular racks: cards'), ('sec', 'Modular racks: cards'),
     ('h2', 'Capacity checks'), ('sec', 'Capacity checks'),
     ('h2', 'LiveProfessor'), ('sec', 'LiveProfessor'),
     ('h2', 'System processors'), ('sec', 'System processors'),
