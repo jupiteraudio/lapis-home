@@ -404,8 +404,8 @@ release). Empty HPF, LPF, gate or compressor threshold means off; an empty EQ ba
 - **Release to tempo**: type the song's BPM (and a note value, or leave "nearest note") and every compressor's
   release follows the song: 60 000 ÷ BPM is a quarter note; Lapis takes the note value nearest each preset's own
   release (at 120 BPM: kick and vocal an eighth, 250 ms; acoustic guitar a quarter, 500 ms). Push to send it.
-- **Preset** per channel: the built-in ones and your own; **Save as preset…** keeps a channel's settings under a name
-  on this computer, for every show.
+- **Preset** per channel: the built-in ones and your own (★); **Save as preset…** keeps a channel's settings under a
+  name in the Library (2.43), for every show and every desk: see **Your presets in the Library** below.
 - **Take from desk report**: the values of the last Console › Desk report (DiGiCo, Yamaha, WING, dLive).
 - **Push to the desk**: DiGiCo, dLive / Avantis (HPF and EQ: their MIDI protocol has no gate, compressor or LPF),
   X32 / M32 and X Air (no LPF), WING, Yamaha over RCP (CL, QL, TF, DM7, DM3, RIVAGE) and over OSC (DM7, DM5, RIVAGE:
@@ -413,6 +413,18 @@ release). Empty HPF, LPF, gate or compressor threshold means off; an empty EQ ba
   X32 / X Air and to the WING's own COMP model. Allen & Heath SQ and the Waves LV1 have no channel strip in their
   remote protocols. Tick the channels, push, confirm. The bridge only does it with **Allow channel strip changes** on
   in the Bridge panel; where the desk answers it reads the values first, so **Undo push** puts them back.
+
+## Your presets in the Library (2.43)
+
+Your channel strip presets live in the Library, not in one browser: they go with the library file (Export library),
+the shows folder and every computer that has it. Values are desk-neutral (Hz, dB, Q, ratio, ms), so one preset goes
+to any desk the push reaches. Presets saved in this browser before 2.43 move into the Library the first time.
+
+Library › **Presets** lists them: name, what the preset holds, and per desk family what the push leaves out (a DiGiCo
+takes four EQ bands, an X32 has no low-pass, Yamaha over OSC and dLive have no compressor, Yamaha RCP no attack and
+release). Rename or add notes in place, **Duplicate**, **×** to delete (asks first; channels set with it keep their
+values). **Export presets** writes a preset pack (.json) to share; **Import presets** adds a pack and asks before
+replacing a preset of yours that has other values. **Reset to built-in** keeps your presets.
 
 ## Power (2.11)
 
@@ -551,6 +563,28 @@ Yamaha's OSC **only sets**: the desk cannot be read and does not report changes.
 this bridge session; Undo goes back to the value Lapis sent before. Console card: what Lapis sent can be saved as a
 file and sent again. Snapshots card: recall a scene by number (DM: list A or B, Next, Previous; all but RIVAGE: ask
 the current scene). Recall needs "Allow desk snapshots", every change "Allow desk parameter changes".
+
+## DiGiCo: every parameter
+
+Choose a DiGiCo SD or Quantum desk on Desks & racks and set up External Control on the Console tab (the DiGiCo card
+shows how). The Mixer, Routing, Effects and Desk setup tabs then hold every parameter of DiGiCo's iPad remote, the
+Core2 V2 app: 893 addresses, read from the desk and sent to it.
+- **Mixer**: inputs (preamp main and alt, 48V, pad, polarity, trim, mono / stereo, delay, high- and low-pass, the
+  4-band EQ with dynamic EQ, compressor with multiband and de-esser, gate / ducker with key filter, inserts, pan,
+  fader, mute, solo, control groups), auxes, groups and matrix outputs (the same, with 8 EQ bands), control groups,
+  multis.
+- **Routing**: aux sends (level, on, pan, pre / post), group routing, matrix sends, matrix inputs.
+- **Effects**: the graphic EQs (32 bands, in, flatten).
+- **Desk setup**: solo masters, talkback, Save the session on the desk.
+- **Cards**: Snapshots (the list by name: a click recalls; next, previous, undo; new, update, rename, renumber, move,
+  delete) and desk presets; Macros (fire, rename, delete, OSC macro buttons); Console (name, session, counts, layout
+  banks); Meters.
+
+The channel counts come from the desk. Times are in ms, levels in dB, frequencies in Hz, as on the desk. **Follow the
+desk** shows changes made on the surface. Every change needs "Allow desk parameter changes"; snapshot, preset and macro
+recall "Allow desk snapshots"; 48V "Allow 48V"; deleting a snapshot, preset or macro a second confirmation. **Back up**
+reads the whole desk into a file (about a minute); **Restore** sends back only what differs. The desk's FX racks,
+the input patch, I/O racks and Waves are not in External Control.
 
 ## Gain: starting gains and autogain
 

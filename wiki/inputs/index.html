@@ -56,7 +56,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 <div class="g">Start</div><a data-s="getting-started" href="../../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../../wiki/rider/">Rider</a><a data-s="metadata" href="../../wiki/metadata/">Metadata</a><a data-s="tour" href="../../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../../wiki/pa-design/">PA design</a><a data-s="metering" href="../../wiki/metering/">Metering</a><a data-s="network" href="../../wiki/network/">Network</a><a data-s="power" href="../../wiki/power/">Power</a><a data-s="rf" href="../../wiki/rf/">RF</a><div class="g">Documentation</div><a class="on" data-s="inputs" href="../../wiki/inputs/">Inputs</a><a data-s="outputs" href="../../wiki/outputs/">Outputs</a><a data-s="equipment" href="../../wiki/equipment/">Equipment</a><a data-s="diagram" href="../../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../../wiki/live/">Live</a><a data-s="snapshots" href="../../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../../wiki/methods/">Methods and sources</a>
 </aside>
 <main>
-<div class="crumb">Documentation</div><h1>Inputs</h1><p class="lead">Input list, stage plot, patch and desk names, channel presets, starting gains and looms.</p><div class="toc"><b>On this page</b><br><a href="#patch-desk-names-and-hot-spares">Patch, desk names and hot spares</a><a href="#patch-from-a-sentence">Patch from a sentence</a><a href="#channel-presets">Channel presets</a><a href="#starting-gains-and-live-meters">Starting gains and live meters</a><a href="#loom-planner">Loom planner</a><a href="#stereo-pairs-on-odd-channels">Stereo pairs on odd channels</a><a href="#long-lists">Long lists</a></div><p><strong>Inputs</strong>: the input list with presets, monitor mixes, stage positions and looms. <strong>Stage plot</strong>: a plan of the
+<div class="crumb">Documentation</div><h1>Inputs</h1><p class="lead">Input list, stage plot, patch and desk names, channel presets, starting gains and looms.</p><div class="toc"><b>On this page</b><br><a href="#patch-desk-names-and-hot-spares">Patch, desk names and hot spares</a><a href="#patch-from-a-sentence">Patch from a sentence</a><a href="#channel-presets">Channel presets</a><a href="#your-presets-in-the-library">Your presets in the Library</a><a href="#starting-gains-and-live-meters">Starting gains and live meters</a><a href="#loom-planner">Loom planner</a><a href="#stereo-pairs-on-odd-channels">Stereo pairs on odd channels</a><a href="#long-lists">Long lists</a></div><p><strong>Inputs</strong>: the input list with presets, monitor mixes, stage positions and looms. <strong>Stage plot</strong>: a plan of the
 stage drawn from the stage positions, one block per position with its channels, wedges and in-ear mixes at the
 position named in their use; drag a position to where it stands (or select it and use the arrow keys), <strong>Print stage
 plot</strong> for the page.</p>
@@ -105,8 +105,8 @@ release). Empty HPF, LPF, gate or compressor threshold means off; an empty EQ ba
 - <strong>Release to tempo</strong>: type the song's BPM (and a note value, or leave "nearest note") and every compressor's
   release follows the song: 60 000 ÷ BPM is a quarter note; Lapis takes the note value nearest each preset's own
   release (at 120 BPM: kick and vocal an eighth, 250 ms; acoustic guitar a quarter, 500 ms). Push to send it.
-- <strong>Preset</strong> per channel: the built-in ones and your own; <strong>Save as preset…</strong> keeps a channel's settings under a name
-  on this computer, for every show.
+- <strong>Preset</strong> per channel: the built-in ones and your own (★); <strong>Save as preset…</strong> keeps a channel's settings under a
+  name in the Library, for every show and every desk: see <strong>Your presets in the Library</strong> below.
 - <strong>Take from desk report</strong>: the values of the last Console › Desk report (DiGiCo, Yamaha, WING, dLive).
 - <strong>Push to the desk</strong>: DiGiCo, dLive / Avantis (HPF and EQ: their MIDI protocol has no gate, compressor or LPF),
   X32 / M32 and X Air (no LPF), WING, Yamaha over RCP (CL, QL, TF, DM7, DM3, RIVAGE) and over OSC (DM7, DM5, RIVAGE:
@@ -114,6 +114,15 @@ release). Empty HPF, LPF, gate or compressor threshold means off; an empty EQ ba
   X32 / X Air and to the WING's own COMP model. Allen &amp; Heath SQ and the Waves LV1 have no channel strip in their
   remote protocols. Tick the channels, push, confirm. The bridge only does it with <strong>Allow channel strip changes</strong> on
   in the Bridge panel; where the desk answers it reads the values first, so <strong>Undo push</strong> puts them back.</p>
+<h2 id="your-presets-in-the-library">Your presets in the Library</h2>
+<p>Your channel strip presets live in the Library, not in one browser: they go with the library file (Export library),
+the shows folder and every computer that has it. Values are desk-neutral (Hz, dB, Q, ratio, ms), so one preset goes
+to any desk the push reaches. Presets saved in this browser before 2.43 move into the Library the first time.</p>
+<p>Library › <strong>Presets</strong> lists them: name, what the preset holds, and per desk family what the push leaves out (a DiGiCo
+takes four EQ bands, an X32 has no low-pass, Yamaha over OSC and dLive have no compressor, Yamaha RCP no attack and
+release). Rename or add notes in place, <strong>Duplicate</strong>, <strong>×</strong> to delete (asks first; channels set with it keep their
+values). <strong>Export presets</strong> writes a preset pack (.json) to share; <strong>Import presets</strong> adds a pack and asks before
+replacing a preset of yours that has other values. <strong>Reset to built-in</strong> keeps your presets.</p>
 <h2 id="starting-gains-and-live-meters">Starting gains and live meters</h2>
 <p><strong>Starting gains (Inputs tab, Gain column).</strong> Type a gain, or leave it empty and Lapis suggests one in grey (hover to
 see how): the gain that brings a typical source to about +7 dBu at the preamp: −15 dBFS, the middle of the −18 to −12 dBFS
@@ -161,7 +170,7 @@ and on the desk's stereo channels.
 </ul><div class="pn"><span>← <a href="../rf/">RF</a></span><span><a href="../outputs/">Outputs</a> →</span></div>
 </main>
 </div>
-<footer><div class="in">Lapis 2.42.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<footer><div class="in">Lapis 2.43.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
 <script>
 (()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
 const links=[...document.querySelectorAll('aside a[data-s]')];
