@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 2.42.0
+Modular racks: DiGiCo racks are built from the cards they really hold, slot by slot, and the sockets, counts, warnings and equipment list follow (12 Dec 2026).
+
+- **Cards on Desks & racks.** Under an SD-Rack, SD-MiNi, SD-Nano or DiGiRack, and the option slots of a D-Rack or D2-Rack, **Cards** lists the slots and what is in each: 32-Bit Mic Pre, mic/line, AES42, AES/EBU in, I/O and with SRC, ADAT, Dante, HD-SDI, 32-Bit DAC, line out, AES/EBU out, Aviom. The rack's inputs and outputs, its sockets on Inputs and Outputs and its stage-input count follow the cards. A 56 / 56 SD-Rack that holds 48 inputs and 24 outputs now has R1 In 01–48 and Out 01–24, and R1 In 49 is marked as a socket that does not exist.
+- **DiGiCo's slot rules.** SD-Rack and DiGiRack: 7 input slots (input and I/O cards) then 7 output slots, an Aviom card on two output slots, input cards in one block on an Optocore loop, an I/O card's outputs on the matching output block. SD-MiNi and SD-Nano: any card in any slot, 32 and 16 at most. D-Rack 32 + 8 built in and 28 mic inputs at 96 kHz; D2-Rack 48 + 16 built in. A card list a rack cannot take is reported on Desks & racks and by the assistants' validation.
+- **Digital sockets.** The Inputs tab warns when a microphone or DI is patched to an AES/EBU, ADAT, Dante or HD-SDI socket of a rack's cards, and when 48V is on one.
+- **Equipment** lists the cards of every rack with its own card list (e.g. "6 × 32-Bit Mic Pre card, in RACK-01").
+- **Library**: the DiGiCo racks checked against digico.biz and the data sheets. New: DQ-Rack (48 mic in, 24 line out, Dante). The SD-Nano is optical only (no MADI), as DiGiCo states; the D-Rack runs at 96 kHz too. Library version 17.
+- A show without card lists is unchanged: each rack counts as the Library lists it, filled with mic cards and DACs.
+- For developers and assistants: `setup.cards.rack1` = one card id per slot (show-file schema updated); `SD.CARDS`, `frameOf`, `frameSlots`, `rackCards`, `cardIO`, `portKind` in core-state-library.js; Library racks carry `frame` (`family`, `in`, `out`, `any`, `fixedIn`, `fixedOut`, `maxIn`, `maxOut`, `maxIn96`). Playbook: Console and racks. Test zcards.cjs.
+
 ## 2.41.1
 Fixes from a field test of 2.40.0: a missing microphone is no longer swapped for a similar one on import, "Short boom" is a short stand, the 48V count counts every switch that is on, and a monitor mix keeps its column when its description changes (12 Dec 2026).
 

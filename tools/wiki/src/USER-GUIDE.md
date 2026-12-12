@@ -43,6 +43,8 @@ assistant, that one AI service), and only sends what Lapis shows you first.
 - *Desks & racks*: FOH console, stage racks (any number), monitor desk, Waves SoundGrid, LiveProfessor, and what the
   console can run (every rack rated, with the maximum per console). Festival mode. **Card / network inputs** and
   **outputs** add channels from option cards or the network (Dante, MADI, Waves), after the rack and local channels.
+  Modular racks (DiGiCo SD-Rack, SD-MiNi, SD-Nano, DiGiRack, the D-Rack and D2-Rack option slots) have a **Cards**
+  panel under the rack: see *Modular racks: cards* below.
 - *PA design*: the loudspeaker system on the venue plan: arrays, flown subs and fills, auto-splay from the rake,
   coverage per phase (one fixed rig, a preset per phase), spill on areas that must stay quiet, an STI estimate and the
   rigging loads. **Send to Outputs** puts the hangs on the Outputs tab.
@@ -278,6 +280,27 @@ and on the desk's stereo channels.
   it is free, otherwise it and the channels after it move up one. Monitor mixes and monitor-desk levels move with their
   channels; a channel patched to its own socket keeps following its socket number, other patches stay where they are.
 - Assistants using the Lapis tools cannot put a stereo pair on an even channel.
+
+## Modular racks: cards (2.42)
+
+A DiGiCo rack is built from cards of eight channels, and two racks of the same model can hold very different sets.
+Under a modular rack on Desks & racks, **Cards** shows its slots and what is in them; the rack's inputs and outputs, its
+sockets on the Inputs and Outputs tabs and the equipment list follow the cards.
+
+- **SD-Rack** and **DiGiRack**: 7 input slots, then 7 output slots. Input and I/O cards (mic/line, 32-Bit Mic Pre, AES42,
+  AES/EBU, ADAT, Dante, HD-SDI) go in input slots, output cards (DAC, 32-Bit DAC, AES/EBU out, Aviom) in output slots.
+  An Aviom card takes two output slots. On an Optocore loop the input cards sit in one block from the first slot.
+- **SD-MiNi** (4 slots) and **SD-Nano** (2 slots, optical only): any card in any slot, up to 32 and 16 in and out.
+- **D-Rack**: 32 mic inputs and 8 line outputs built in, one option slot (8 line outputs, 4 stereo AES or Aviom); 28 mic
+  inputs at 96 kHz. **D2-Rack**: 48 inputs and 16 outputs built in, two option slots.
+
+Sockets are numbered per rack in slot order, eight per card: input cards first to last, then the output blocks (an I/O
+card in input slot 7 sends its outputs on output block 7). A rack without its own card list counts as the Library
+lists it (an SD-Rack: 7 mic cards and 7 DACs); **Library default** goes back to that. **Fill inputs with mic cards** and
+**Fill outputs with line cards** fill the empty slots.
+
+The Inputs tab warns when a microphone or DI is patched to a digital card's socket (AES/EBU, ADAT, Dante, HD-SDI) and
+when 48V is on such a socket. Equipment lists the cards of every rack with its own card list, to pack with the rack.
 
 ## Patch, desk names and hot spares
 
