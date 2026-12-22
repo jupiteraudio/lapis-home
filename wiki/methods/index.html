@@ -204,7 +204,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 </tr>
 </tbody>
 </table>
-<p>Speaker data: the directivity, weight and size per model are planning values from the makers' data sheets. The d&amp;b KSL8, KSL12 and KSL-SUB frame geometry and weights were fitted on seven ArrayCalc 12 projects (weights within 10 kg per pick, pick hole within one hole).</p>
+<p>Speaker data: the directivity, weight and size per model are planning values from the makers' data sheets (d&amp;b Y8, Y12, AL60, AL90, Y7P, Y10P, E8, E6 added with their real dispersion, splay range and steps, weight and SPLmax, source and date per model; before 2.43 every model without its own entry fell back to one generic profile per type). A model can carry a measured polar table (horizontal and vertical, per 1/3 octave; <code>tools/lapis-polar.cjs</code> builds it from off-axis Smaart, REW or Open Sound Meter exports): the engine then uses the measured pattern instead of the fitted shape, as the product of the two planes. Status: checked against synthetic data (<code>tests/cases/pa-polar.cjs</code>); the makers' prediction software stays the reference for their systems. Makers' own balloon files inside their software (ArrayCalc, Soundvision, MAPP) are not read: their licences forbid it. The d&amp;b KSL8, KSL12 and KSL-SUB frame geometry and weights were fitted on seven ArrayCalc 12 projects (weights within 10 kg per pick, pick hole within one hole).</p>
 <h3 id="alignment">Alignment</h3>
 <p>After McCarthy ch. 14:</p>
 <ul>
@@ -408,7 +408,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 <p>Channel and bus counts of some consoles (Midas PRO, HD96, Soundcraft Vi, SSL System T, dLive surfaces), some stage-rack card options, most amplifier ratios outside d&amp;b's own pairings, several wireless systems. The library marks each (<code>verified: false</code>); <code>lapis_overview</code> names the ones a show uses.</p><div class="pn"><span>← <a href="../assistant/">The terminal and the assistant</a></span><span></span></div>
 </main>
 </div>
-<footer><div class="in">Lapis 2.43.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<footer><div class="in">Lapis 2.44.1 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
 <script>
 (()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
 const links=[...document.querySelectorAll('aside a[data-s]')];

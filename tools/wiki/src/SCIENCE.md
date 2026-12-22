@@ -49,7 +49,7 @@ Rules the checks apply (`lapis_overview`, `lapis_validate`):
 | Room modes, reverberation | Rectangular box; Sabine and Eyring | Rossing, *The Science of Sound* | estimate (marked when the plan is not a rectangle) |
 | Measured speaker response | Tracebook traces, power-averaged magnitude, phase from the averaged phasor, low-coherence bins weighted down | trace-book.org, credited per trace | only when a trace is chosen in the app |
 
-Speaker data: the directivity, weight and size per model are planning values from the makers' data sheets. The d&b KSL8, KSL12 and KSL-SUB frame geometry and weights were fitted on seven ArrayCalc 12 projects (weights within 10 kg per pick, pick hole within one hole).
+Speaker data: the directivity, weight and size per model are planning values from the makers' data sheets (2.43: d&b Y8, Y12, AL60, AL90, Y7P, Y10P, E8, E6 added with their real dispersion, splay range and steps, weight and SPLmax, source and date per model; before 2.43 every model without its own entry fell back to one generic profile per type). A model can carry a measured polar table (horizontal and vertical, per 1/3 octave; `tools/lapis-polar.cjs` builds it from off-axis Smaart, REW or Open Sound Meter exports): the engine then uses the measured pattern instead of the fitted shape, as the product of the two planes. Status: checked against synthetic data (`tests/cases/pa-polar.cjs`); the makers' prediction software stays the reference for their systems. Makers' own balloon files inside their software (ArrayCalc, Soundvision, MAPP) are not read: their licences forbid it. The d&b KSL8, KSL12 and KSL-SUB frame geometry and weights were fitted on seven ArrayCalc 12 projects (weights within 10 kg per pick, pick hole within one hole).
 
 ### Alignment
 

@@ -85,6 +85,17 @@ unbalanced sources first. Faders, mutes and gain are never touched.</p>
   MIDI on the desk (A&amp;H ship it on 12). Type the same number in Console › <strong>MIDI channel</strong> (it is the same setting as
   on the Snapshots tab). A desk on another channel stays silent. Preamp gain is read back; the desk report covers names,
   colours, gain, pad, 48V, HPF, the 4-band PEQ, main assign, faders and mutes of inputs, and the auxes, matrices and DCAs.</li>
+<li><strong>Allen &amp; Heath SQ-5, SQ-6, SQ-7</strong>: Lapis speaks the SQ MIDI Protocol (Issue 5) on TCP 51325, on the desk's
+  MIDI channel (Utility › General › MIDI; the SQ ships on 1: Console › <strong>MIDI channel</strong>, the same setting as on the
+  Snapshots tab). Set Console › <strong>NRPN fader law</strong> to the one on the desk (linear taper unless you changed it), or every
+  level reads and sets wrong. What the protocol carries, Lapis does: <strong>Identify desk</strong>; the <strong>desk report</strong> (mute, LR
+  assign, level and pan of every input, group and FX return; aux, FX send, matrix, LR and DCA masters; mute groups; and a
+  <strong>Sends</strong> tab with every assigned aux, group, FX and matrix send); <strong>Follow the desk</strong> (the input last touched);
+  <strong>Buses and groups</strong> (input → group routing, read back); scenes 1 … 300 from the Snapshots tab, with next / previous;
+  and, for assistants, backups and Undo, every mute, level, pan / balance and assignment and the Soft Keys through the
+  bridge's <code>/v2/sq</code> endpoint (changes only with <strong>Allow desk parameter changes</strong> and a confirmation). The SQ's MIDI has
+  <strong>no</strong> channel or bus names, colours, preamp gain, pad, 48V, input patch, EQ, dynamics, meters or scene names: those
+  stay on the desk or in A&amp;H's SQ MixPad, so Console › Push preview shows the names to type in but has no Read / Push.</li>
 <li><strong>Allen &amp; Heath dLive 48V</strong>: Console › Read desk now reads 48V for every channel on a MixRack socket (sockets
   1 … 64, from the patch: a channel moved to another socket is read on that socket) and Push switches it, after
   the second confirmation, as on X32 and DiGiCo.</li>
@@ -93,7 +104,7 @@ unbalanced sources first. Faders, mutes and gain are never touched.</p>
   the list. <strong>Checks</strong> filters to those channels.</li>
 <li><strong>Follow the desk</strong> (X32, M32, X Air, WING): the channel selected on the desk is marked on the line check and scrolled
   to, for a tablet on stage. DiGiCo, Yamaha and dLive / Avantis have no "selected channel" in their remote
-  protocols, so Lapis follows the channel you <strong>last touch</strong> on the desk instead (gain, fader, EQ, mute …); the Live tab
+  protocols, nor does the SQ, so Lapis follows the channel you <strong>last touch</strong> on the desk instead (gain, fader, EQ, mute …); the Live tab
   says "last touched on the desk: ch N". Changes Lapis makes itself are not counted.</li>
 <li><strong>Sennheiser EW-DX</strong> receivers (SSC, UDP 45): in Live › Wireless status choose <em>Sennheiser</em> for the receiver;
   battery, run time, RF and frequency show next to the Shure ones, and RF › Receivers pushes frequencies and names.</li>
@@ -351,7 +362,7 @@ decompiled or copied. Drivers marked <em>beta</em> are tested against Lapis's pr
 real desk, with the firmware.</p><div class="pn"><span>← <a href="../diagram/">Diagram</a></span><span><a href="../live/">Live</a> →</span></div>
 </main>
 </div>
-<footer><div class="in">Lapis 2.43.0 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
+<footer><div class="in">Lapis 2.44.1 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../../">Lapis home</a> · <a href="../../privacy/">Privacy</a> · Something missing or wrong? <a href="../../feedback/">Tell us</a></div></footer>
 <script>
 (()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
 const links=[...document.querySelectorAll('aside a[data-s]')];

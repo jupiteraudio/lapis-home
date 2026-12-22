@@ -5,8 +5,42 @@
   <id>https://lapis.jupiteraudio.org/whats-new/</id>
   <link rel="self" href="https://lapis.jupiteraudio.org/whats-new/feed.xml"/>
   <link href="https://lapis.jupiteraudio.org/whats-new/"/>
-  <updated>2026-12-12T12:00:00Z</updated>
+  <updated>2026-12-22T12:00:00Z</updated>
   <author><name>Jupiter Audio</name><uri>https://jupiteraudio.org</uri></author>
+  <entry>
+    <title>Lapis 2.44.1: d&amp;b E12X-SUB in the library and the PA prediction; ground-stacked subs weigh what the boxes weigh</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.44.1</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-44-1"/>
+    <updated>2026-12-22T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;d&amp;amp;b E12X-SUB in the library and the PA prediction; ground-stacked subs weigh what the boxes weigh.&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Library: d&amp;amp;b E12X-SUB (12&quot; bass-reflex, 45 Hz, 127 dB with D20, 358 × 530 × 448 mm, 18 kg, from dbaudio.com and the E12X-SUB manual 5.2). The heritage name E12-SUB finds it too. Library version 18, so stored libraries pick it up.&lt;/li&gt;
+&lt;li&gt;PA: the E12X-SUB has its own profile (omni, 45 Hz lower limit), so an E-Series show predicts with its real sub.&lt;/li&gt;
+&lt;li&gt;PA: a sub stack standing on the ground no longer gets a flying frame and 30 kg of motor cable added to its weight.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Lapis 2.44.0: Allen &amp; Heath SQ-5, SQ-6 and SQ-7: Lapis speaks the whole SQ MIDI Protocol (Issue 5), so the SQ does everything over the bridge that its protocol allows, like the other desks</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.44.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-44-0"/>
+    <updated>2026-12-22T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;Allen &amp;amp; Heath SQ-5, SQ-6 and SQ-7: Lapis speaks the whole SQ MIDI Protocol (Issue 5), so the SQ does everything over the bridge that its protocol allows, like the other desks.&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Every SQ parameter the protocol has&lt;/strong&gt;: the mutes, levels, pan / balance and assignments of all 48 inputs, 12 groups, 8 FX returns, LR, 12 auxes, 4 FX sends, 3 matrices and 8 DCAs, the 8 mute groups and every send between them (4 241 values), in both NRPN fader laws (linear and audio taper). New bridge endpoint &lt;code&gt;/v2/sq&lt;/code&gt;: &lt;code&gt;get&lt;/code&gt;, &lt;code&gt;readall&lt;/code&gt;, &lt;code&gt;set&lt;/code&gt; (answers with the values before, for Undo, and what the desk reads back), &lt;code&gt;step&lt;/code&gt; (±1 dB, a pan step, a toggle), &lt;code&gt;restore&lt;/code&gt;, &lt;code&gt;softkey&lt;/code&gt;, &lt;code&gt;scene&lt;/code&gt;, &lt;code&gt;watch&lt;/code&gt;, and without a desk &lt;code&gt;schema&lt;/code&gt;, &lt;code&gt;paths&lt;/code&gt;, &lt;code&gt;plan&lt;/code&gt; (the MIDI bytes each value becomes). Changes need &lt;strong&gt;Allow desk parameter changes&lt;/strong&gt; and a confirmation, as on X32 and WING.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Console tab&lt;/strong&gt;: an SQ is no longer a dry run. &lt;strong&gt;Identify desk&lt;/strong&gt;, the &lt;strong&gt;desk report&lt;/strong&gt; (strips, masters, DCAs, mute groups and a &lt;strong&gt;Sends&lt;/strong&gt; tab with every assigned send), &lt;strong&gt;Buses and groups&lt;/strong&gt; (input → group routing, read back), &lt;strong&gt;Follow the desk&lt;/strong&gt; on the Live tab (the input last touched), and scenes 1 … 300 with next / previous on the Snapshots tab. New: &lt;strong&gt;NRPN fader law&lt;/strong&gt;; &lt;strong&gt;MIDI channel&lt;/strong&gt; says where it is on the SQ (Utility › General › MIDI). A show with an SQ starts on MIDI channel 1 (it ships on 1; a dLive on 12): a show still on the untouched default 12 moves to 1 once.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;What the SQ cannot do over MIDI&lt;/strong&gt; is said where it matters: no channel or bus names, colours, preamp gain, 48V, patch, EQ, dynamics or meters. Push preview shows the names to type in on the desk and has no Read / Push for the SQ; the Gain and Input patch cards say so.&lt;/li&gt;
+&lt;li&gt;Built from Allen &amp;amp; Heath&#x27;s document only (docs/PROTOCOL-SOURCES.md, with the document&#x27;s own inconsistencies and what to check on a desk). SQ MixPad&#x27;s private link is not used. Driver status: beta, tested against the new pretend SQ (bridge/mock-sq.mjs, TCP 51335 in &lt;code&gt;npm run mock-desks&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Tests sq-unit.cjs (every example and table of the document) and sqbridge.cjs; zmore.cjs follows the new desk target.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;PA prediction: the makers&#x27; own data for d&amp;amp;b Y-, A- and E-Series boxes, and measured directivity from your own measurements (15 Dec 2026).&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Real data per model.&lt;/strong&gt; Y8, Y12, AL60, AL90, Y7P, Y10P, E8 and E6 now carry their published dispersion, splay range and steps, box size, weight and SPLmax (dbaudio.com, source and date per model). Before, every model without its own entry fell back to one generic profile per type (90° wide, 10° max splay, 50 kg), so a Y8 and a Y12, or an AL60 and an AL90, predicted the same.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A-Series as augmented arrays.&lt;/strong&gt; Each AL cabinet is modelled as a horn with its own 30° vertical coverage, splays 20–40° in 5° steps; auto-splay keeps every splay inside the box&#x27;s range (new minimum splay).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Measured directivity.&lt;/strong&gt; A model can carry a polar table (horizontal and vertical, per 1/3 octave); the engine then uses the measured pattern instead of the fitted shape. &lt;code&gt;tools/lapis-polar.cjs&lt;/code&gt; builds the table from off-axis Smaart, REW or Open Sound Meter exports; how to measure: docs/MEASURE-DIRECTIVITY.md. The makers&#x27; balloon files inside their own software are not read (their licences forbid it).&lt;/li&gt;
+&lt;li&gt;Tests pa-polar.cjs (data per model, table interpolation, table from traces, engine with and without a table, A-Series splays).&lt;/li&gt;
+&lt;li&gt;CI: the quick tests install the project&#x27;s packages first (nopopups-unit needs acorn, which came only with a local install).&lt;/li&gt;
+&lt;li&gt;Meyer GALAXY: reading everything waits for 1.2 s of silence instead of 0.4 s, so a busy network no longer cuts the read short.&lt;/li&gt;
+&lt;li&gt;Tests: zdgtabs puts 48V back to allowed when it ends, and zlive19 allows it itself, so the dLive 48V test no longer fails after the DiGiCo tests (it failed on main since 2.43).&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Lapis 2.43.0: Every parameter of a DiGiCo SD or Quantum desk on the Mixer, Routing, Effects and Desk setup tabs, as DiGiCo&#x27;s own iPad app reaches them; your channel strip presets now live in the Library, for every show and every desk</title>
     <id>tag:lapis.jupiteraudio.org,2026:2.43.0</id>

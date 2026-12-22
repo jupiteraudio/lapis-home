@@ -499,6 +499,17 @@ Bridge panel; Lapis reads every channel back afterwards.
   MIDI on the desk (A&H ship it on 12). Type the same number in Console › **MIDI channel** (it is the same setting as
   on the Snapshots tab). A desk on another channel stays silent. Preamp gain is read back; the desk report covers names,
   colours, gain, pad, 48V, HPF, the 4-band PEQ, main assign, faders and mutes of inputs, and the auxes, matrices and DCAs.
+- **Allen & Heath SQ-5, SQ-6, SQ-7 (2.43)**: Lapis speaks the SQ MIDI Protocol (Issue 5) on TCP 51325, on the desk's
+  MIDI channel (Utility › General › MIDI; the SQ ships on 1: Console › **MIDI channel**, the same setting as on the
+  Snapshots tab). Set Console › **NRPN fader law** to the one on the desk (linear taper unless you changed it), or every
+  level reads and sets wrong. What the protocol carries, Lapis does: **Identify desk**; the **desk report** (mute, LR
+  assign, level and pan of every input, group and FX return; aux, FX send, matrix, LR and DCA masters; mute groups; and a
+  **Sends** tab with every assigned aux, group, FX and matrix send); **Follow the desk** (the input last touched);
+  **Buses and groups** (input → group routing, read back); scenes 1 … 300 from the Snapshots tab, with next / previous;
+  and, for assistants, backups and Undo, every mute, level, pan / balance and assignment and the Soft Keys through the
+  bridge's `/v2/sq` endpoint (changes only with **Allow desk parameter changes** and a confirmation). The SQ's MIDI has
+  **no** channel or bus names, colours, preamp gain, pad, 48V, input patch, EQ, dynamics, meters or scene names: those
+  stay on the desk or in A&H's SQ MixPad, so Console › Push preview shows the names to type in but has no Read / Push.
 - **Allen & Heath dLive 48V**: Console › Read desk now reads 48V for every channel on a MixRack socket (sockets
   1 … 64, from the patch: a channel moved to another socket is read on that socket) and Push switches it, after
   the second confirmation, as on X32 and DiGiCo.
@@ -507,7 +518,7 @@ Bridge panel; Lapis reads every channel back afterwards.
   the list. **Checks** filters to those channels.
 - **Follow the desk** (X32, M32, X Air, WING): the channel selected on the desk is marked on the line check and scrolled
   to, for a tablet on stage. DiGiCo, Yamaha and dLive / Avantis (2.10) have no "selected channel" in their remote
-  protocols, so Lapis follows the channel you **last touch** on the desk instead (gain, fader, EQ, mute …); the Live tab
+  protocols, nor does the SQ (2.43), so Lapis follows the channel you **last touch** on the desk instead (gain, fader, EQ, mute …); the Live tab
   says "last touched on the desk: ch N". Changes Lapis makes itself are not counted.
 - **Sennheiser EW-DX** receivers (SSC, UDP 45): in Live › Wireless status choose *Sennheiser* for the receiver;
   battery, run time, RF and frequency show next to the Shure ones, and RF › Receivers pushes frequencies and names.
