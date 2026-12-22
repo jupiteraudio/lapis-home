@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 2.45.0
+
+A faster network scan (22 Dec 2026).
+
+- **Network scan about five times faster**: every question goes out at the same time, and web pages are read side by side. On a pretend network of 254 addresses: 10.6 s before, 1.9 s now, with the same devices found.
+- Meyer GALAXY: reading stops as soon as the last answer is in.
+
 ## 2.44.2
 
 Meyer GALAXY and d&b DS100: **Read everything** is complete, or says it is not (22 Dec 2026).

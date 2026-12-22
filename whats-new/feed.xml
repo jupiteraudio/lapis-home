@@ -8,6 +8,16 @@
   <updated>2026-12-22T12:00:00Z</updated>
   <author><name>Jupiter Audio</name><uri>https://jupiteraudio.org</uri></author>
   <entry>
+    <title>Lapis 2.45.0: A faster network scan</title>
+    <id>tag:lapis.jupiteraudio.org,2026:2.45.0</id>
+    <link href="https://lapis.jupiteraudio.org/whats-new/#v2-45-0"/>
+    <updated>2026-12-22T12:00:00Z</updated>
+    <content type="html">&lt;div class=&quot;sum&quot;&gt;&lt;p&gt;A faster network scan.&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Network scan about five times faster&lt;/strong&gt;: every question goes out at the same time, and web pages are read side by side. On a pretend network of 254 addresses: 10.6 s before, 1.9 s now, with the same devices found.&lt;/li&gt;
+&lt;li&gt;Meyer GALAXY: reading stops as soon as the last answer is in.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
     <title>Lapis 2.44.2: Meyer GALAXY and d&amp;b DS100: Read everything is complete, or says it is not</title>
     <id>tag:lapis.jupiteraudio.org,2026:2.44.2</id>
     <link href="https://lapis.jupiteraudio.org/whats-new/#v2-44-2"/>
