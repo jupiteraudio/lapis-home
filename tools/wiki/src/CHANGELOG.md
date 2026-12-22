@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 2.44.2
+
+Meyer GALAXY and d&b DS100: **Read everything** is complete, or says it is not (22 Dec 2026).
+
+- The bridge asked for the whole tree at once and the GALAXY answers with thousands of packets; a computer that could not take them in fast enough lost some, and Lapis still said "Read 4146 values" and saved them as a backup. It now reads 100 control points at a time, asks again for what did not come back, and knows how many there should be.
+- The DS100 had the same weakness: what does not come back is now asked again, by address, and counted.
+- If some still do not answer, Lapis says how many, and the saved file is marked INCOMPLETE with the list of missing control points. **Check GALAXY and DS100 files saved with an earlier version: read the processor again.**
+- `/v2/galaxy` and `/v2/ds100` `readall` answer with `expected` and `missing`.
+- For developers: tests with packet loss (galaxybridge, ds100bridge), pa.cjs waits for the engine instead of six seconds, tools/publish-release.sh publishes only a commit whose full test run on GitHub is green, and CLAUDE.md says how to build, test and release.
+
 ## 2.44.1
 
 d&b E12X-SUB in the library and the PA prediction; ground-stacked subs weigh what the boxes weigh (18 Dec 2026).

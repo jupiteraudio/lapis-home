@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What&#x27;s new · Lapis wiki</title>
-<meta name="description" content="What changed in each version of Lapis, newest first. Latest: 2.44.1.">
+<meta name="description" content="What changed in each version of Lapis, newest first. Latest: 2.44.2.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/atom+xml" title="What's new in Lapis" href="../whats-new/feed.xml">
 <style>:root{color-scheme:dark;--bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--ink:#eef1f5;--mute:#9aa4b2;--line:#2a313b;--acc:#4c8df0;--red:#b8322a;--gold:#d4a73c}
@@ -56,7 +56,13 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 <div class="g">Start</div><a data-s="getting-started" href="../wiki/getting-started/">Getting started</a><a data-s="bridge" href="../wiki/bridge/">The Lapis Bridge</a><div class="g">Production</div><a data-s="rider" href="../wiki/rider/">Rider</a><a data-s="metadata" href="../wiki/metadata/">Metadata</a><a data-s="tour" href="../wiki/tour/">Tour</a><div class="g">Infrastructure</div><a data-s="desks-racks" href="../wiki/desks-racks/">Desks &amp; racks</a><a data-s="pa-design" href="../wiki/pa-design/">PA design</a><a data-s="metering" href="../wiki/metering/">Metering</a><a data-s="network" href="../wiki/network/">Network</a><a data-s="power" href="../wiki/power/">Power</a><a data-s="rf" href="../wiki/rf/">RF</a><div class="g">Documentation</div><a data-s="inputs" href="../wiki/inputs/">Inputs</a><a data-s="outputs" href="../wiki/outputs/">Outputs</a><a data-s="equipment" href="../wiki/equipment/">Equipment</a><a data-s="diagram" href="../wiki/diagram/">Diagram</a><div class="g">Desk</div><a data-s="console" href="../wiki/console/">Console</a><div class="g">Show</div><a data-s="live" href="../wiki/live/">Live</a><a data-s="snapshots" href="../wiki/snapshots/">Snapshots</a><a data-s="show-control" href="../wiki/show-control/">Show control</a><div class="g">Data</div><a data-s="library" href="../wiki/library/">Library</a><div class="g">Reference</div><a data-s="assistant" href="../wiki/assistant/">The terminal and the assistant</a><a data-s="methods" href="../wiki/methods/">Methods and sources</a>
 </aside>
 <main>
-<div class="crumb">Releases</div><h1>What's new in Lapis</h1><p class="lead">Every version of Lapis that went live on this site, newest first: what changed for you, with the technical details folded away under each one. The <a href="../app/">app</a> and the <a href="../download/">Bridge</a> downloads are always the latest version.</p><p>Follow along: the <a href="feed.xml">release feed</a> (Atom, for any feed reader), or <a href="../#news">Lapis news</a> by email a few times a year.</p><section class="rel" id="v2-44-1"><h2>Lapis 2.44.1<span class="when">22 Dec 2026</span></h2><div class="sum"><p>d&amp;b E12X-SUB in the library and the PA prediction; ground-stacked subs weigh what the boxes weigh.</p></div><ul>
+<div class="crumb">Releases</div><h1>What's new in Lapis</h1><p class="lead">Every version of Lapis that went live on this site, newest first: what changed for you, with the technical details folded away under each one. The <a href="../app/">app</a> and the <a href="../download/">Bridge</a> downloads are always the latest version.</p><p>Follow along: the <a href="feed.xml">release feed</a> (Atom, for any feed reader), or <a href="../#news">Lapis news</a> by email a few times a year.</p><section class="rel" id="v2-44-2"><h2>Lapis 2.44.2<span class="when">22 Dec 2026</span></h2><div class="sum"><p>Meyer GALAXY and d&amp;b DS100: <strong>Read everything</strong> is complete, or says it is not.</p></div><ul>
+<li>The bridge asked for the whole tree at once and the GALAXY answers with thousands of packets; a computer that could not take them in fast enough lost some, and Lapis still said "Read 4146 values" and saved them as a backup. It now reads 100 control points at a time, asks again for what did not come back, and knows how many there should be.</li>
+<li>The DS100 had the same weakness: what does not come back is now asked again, by address, and counted.</li>
+<li>If some still do not answer, Lapis says how many, and the saved file is marked INCOMPLETE with the list of missing control points. <strong>Check GALAXY and DS100 files saved with an earlier version: read the processor again.</strong></li>
+<li><code>/v2/galaxy</code> and <code>/v2/ds100</code> <code>readall</code> answer with <code>expected</code> and <code>missing</code>.</li>
+<li>For developers: tests with packet loss (galaxybridge, ds100bridge), pa.cjs waits for the engine instead of six seconds, tools/publish-release.sh publishes only a commit whose full test run on GitHub is green, and CLAUDE.md says how to build, test and release.</li>
+</ul></section><section class="rel" id="v2-44-1"><h2>Lapis 2.44.1<span class="when">22 Dec 2026</span></h2><div class="sum"><p>d&amp;b E12X-SUB in the library and the PA prediction; ground-stacked subs weigh what the boxes weigh.</p></div><ul>
 <li>Library: d&amp;b E12X-SUB (12" bass-reflex, 45 Hz, 127 dB with D20, 358 × 530 × 448 mm, 18 kg, from dbaudio.com and the E12X-SUB manual 5.2). The heritage name E12-SUB finds it too. Library version 18, so stored libraries pick it up.</li>
 <li>PA: the E12X-SUB has its own profile (omni, 45 Hz lower limit), so an E-Series show predicts with its real sub.</li>
 <li>PA: a sub stack standing on the ground no longer gets a flying frame and 30 kg of motor cable added to its weight.</li>
@@ -235,7 +241,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}foote
 - Licence wording updated (COMMERCIAL.md, site, licence draft): the monthly key check replaces "no activation".</p></section>
 </main>
 </div>
-<footer><div class="in">Lapis 2.44.1 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../">Lapis home</a> · <a href="../privacy/">Privacy</a> · Something missing or wrong? <a href="../feedback/">Tell us</a></div></footer>
+<footer><div class="in">Lapis 2.44.2 · made by <a href="https://jupiteraudio.org">Jupiter Audio</a>, Den Haag · <a href="../">Lapis home</a> · <a href="../privacy/">Privacy</a> · Something missing or wrong? <a href="../feedback/">Tell us</a></div></footer>
 <script>
 (()=>{const q=document.getElementById('wq');if(!q)return;let idx=null;
 const links=[...document.querySelectorAll('aside a[data-s]')];
